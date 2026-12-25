@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="google" content="notranslate" />
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+
+    <title>Roca Master OS</title>
+
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            --bg-body: #0b0e14;
+            --bg-card: #131722;
+            --bg-input: #1e2532;
+            --bg-input-read: #172033;
+            --text-main: #f8fafc;
+            --text-label: #94a3b8;
+            --border-color: #2d3748;
+            --input-focus: #3b82f6;
+            --brand-blue: #254A9A;
+            --brand-yellow: #FFDD00;
+            --color-green: #10b981;
+            --color-red: #ef4444;
+            --color-yellow: #FFDD00;
+            --color-purple: #c084fc;
+            --kb-bg: #1e293b;
+            --kb-btn-bg: #334155;
+            --kb-btn-active: #475569;
+            --kb-text: #ffffff;
+            --dash-bg: #1e293b;
+            --dash-text: #f8fafc;
+        }
+
+        [data-theme="light"] {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-input: #ffffff;
+            --bg-input-read: #f8fafc;
+            --text-main: #0f172a;
+            --text-label: #64748b;
+            --border-color: #cbd5e1;
+            --input-focus: #254A9A;
+            --color-green: #15803d;
+            --color-red: #dc2626;
+            --color-yellow: #b45309;
+            --color-purple: #7e22ce;
+            --kb-bg: #e2e8f0;
+            --kb-btn-bg: #cbd5e1;
+            --kb-btn-active: #94a3b8;
+            --kb-text: #0f172a;
+            --dash-bg: #254A9A;
+            --dash-text: #ffffff;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+
+        body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body); color: var(--text-main); overflow: hidden; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        .hidden { display: none !important; }
+        .text-center { text-align: center !important; }
+
+        .view-container { display: none; height: 100vh; height: 100dvh; flex-direction: column;
+            overflow-y: auto; padding-bottom: 100px; scroll-behavior: smooth; }
+        .view-container.active { display: flex; }
+
+        /* ================= CABECERAS ================= */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 14px; position: sticky; top: 0; z-index: 100; min-height: 60px;
+        }
+
+        #view-home header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .header-brand { display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+        .header-title { font-weight: 900; font-size: 1.35rem; letter-spacing: 0.4px;
+            display: flex; align-items: baseline; line-height: 1.05; }
+        .header-title .roca-word { cursor: pointer; user-select: none; color: var(--text-main); }
+        .header-title .master-word { color: var(--color-yellow); font-weight: 800; margin-left: 3px; }
+        .brand-badge { display: inline-flex; align-items: center; gap: 5px; opacity: 0.85; }
+
+        #view-home .header-actions { display: flex; gap: 6px; }
+
+        #view-form header { display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; }
+        #formTitle { width: 100%; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.6px; }
+
+        .icon-btn {
+            background: rgba(150,150,150,0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .icon-btn:active { transform: scale(0.92); background: var(--bg-input); }
+        .icon-btn.cloud-btn { color: var(--input-focus); border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(59, 130, 246, 0.05); }
+
+        /* ================= PESTAÑAS Y FILTROS HOME ================= */
+        .home-controls {
+            padding: 10px 14px 10px 14px;
+            background: var(--bg-body);
+            position: sticky;
+            top: 60px;
+            z-index: 90;
+            border-bottom: 1px solid rgba(148,163,184,0.12);
+        }
+        .home-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+        .home-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-label);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 10px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 40px;
+        }
+        .home-tab-btn.active {
+            background: var(--brand-blue);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+        .tab-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            color: inherit;
+        }
+        .home-tab-btn.active .tab-count {
+            background: rgba(255,221,0,0.22);
+            color: #FFDD00;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 1.05rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .search-input:focus, .search-input.active-input {
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        .family-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 8px 0 2px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .family-chips::-webkit-scrollbar { display: none; }
+        .family-chip {
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-label);
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 7px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .family-chip.active {
+            background: var(--brand-yellow);
+            color: #0b0e14;
+            border-color: var(--brand-yellow);
+        }
+
+        /* ================= LISTADO (HOME) ================= */
+        .record-list { padding: 12px 14px 24px 14px; display: flex; flex-direction: column; gap: 10px; }
+        .record-card { background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 14px; cursor: pointer; display: flex;
+            justify-content: space-between; align-items: center; gap: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
+        .record-card:active { transform: scale(0.985); border-color: var(--input-focus); }
+        .record-kd { font-weight: 900; font-size: 1.2rem; color: var(--input-focus);
+            margin-bottom: 3px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+        .record-kd span { font-size: 0.88rem; color: var(--text-label); font-weight: 700;
+            border-left: 2px solid var(--border-color); padding-left: 6px; }
+        .record-name { font-size: 1rem; color: var(--text-main); font-weight: 600; line-height: 1.25; }
+        .catalog-tag { font-size: 0.7rem; font-weight: 800; color: #0b0e14;
+            background: var(--brand-yellow); padding: 3px 8px; border-radius: 999px; }
+        .catalog-family { font-size: 0.72rem; color: var(--text-label); font-weight: 600; margin-top: 4px; }
+        .no-data { text-align: center; color: var(--text-label); padding: 36px 20px;
+            font-size: 1rem; line-height: 1.5; }
+        .no-data button {
+            margin-top: 14px;
+            background: var(--brand-blue);
+            color: #fff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* ================= DASHBOARD CALCULADORA ================= */
+        .live-dashboard { background: var(--dash-bg); color: var(--dash-text); padding: 12px 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px; position: sticky; top: 60px; z-index: 95;
+            margin-bottom: 15px; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .machine-grid { display: flex; justify-content: space-between; padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px; }
+        .stat-item { flex: 1; text-align: center; position: relative; }
+        .stat-item:not(:last-child)::after { content: ''; position: absolute; right: 0;
+            top: 15%; height: 70%; border-right: 1px solid rgba(255,255,255,0.2); }
+        .lbl-sm { font-size: 0.75rem; text-transform: uppercase; color: #93c5fd;
+            font-weight: 800; display: block; }
+        .val-md { font-size: 1.8rem; font-weight: 900; line-height: 1.1; display: block;
+            color: #fff; letter-spacing: -0.5px; }
+        .unit-sm { font-size: 0.7rem; color: #bfdbfe; display: block; font-weight: 600; }
+        .hero-section { display: flex; flex-direction: row; justify-content: space-around;
+            align-items: center; text-align: center; }
+        .hero-box { flex: 1; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; width: 100%; }
+        .val-col { display: flex; flex-direction: column; align-items: center; }
+        .val-lbl { font-size: 0.75rem; text-transform: uppercase; color: #e2e8f0; font-weight: 800; }
+        .val-num { font-size: 2.2rem; font-weight: 900; color: #4ade80; line-height: 1; letter-spacing: -1px; }
+        .val-details { font-size: 0.75rem; color: #cbd5e1; margin-top: 4px; font-weight: 600; }
+
+        .dash-ext { display: none !important; }
+        .live-dashboard.dashboard-mode { position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            height: 100vh; height: 100dvh; z-index: 6000;
+            background: radial-gradient(circle at center, #1e293b 0, #020617 100%);
+            border-radius: 0; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 20px; overflow-y: auto; }
+        .live-dashboard.dashboard-mode .dash-ext { display: flex !important; }
+        .live-dashboard.dashboard-mode .dash-ext.hidden { display: none !important; }
+        .live-dashboard.dashboard-mode .dash-normal-only { display: none !important; }
+        .live-dashboard.dashboard-mode .machine-grid { width: 100%; max-width: 600px;
+            border-bottom: none; margin-bottom: 25px; flex-shrink: 0; gap: 10px; }
+        .live-dashboard.dashboard-mode .stat-item { background: rgba(255,255,255,0.06);
+            border-top: 2px solid rgba(96,165,250,0.4); padding: 15px 5px; border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .live-dashboard.dashboard-mode .stat-item::after { display: none; }
+        .live-dashboard.dashboard-mode .lbl-sm { font-size: 0.95rem; }
+        .live-dashboard.dashboard-mode .val-md { font-size: 2.8rem; margin: 4px 0; }
+        .live-dashboard.dashboard-mode .unit-sm { font-size: 0.85rem; }
+        .live-dashboard.dashboard-mode .hero-section { flex-direction: column; width: 100%; max-width: 600px; gap: 20px; }
+        .live-dashboard.dashboard-mode .hero-box { background: rgba(255,255,255,0.03);
+            padding: 20px 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); }
+        .live-dashboard.dashboard-mode .hero-title { font-size: 1.3rem; font-weight: 800;
+            color: #60a5fa; margin-bottom: 15px; letter-spacing: 2px; text-transform: uppercase; }
+        .live-dashboard.dashboard-mode .hero-values { display: flex; justify-content: space-between;
+            align-items: flex-end; width: 100%; padding: 0 15px; }
+        .live-dashboard.dashboard-mode .val-col.min-col,
+        .live-dashboard.dashboard-mode .val-col.max-col { padding-bottom: 5px; flex: 0.8; }
+        .live-dashboard.dashboard-mode .val-col.nom-col { flex: 1.5; margin: 0 5px; }
+        .live-dashboard.dashboard-mode .val-num { font-size: 1.6rem; color: #cbd5e1; }
+        .live-dashboard.dashboard-mode .nom-col .val-num { font-size: 3.2rem; color: #4ade80; letter-spacing: -1px; }
+        .live-dashboard.dashboard-mode .paq .val-num { color: #fff; }
+        .live-dashboard.dashboard-mode .val-lbl { font-size: 0.9rem; color: #94a3b8; }
+        #liveDashboard.no-complejos #det-pieza-ext,
+        #liveDashboard.no-complejos #det-paq-ext { display: none !important; }
+
+        .dash-close-btn { display: none; position: fixed; bottom: 20px; left: 20px;
+            background: #334155; border: 2px solid #475569; border-radius: 50%; width: 60px; height: 60px;
+            color: white; font-size: 1.6rem; justify-content: center; align-items: center;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 6010; }
+        .dash-close-btn:active { transform: scale(0.9); background: #475569; }
+        .live-dashboard.dashboard-mode .dash-close-btn { display: flex; }
+
+        /* ================= FORMULARIO Y SECCIONES PLEGABLES ================= */
+        .form-content { padding: 0 15px 15px 15px; max-width: 600px; margin: 0 auto; width: 100%; }
+        .section-card { background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .section-title { font-size: 1rem; font-weight: 800; text-transform: uppercase;
+            color: var(--color-yellow); border-bottom: 1px solid transparent; padding-bottom: 8px;
+            margin-bottom: 0; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; user-select: none; }
+        .section-card.open .section-title { border-bottom-color: var(--border-color); margin-bottom: 15px; }
+        .section-title::after { content: '▼'; font-size: 0.9rem; color: var(--text-label); transition: transform 0.25s; }
+        .section-card.open .section-title::after { transform: rotate(180deg); color: var(--color-yellow); }
+        .section-content { display: none; }
+        .section-card.open .section-content { display: block; }
+
+        .row { display: flex; gap: 10px; margin-bottom: 15px; }
+        .col { flex: 1; }
+
+        label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-label);
+            margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.2; }
+        input.roca-input { width: 100%; padding: 9px 12px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 1.2rem; font-weight: 800; background: var(--bg-input);
+            color: var(--text-main); outline: none; text-transform: uppercase; min-height: 44px; }
+        input.roca-input[readonly], input.search-input[readonly] { cursor: pointer; }
+        input.roca-input:focus, input.roca-input.active-input { border-color: var(--input-focus);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22); }
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+        [data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.2); }
+
+        .estufa-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: center; }
+        .estufa-lbl { font-size: 0.9rem; font-weight: bold; color: var(--text-label); text-align: right; padding-right: 5px; }
+        .ref-note { font-size: 0.7rem; font-style: italic; opacity: 0.85; text-transform: none; font-weight: normal; }
+
+        .segment-control { display: flex; background: var(--bg-input); border-radius: 8px;
+            border: 1px solid var(--border-color); overflow: hidden; height: 44px; }
+        .segment-btn { flex: 1; border: none; background: transparent; color: var(--text-label);
+            font-weight: bold; font-size: 1.15rem; cursor: pointer; border-right: 1px solid var(--border-color); }
+        .segment-btn:last-child { border-right: none; }
+        .segment-btn.active { background: var(--input-focus); color: white; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+        .segment-btn.active.no-btn { background: var(--color-red); }
+        .segment-btn.active.si-btn { background: var(--color-green); }
+
+        .estiramientos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 10px; }
+        .estiramientos-grid .col { margin-bottom: 0; }
+
+        /* ================= MENÚS FLOTANTES (FAB) ================= */
+        .fab-container { position: fixed; bottom: 20px; z-index: 100; display: flex;
+            flex-direction: column-reverse; pointer-events: none; }
+        .fab-container.hidden-by-kb { display: none; }
+        .fab-right { right: 20px; align-items: flex-end; gap: 10px; }
+        .fab-main { width: 60px; height: 60px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--input-focus), #254A9A); color: white;
+            border: none; box-shadow: 0 4px 15px rgba(37, 74, 154, 0.45); display: flex;
+            justify-content: center; align-items: center; cursor: pointer; transition: transform 0.25s;
+            pointer-events: auto; }
+        .fab-main:active { transform: scale(0.9); }
+        .fab-right.active .fab-main svg { transform: rotate(45deg); transition: transform 0.25s; }
+        .fab-options { display: flex; flex-direction: column; gap: 9px; align-items: flex-end;
+            opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(20px);
+            transition: all 0.25s ease; }
+        .fab-right.active .fab-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+
+        .fab-left { left: 20px; align-items: flex-start; }
+        .fab-left .fab-main { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .fab-left .fab-main svg { color: white; }
+
+        .fab-pill { background: var(--bg-card); color: var(--text-main); padding: 10px 18px;
+            border-radius: 25px; border: 1px solid var(--border-color); display: flex; align-items: center;
+            gap: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+        .fab-pill:active { transform: scale(0.95); }
+        .fab-pill svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+        .fab-pill.blue { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+        .fab-pill.green { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+        .fab-pill.red { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+        .fab-pill.purple { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+        .fab-pill.orange { background: #fff7ed; color: #c2410c; border-color: #ffedd5; }
+        .fab-pill.teal { background: #f0fdfa; color: #115e59; border-color: #99f6e4; }
+
+        [data-theme="dark"] .fab-pill.blue { background: #1e3a8a; color: #93c5fd; border-color: #1e40af; }
+        [data-theme="dark"] .fab-pill.green { background: #064e3b; color: #34d399; border-color: #047857; }
+        [data-theme="dark"] .fab-pill.red { background: #450a0a; color: #f87171; border-color: #991b1b; }
+        [data-theme="dark"] .fab-pill.purple { background: #3b0764; color: #d8b4fe; border-color: #6b21a8; }
+        [data-theme="dark"] .fab-pill.orange { background: #431407; color: #fdba74; border-color: #9a3412; }
+        [data-theme="dark"] .fab-pill.teal { background: #134e4a; color: #5eead4; border-color: #0f766e; }
+
+        /* ================= MODALES ================= */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65); backdrop-filter: blur(2px); z-index: 5000;
+            display: none; justify-content: center; align-items: center; padding: 14px; }
+        .modal-overlay.show { display: flex; }
+        .modal-content { background: var(--bg-card); padding: 20px; border-radius: 16px;
+            width: 100%; max-width: 400px; border: 1px solid var(--border-color);
+            max-height: 85vh; display: flex; flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .modal-content h3 { margin: 0 0 6px 0; color: var(--text-main); font-size: 1.25rem; }
+        .modal-content p { color: var(--text-label); font-size: 0.92rem; margin: 0 0 14px 0; }
+        .history-list { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .history-item { display: flex; gap: 6px; }
+        .history-btn { background: var(--bg-input); border: 1px solid var(--border-color);
+            color: var(--text-main); padding: 12px 14px; border-radius: 8px; text-align: left;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex: 1; }
+        .history-btn:active { border-color: var(--input-focus); }
+        .btn-trash { background: transparent; border: 1px solid var(--color-red);
+            color: var(--color-red); border-radius: 8px; padding: 0 14px; display: flex;
+            justify-content: center; align-items: center; cursor: pointer; }
+        .btn-modal { padding: 13px; border-radius: 8px; border: none; font-weight: bold;
+            font-size: 1rem; cursor: pointer; flex: 1; color: white; }
+        .btn-modal:active { transform: scale(0.96); }
+        .btn-cancel { background: #64748b; }
+        .btn-danger { background: #ef4444; }
+        .btn-primary { background: var(--brand-blue); }
+
+        /* ================= TECLADO PERSONALIZADO ================= */
+        .custom-keyboard { position: fixed; bottom: 0; left: 0; right: 0; background: var(--kb-bg);
+            padding: 10px 6px 20px 6px; z-index: 4000; transform: translateY(100%);
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3); border-top: 1px solid var(--border-color);
+            display: flex; flex-direction: column; gap: 8px; }
+        .custom-keyboard.show { transform: translateY(0); }
+        .kb-row { display: flex; justify-content: center; gap: 6px; width: 100%; }
+        .kb-btn { background: var(--kb-btn-bg); border: none; border-radius: 8px;
+            color: var(--kb-text); font-weight: bold; flex: 1; display: flex;
+            justify-content: center; align-items: center; cursor: pointer; user-select: none; max-width: 65px; }
+        .kb-btn:active { background: var(--kb-btn-active); transform: scale(0.92); }
+        .kb-btn.wide { max-width: none; flex: 2; }
+        .kb-btn.space { max-width: none; flex: 3; }
+        .kb-btn.action { background: var(--input-focus); color: white; }
+        .kb-btn.backspace { background: #eab308; color: #0b0e14; }
+        .kb-btn.switch { background: var(--border-color); color: var(--text-main); }
+
+        #kb-text { display: none; flex-direction: column; gap: 8px; }
+        #kb-text .kb-btn { min-height: 50px; font-size: 1.25rem; }
+        #kb-num { display: none; flex-direction: column; gap: 8px; }
+        .num-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+            max-width: 420px; margin: 0 auto; width: 100%; }
+        .num-grid .kb-btn { max-width: none; min-height: 62px; font-size: 1.6rem; }
+        #kb-num.active, #kb-text.active { display: flex; }
+
+        /* ================= TOAST & BANNER ACTUALIZACIÓN ================= */
+        .toast { position: fixed; top: 18px; left: 50%; transform: translate(-50%, -20px);
+            background: var(--bg-card); color: var(--text-main); padding: 11px 18px;
+            border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 9999;
+            display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 0.92rem;
+            opacity: 0; pointer-events: none; transition: all 0.25s; border: 2px solid var(--border-color);
+            max-width: 92vw; text-align: center; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+        .toast.success { border-color: var(--color-green); }
+        .toast.error { border-color: var(--color-red); }
+        .toast.update { border-color: var(--brand-yellow); cursor: pointer; }
+
+        #configModal .modal-content { max-width: 340px; }
+
+        /* ================= HOJA DE IMPRESIÓN A4 OFFLINE ================= */
+        #printSheet { display: none; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 10mm; }
+            html, body {
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-family: Arial, Helvetica, sans-serif !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .view-container,
+            .custom-keyboard,
+            .modal-overlay,
+            .toast,
+            .fab-container {
+                display: none !important;
+            }
+            #printSheet {
+                display: block !important;
+                width: 100%;
+                color: #0f172a;
+                font-size: 9.5pt;
+                line-height: 1.28;
+            }
+            .ps-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 3px solid #254A9A;
+                padding-bottom: 8px;
+                margin-bottom: 10px;
+            }
+            .ps-title { font-size: 16pt; font-weight: 900; color: #254A9A; margin: 0; }
+            .ps-sub { font-size: 10.5pt; font-weight: 700; color: #0f172a; margin-top: 2px; }
+            .ps-meta { font-size: 8.8pt; color: #475569; margin-top: 2px; }
+            .ps-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+            .ps-box {
+                border: 1px solid #cbd5e1;
+                border-radius: 5px;
+                overflow: hidden;
+                break-inside: avoid;
+                margin-bottom: 8px;
+            }
+            .ps-box h4 {
+                margin: 0;
+                padding: 4px 8px;
+                background: #254A9A;
+                color: #ffffff;
+                font-size: 8.5pt;
+                letter-spacing: 0.4px;
+                text-transform: uppercase;
+            }
+            .ps-table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+            .ps-table th, .ps-table td {
+                border-bottom: 1px solid #e2e8f0;
+                border-right: 1px solid #e2e8f0;
+                padding: 3.5px 6px;
+                text-align: left;
+            }
+            .ps-table th:last-child, .ps-table td:last-child { border-right: none; }
+            .ps-table tr:last-child td { border-bottom: none; }
+            .ps-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
+            .ps-val { font-weight: 700; color: #0f172a; }
+            .ps-notes {
+                padding: 6px 8px;
+                min-height: 36px;
+                white-space: pre-wrap;
+                font-size: 8.8pt;
+                background: #f8fafc;
+            }
+            .ps-footer {
+                margin-top: 8px;
+                font-size: 7.5pt;
+                color: #64748b;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="view-home" class="view-container active">
+        <header>
+            <div class="header-brand">
+                <div class="header-title">
+                    <span class="roca-word" onclick="openConfigModal()" title="Ajustes del sistema">ROCA</span><span class="master-word">MASTER</span>
+                </div>
+                <div class="brand-badge" aria-label="Isover Saint-Gobain">
+                    <svg width="108" height="14" viewBox="0 0 180 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="3" width="54" height="18" rx="3" fill="#FFDD00"/>
+                        <text x="27" y="16" font-family="Arial,sans-serif" font-size="11.5" font-weight="900" fill="#254A9A" text-anchor="middle">isover</text>
+                        <text x="62" y="16" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.8">SAINT-GOBAIN</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="Cambiar Tema">
+                    <svg id="themeIcon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"></svg>
+                </button>
+                <label class="icon-btn" title="Importar Copia">
+                    <input type="file" id="importFile" accept=".json,.txt" style="display:none;" onchange="importData(event)" />
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </label>
+                <button class="icon-btn" onclick="exportData()" title="Guardar Local">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </button>
+                <button class="icon-btn cloud-btn" onclick="shareToCloud()" title="Compartir Copia">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="home-controls">
+            <div class="home-tabs">
+                <button type="button" class="home-tab-btn active" id="tab-records" onclick="switchHomeTab('records')">
+                    Fabricaciones <span class="tab-count" id="count-records">0</span>
+                </button>
+                <button type="button" class="home-tab-btn" id="tab-catalog" onclick="switchHomeTab('catalog')">
+                    Catálogo base <span class="tab-count" id="count-catalog">292</span>
+                </button>
+            </div>
+
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar por KD, Nombre..." readonly data-kb="text" />
+
+            <div class="family-chips hidden" id="familyChips"></div>
+        </div>
+
+        <div class="record-list" id="recordList"></div>
+
+        <div class="fab-container fab-right" style="bottom:20px; z-index:90;">
+            <button class="fab-main" onclick="openForm(null)" title="Nuevo registro">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="view-form" class="view-container">
+        <header id="formHeader">
+            <div id="formTitle">NUEVO <span style="color:var(--color-yellow)">REGISTRO</span></div>
+        </header>
+
+        <div class="live-dashboard" id="liveDashboard">
+            <button class="dash-close-btn" onclick="toggleDashboard(event)">✕</button>
+            <div class="machine-grid">
+                <div class="stat-item"><span class="lbl-sm">Velocidad</span><span class="val-md" id="calc-vel">0.00</span><span class="unit-sm">m/min</span></div>
+                <div class="stat-item"><span class="lbl-sm">Báscula</span><span class="val-md" id="calc-bas">0.00</span><span class="unit-sm">kg</span></div>
+                <div class="stat-item"><span class="lbl-sm">Capas</span><span class="val-md" id="calc-cap" style="color:var(--color-yellow)">0</span><span class="unit-sm" id="calc-cap-real" style="color:#fef08a">(0.0)</span></div>
+            </div>
+
+            <div class="dash-ext" style="width:75%; height:2px; margin:0 auto 15px; background:linear-gradient(90deg,transparent, rgba(96,165,250,.5), transparent); border-radius:50%;"></div>
+
+            <div class="hero-section">
+                <div class="hero-box">
+                    <div class="dash-ext hero-title">PESO PIEZA (G)</div>
+                    <div class="val-lbl dash-normal-only" style="margin-bottom:2px;">PESO PIEZA (G)</div>
+                    <div class="hero-values">
+                        <div class="val-col min-col dash-ext"><div class="val-lbl">MÍN</div><div class="val-num" id="calc-peso-min">0</div></div>
+                        <div class="val-col nom-col">
+                            <div class="val-lbl dash-ext">NOMINAL</div>
+                            <div class="val-num" id="calc-peso-nom">0</div>
+                        </div>
+                        <div class="val-col max-col dash-ext"><div class="val-lbl">MÁX</div><div class="val-num" id="calc-peso-max">0</div></div>
+                    </div>
+                    <div class="val-details dash-ext" id="det-pieza-ext">Desnudo: <span id="calc-peso-des" style="color:#fff; font-weight:bold;">0</span> | Complejo: <span id="calc-peso-com" style="color:#fff; font-weight:bold;">0</span></div>
+                    <div class="val-details dash-normal-only" id="calc-peso-rango">Mín: 0 - Máx: 0</div>
+                </div>
+
+                <div class="hero-box dash-ext hidden" id="box-paquete">
+                    <div style="width:40%; height:1px; margin:15px auto; background:linear-gradient(90deg,transparent, rgba(255,255,255,.15), transparent);"></div>
+                    <div class="hero-title" style="color:#c084fc;">PESO PAQUETE (KG)</div>
+                    <div class="hero-values">
+                        <div class="val-col min-col"><div class="val-lbl">MÍN</div><div class="val-num" id="calc-paq-min">0.000</div></div>
+                        <div class="val-col nom-col paq">
+                            <div class="val-lbl">NOMINAL</div>
+                            <div class="val-num" id="calc-paq-nom">0.000</div>
+                        </div>
+                        <div class="val-col max-col"><div class="val-lbl">MÁX</div><div class="val-num" id="calc-paq-max">0.000</div></div>
+                    </div>
+                    <div class="val-details" id="det-paq-ext">Desnudo: <span id="calc-paq-des" style="color:#fff; font-weight:bold;">0.000</span> | Complejo: <span id="calc-paq-com" style="color:#fff; font-weight:bold;">0.000</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <input type="hidden" id="f-id" />
+
+            <div class="section-card open">
+                <div class="section-title" onclick="toggleSection(this)"><span>PRODUCTO FÍSICO</span></div>
+                <div class="section-content">
+                    <div class="row">
+                        <div class="col" style="flex: 1.5;"><label>CÓDIGO (KD)</label><input type="text" id="f-kd" class="roca-input" readonly data-kb="num" placeholder="Ej: KD67800" /></div>
+                        <div class="col"><label>FECHA / DÍA</label><input type="date" id="f-fecha" class="roca-input" style="color:var(--text-label); padding: 8px;" onchange="markDirty()" /></div>
+                    </div>
+
+                    <label>NOMBRE DEL PRODUCTO</label>
+                    <input type="text" id="f-nombre" class="roca-input" readonly data-kb="text" style="margin-bottom: 12px;" />
+
+                    <div class="row">
+                        <div class="col"><label>ESPESOR <span class="ref-note">(mm)</span></label><input type="text" id="f-espesor" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>LARGO <span class="ref-note">(mm)</span></label><input type="text" id="f-largo" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>ANCHO <span class="ref-note">(mm)</span></label><input type="text" id="f-ancho" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+
+                    <div class="row" style="background: rgba(150,150,150,0.06); padding: 10px; border-radius: 8px; align-items: flex-end;">
+                        <div class="col"><label style="text-align: center;">DENSIDAD NOM.</label><input type="text" id="f-densidad" class="roca-input text-center" readonly data-kb="num" /></div>
+                        <div class="col"><label style="color:var(--color-green); text-align: center;">TOLERANCIA (+)</label><input type="text" id="f-tolPlus" class="roca-input text-center" style="color:var(--color-green);" readonly data-kb="num" /></div>
+                        <div class="col"><label style="color:var(--color-red); text-align: center;">TOLERANCIA (-)</label><input type="text" id="f-tolMinus" class="roca-input text-center" style="color:var(--color-red);" readonly data-kb="num" /></div>
+                    </div>
+
+                    <div class="row" style="margin-top: 15px; align-items: flex-end;">
+                        <div class="col">
+                            <label style="color:var(--color-purple);">UDS / PAQ.</label>
+                            <input type="text" id="f-uds" class="roca-input" readonly data-kb="num" value="1" />
+                        </div>
+                        <div class="col">
+                            <label>% AGLOMERANTE</label>
+                            <div style="position:relative; display:flex; align-items:center;">
+                                <input type="text" id="f-aglomerante" class="roca-input text-center" readonly data-kb="num" style="padding-right: 25px;" />
+                                <span style="position:absolute; right:12px; color:var(--text-label); font-weight:900; font-size:1.1rem; pointer-events:none;">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 12px; align-items: flex-end;">
+                        <div class="col"><label>COMP. 1 <span class="ref-note">(g/m²)</span></label><input type="text" id="f-c1" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>COMP. 2 <span class="ref-note">(g/m²)</span></label><input type="text" id="f-c2" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+
+                    <input type="hidden" id="f-escL" value="0" />
+                    <input type="hidden" id="f-escA" value="0" />
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>PARÁMETROS DE LÍNEA</span></div>
+                <div class="section-content">
+                    <div class="row">
+                        <div class="col"><label>TIRADA <span class="ref-note">(Kg/h)</span></label><input type="text" id="f-tirada" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>R. CREPADO (RC)</label><input type="text" id="f-rc" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>ANCHO PROD. <span class="ref-note">(mm)</span></label><input type="text" id="f-anchoProd" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>ANCHO REAL <span class="ref-note">(mm)</span></label><input type="text" id="f-anchoReal" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" style="flex: 1.2;"><label>GRAMAJE FIELTRO</label><input type="text" id="f-gramaje" class="roca-input" readonly data-kb="num" value="400" /></div>
+                        <div class="col" style="flex: 1;">
+                            <label>Nº CAPAS (SIERRA)</label>
+                            <div class="segment-control">
+                                <button type="button" class="segment-btn active" id="btn-mult-1" onclick="setMultiplicador(1, true)">1</button>
+                                <button type="button" class="segment-btn" id="btn-mult-2" onclick="setMultiplicador(2, true)">2</button>
+                                <button type="button" class="segment-btn" id="btn-mult-3" onclick="setMultiplicador(3, true)">3</button>
+                            </div>
+                            <input type="hidden" id="f-multiplicador" value="1" />
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="f-velocidad" />
+                    <input type="hidden" id="f-bascula" />
+                    <input type="hidden" id="f-capas" />
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>AJUSTES DE MÁQUINA</span></div>
+                <div class="section-content">
+                    <label style="color:var(--input-focus); margin-bottom: 8px;">VALORES REALES DE TRABAJO</label>
+
+                    <div class="row" style="margin-bottom: 4px;">
+                        <div class="col"><label>VELOCIDAD REAL</label><input type="text" id="f-velocidadReal" class="roca-input" readonly data-kb="num" placeholder="m/min" /></div>
+                        <div class="col"><label>BÁSCULA VACÍO</label><input type="text" id="f-basculaVacio" class="roca-input" readonly data-kb="num" placeholder="Kg" /></div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 14px; background: rgba(0,0,0,0.12); border-radius: 8px; padding: 8px; justify-content: center;">
+                        <div id="calc-tirada-real" style="font-size: 1.1rem; color: var(--color-yellow); font-weight: 900; text-align: center;">Tirada Real: -</div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 4px;">
+                        <div class="col"><label>BÁSCULA REAL</label><input type="text" id="f-basculaReal" class="roca-input" readonly data-kb="num" placeholder="Kg" /></div>
+                        <div class="col"><label>CAPAS REALES</label><input type="text" id="f-capasReal" class="roca-input" readonly data-kb="num" placeholder="Nº" /></div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 18px; background: rgba(0,0,0,0.12); border-radius: 8px; padding: 8px;">
+                        <div class="col"><div id="dif-bascula" style="font-size: 1.05rem; color: var(--text-label); font-weight: 900; text-align: center;">Dif: -</div></div>
+                        <div class="col"><div id="dif-capas" style="font-size: 1.05rem; color: var(--text-label); font-weight: 900; text-align: center;">Dif: -</div></div>
+                    </div>
+
+                    <label>ANCHO PRI./Kn</label>
+                    <div class="row">
+                        <div class="col"><input type="text" id="f-anchoPri1" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col" style="flex:0; display:flex; align-items:center; color:gray; font-weight:bold; font-size:1.4rem;">/</div>
+                        <div class="col"><input type="text" id="f-anchoPri2" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+
+                    <div class="row" style="align-items: flex-end;">
+                        <div class="col"><label>PULIDORA</label><input type="text" id="f-pulidora" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col" style="flex: 1;">
+                            <label>PULIDO OBLIGAT.</label>
+                            <div class="segment-control">
+                                <button type="button" class="segment-btn" id="btn-pulido-si" onclick="setPulido('SI', true)">SÍ</button>
+                                <button type="button" class="segment-btn" id="btn-pulido-no" onclick="setPulido('NO', true)">NO</button>
+                            </div>
+                            <input type="hidden" id="f-pulidoObligatorio" value="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>ESTUFA - CAJONES</span></div>
+                <div class="section-content">
+                    <div class="row" style="margin-bottom: 15px; align-items: flex-end;">
+                        <div class="col" style="flex: 1;"><label>ALTURA</label><input type="text" id="f-estufaGen" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col" style="flex: 1;">
+                            <label>MODO</label>
+                            <div class="segment-control">
+                                <button type="button" class="segment-btn active" id="btn-estufa-par" onclick="setEstufaModo('PAR', true)" style="font-size: 0.9rem; padding: 0;">PAR</button>
+                                <button type="button" class="segment-btn" id="btn-estufa-vel" onclick="setEstufaModo('VEL', true)" style="font-size: 0.9rem; padding: 0;">VEL</button>
+                            </div>
+                            <input type="hidden" id="f-estufaModo" value="PAR" />
+                        </div>
+                        <div class="col" style="flex: 1.2;"><label>EST. M. ENFRIAMIENTO</label><input type="text" id="f-mesaEnfEstufa" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+
+                    <div class="estufa-grid">
+                        <div></div>
+                        <div style="font-size:0.75rem; color:var(--text-label); text-align:center; font-weight:900;">TEMPERATURA</div>
+                        <div style="font-size:0.75rem; color:var(--text-label); text-align:center; font-weight:900;">REVOLUCIONES</div>
+                        <div class="estufa-lbl">C. 1</div><input type="text" id="f-cajon1T" class="roca-input text-center" readonly data-kb="num" /><input type="text" id="f-cajon1R" class="roca-input text-center" readonly data-kb="num" />
+                        <div class="estufa-lbl">C. 2</div><input type="text" id="f-cajon2T" class="roca-input text-center" readonly data-kb="num" /><input type="text" id="f-cajon2R" class="roca-input text-center" readonly data-kb="num" />
+                        <div class="estufa-lbl">C. 3</div><input type="text" id="f-cajon3T" class="roca-input text-center" readonly data-kb="num" /><input type="text" id="f-cajon3R" class="roca-input text-center" readonly data-kb="num" />
+                        <div class="estufa-lbl">C. 4</div><input type="text" id="f-cajon4T" class="roca-input text-center" readonly data-kb="num" /><input type="text" id="f-cajon4R" class="roca-input text-center" readonly data-kb="num" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>CREPADORA</span></div>
+                <div class="section-content">
+                    <div class="row">
+                        <div class="col"><label>H1</label><input type="text" id="f-h1" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>H2</label><input type="text" id="f-h2" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>H3</label><input type="text" id="f-h3" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>H4</label><input type="text" id="f-h4" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>H5</label><input type="text" id="f-h5" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>H6</label><input type="text" id="f-h6" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>ESTIRAMIENTOS</span></div>
+                <div class="section-content">
+                    <div class="estiramientos-grid">
+                        <div class="col"><label>S8 ESTUFA INF. <span class="ref-note">(%)</span></label><input type="text" id="f-estP15" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S8 ESTUFA SUP. <span class="ref-note">(%)</span></label><input type="text" id="f-estP16" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S9 REF. Y SIERRAS <span class="ref-note">(%)</span></label><input type="text" id="f-estP17" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S10 T. PULIDORA <span class="ref-note">(%)</span></label><input type="text" id="f-estP32" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S11 PULID. BANDAS <span class="ref-note">(%)</span></label><input type="text" id="f-estP19" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S11 ROD. FOSO BREA <span class="ref-note">(%)</span></label><input type="text" id="f-estP20" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S12 ENFR. BREA <span class="ref-note">(%)</span></label><input type="text" id="f-estP21" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S13 CATERPILLAR <span class="ref-note">(%)</span></label><input type="text" id="f-estP22" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S14 SIERRAS TRANSV. <span class="ref-note">(%)</span></label><input type="text" id="f-estP23" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>ESTIR. TRITURAD. <span class="ref-note">(%)</span></label><input type="text" id="f-estTrit" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S15 EVAC. SIERRAS <span class="ref-note">(%)</span></label><input type="text" id="f-estP25" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S16 ELEV. PANELES <span class="ref-note">(%)</span></label><input type="text" id="f-estP26" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S17 1ER TRANSFER <span class="ref-note">(%)</span></label><input type="text" id="f-estP27" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S2 ROD. ANTES "Z" <span class="ref-note">(%)</span></label><input type="text" id="f-estP18" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S3 MÁQUINA COSER <span class="ref-note">(%)</span></label><input type="text" id="f-estP31" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>S4 ALIM. ENROLLAD. <span class="ref-note">(%)</span></label><input type="text" id="f-estP28" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card" style="margin-bottom: 40px; border-color: var(--color-purple);">
+                <div class="section-title" onclick="toggleSection(this)"><span style="color:var(--color-purple)">OBSERVACIONES / NOTAS</span></div>
+                <div class="section-content">
+                    <div class="row" style="margin-bottom: 0;">
+                        <div class="col">
+                            <input type="text" id="f-observaciones" class="roca-input" readonly data-kb="text" placeholder="Añade notas sobre la fabricación..." style="text-transform: none; font-size: 1rem; padding: 12px;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fab-container fab-left" id="fabBack">
+            <button class="fab-main" onclick="requestGoHome()" title="Volver">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+        </div>
+
+        <div class="fab-container fab-right" id="formFab">
+            <button class="fab-main" onclick="toggleFab(event)" title="Acciones">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+            </button>
+            <div class="fab-options" id="fabOptions">
+                <div class="fab-pill teal" id="fab-btn-copy" onclick="copySummary()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copiar resumen
+                </div>
+                <div class="fab-pill orange" id="fab-btn-pdf" onclick="exportToPDF()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    Imprimir / PDF A4
+                </div>
+                <div class="fab-pill red" id="fab-btn-delete" onclick="deleteCurrentRecord()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Borrar Histórico
+                </div>
+                <div class="fab-pill green" id="fab-btn-clone" onclick="cloneToNew()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Usar para HOY
+                </div>
+                <div class="fab-pill blue" id="fab-btn-update" onclick="saveRecord()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Actualizar Cambios
+                </div>
+                <div class="fab-pill blue" id="fab-btn-save" onclick="saveRecord()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Guardar Nuevo
+                </div>
+                <div class="fab-pill purple" onclick="toggleDashboard(event)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v6h6M20 10V4h-6M10 4H4v6M14 20h6v-6"/></svg>
+                    Ampliar Calculadora
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="historyModalTitle">Historial</h3>
+            <p id="historyModalDesc">Selecciona una fecha anterior:</p>
+            <div id="historyList" class="history-list"></div>
+            <button class="btn-modal btn-cancel" style="margin-top:15px; width:100%;" onclick="document.getElementById('historyModal').classList.remove('show')">
+                Volver
+            </button>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-overlay" style="z-index: 6000;">
+        <div class="modal-content" style="text-align: center;">
+            <h3 id="confirmTitle" style="margin-bottom: 6px;">Confirmar</h3>
+            <p id="confirmDesc" style="margin-bottom: 20px;">¿Estás seguro?</p>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-modal btn-cancel" onclick="closeConfirm()">Cancelar</button>
+                <button class="btn-modal btn-danger" onclick="executeConfirm()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="configModal" class="modal-overlay" style="z-index: 6000;">
+        <div class="modal-content" style="text-align: center;">
+            <h3 style="margin-bottom: 6px; color: var(--color-yellow);">Ajustes del Sistema</h3>
+            <p style="margin-bottom: 14px;">Tiempo de cierre automático del teclado (segundos):</p>
+            <input type="number" id="kbTimeoutInput" class="roca-input text-center" style="margin-bottom: 18px; font-size: 1.9rem;" min="2" step="0.5" />
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-modal btn-cancel" onclick="closeConfigModal()">Cancelar</button>
+                <button class="btn-modal" style="background: var(--color-green);" onclick="saveConfig()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-keyboard" id="customKeyboard">
+        <div id="kb-text">
+            <div class="kb-row">
+                <button class="kb-btn" onclick="kbInput('1')">1</button><button class="kb-btn" onclick="kbInput('2')">2</button>
+                <button class="kb-btn" onclick="kbInput('3')">3</button><button class="kb-btn" onclick="kbInput('4')">4</button>
+                <button class="kb-btn" onclick="kbInput('5')">5</button><button class="kb-btn" onclick="kbInput('6')">6</button>
+                <button class="kb-btn" onclick="kbInput('7')">7</button><button class="kb-btn" onclick="kbInput('8')">8</button>
+                <button class="kb-btn" onclick="kbInput('9')">9</button><button class="kb-btn" onclick="kbInput('0')">0</button>
+            </div>
+            <div class="kb-row">
+                <button class="kb-btn" onclick="kbInput('Q')">Q</button><button class="kb-btn" onclick="kbInput('W')">W</button>
+                <button class="kb-btn" onclick="kbInput('E')">E</button><button class="kb-btn" onclick="kbInput('R')">R</button>
+                <button class="kb-btn" onclick="kbInput('T')">T</button><button class="kb-btn" onclick="kbInput('Y')">Y</button>
+                <button class="kb-btn" onclick="kbInput('U')">U</button><button class="kb-btn" onclick="kbInput('I')">I</button>
+                <button class="kb-btn" onclick="kbInput('O')">O</button><button class="kb-btn" onclick="kbInput('P')">P</button>
+            </div>
+            <div class="kb-row" style="padding: 0 10px;">
+                <button class="kb-btn" onclick="kbInput('A')">A</button><button class="kb-btn" onclick="kbInput('S')">S</button>
+                <button class="kb-btn" onclick="kbInput('D')">D</button><button class="kb-btn" onclick="kbInput('F')">F</button>
+                <button class="kb-btn" onclick="kbInput('G')">G</button><button class="kb-btn" onclick="kbInput('H')">H</button>
+                <button class="kb-btn" onclick="kbInput('J')">J</button><button class="kb-btn" onclick="kbInput('K')">K</button>
+                <button class="kb-btn" onclick="kbInput('L')">L</button>
+            </div>
+            <div class="kb-row" style="padding: 0 20px;">
+                <button class="kb-btn" onclick="kbInput('Z')">Z</button><button class="kb-btn" onclick="kbInput('X')">X</button>
+                <button class="kb-btn" onclick="kbInput('C')">C</button><button class="kb-btn" onclick="kbInput('V')">V</button>
+                <button class="kb-btn" onclick="kbInput('B')">B</button><button class="kb-btn" onclick="kbInput('N')">N</button>
+                <button class="kb-btn" onclick="kbInput('M')">M</button><button class="kb-btn backspace" onclick="kbBackspace()">⌫</button>
+            </div>
+            <div class="kb-row">
+                <button class="kb-btn action wide" style="background:#059669;" onclick="kbOk()">OK</button>
+                <button class="kb-btn space" onclick="kbInput(' ')">_</button>
+                <button class="kb-btn switch" onclick="kbInput('-')">-</button>
+                <button class="kb-btn switch" onclick="kbInput('.')">.</button>
+                <button class="kb-btn action wide" onclick="kbTab()">⇥ SIG</button>
+            </div>
+        </div>
+
+        <div id="kb-num">
+            <div class="num-grid">
+                <button class="kb-btn" onclick="kbInput('7')">7</button>
+                <button class="kb-btn" onclick="kbInput('8')">8</button>
+                <button class="kb-btn" onclick="kbInput('9')">9</button>
+                <button class="kb-btn backspace" onclick="kbBackspace()">⌫</button>
+
+                <button class="kb-btn" onclick="kbInput('4')">4</button>
+                <button class="kb-btn" onclick="kbInput('5')">5</button>
+                <button class="kb-btn" onclick="kbInput('6')">6</button>
+                <button class="kb-btn switch" style="color:var(--color-red); font-weight:900;" onclick="kbClear()">CLR</button>
+
+                <button class="kb-btn" onclick="kbInput('1')">1</button>
+                <button class="kb-btn" onclick="kbInput('2')">2</button>
+                <button class="kb-btn" onclick="kbInput('3')">3</button>
+                <button class="kb-btn action" style="background:#059669; font-size:1.25rem;" onclick="kbOk()">OK</button>
+
+                <button class="kb-btn" id="kb-btn-dot" onclick="kbInput('.')">.</button>
+                <button class="kb-btn action" id="kb-btn-kd-special" style="display:none; font-size:1.25rem; background:var(--color-purple);" onclick="kbInput('KD')">KD</button>
+                <button class="kb-btn" onclick="kbInput('0')">0</button>
+                <button class="kb-btn" onclick="kbInput('-')">-</button>
+                <button class="kb-btn action" style="font-size:1.25rem;" onclick="kbTab()">⇥ SIG</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"><span id="toastIcon"></span><span id="toastMsg"></span></div>
+    <div id="printSheet"></div>
+
+    <script>
+        const DB_KEY = 'roca_master_db_v2';
+        const BASE_CATALOG = [{"codigo":"KD70977","nombre":"ACOUSTIPAN","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD70977","nombreGuardado":"ACOUSTIPAN","isCustom":true},{"codigo":"KD71384","nombre":"ACOUSTIPAN","esp":"80","largo":"1200","ancho":"1000","id":"BASE_KD71384","nombreGuardado":"ACOUSTIPAN","isCustom":true},{"codigo":"KD61277","nombre":"ACUSTILAINE 100","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD61277","nombreGuardado":"ACUSTILAINE 100","isCustom":true},{"codigo":"KD61279","nombre":"ACUSTILAINE 100","esp":"80","largo":"1350","ancho":"600","id":"BASE_KD61279","nombreGuardado":"ACUSTILAINE 100","isCustom":true},{"codigo":"KD60936","nombre":"ACUSTILAINE 100","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD60936","nombreGuardado":"ACUSTILAINE 100","isCustom":true},{"codigo":"KD61280","nombre":"ACUSTILAINE 100","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD61280","nombreGuardado":"ACUSTILAINE 100","isCustom":true},{"codigo":"KD62804","nombre":"ACUSTILAINE 100 (EX)","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD62804","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD10619","nombre":"ACUSTILAINE 100 (EX)","esp":"120","largo":"1200","ancho":"600","id":"BASE_KD10619","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD62809","nombre":"ACUSTILAINE 100 (EX)","esp":"100","largo":"1200","ancho":"600","id":"BASE_KD62809","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD62808","nombre":"ACUSTILAINE 100 (EX)","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD62808","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD62807","nombre":"ACUSTILAINE 100 (EX)","esp":"60","largo":"1200","ancho":"600","id":"BASE_KD62807","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD62806","nombre":"ACUSTILAINE 100 (EX)","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD62806","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD62805","nombre":"ACUSTILAINE 100 (EX)","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD62805","nombreGuardado":"ACUSTILAINE 100 (EX)","isCustom":true},{"codigo":"KD61996","nombre":"ACUSTILAINE 70","esp":"50","largo":"1350","ancho":"400","id":"BASE_KD61996","nombreGuardado":"ACUSTILAINE 70","isCustom":true},{"codigo":"KD22910","nombre":"ACUSTILAINE 70","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD22910","nombreGuardado":"ACUSTILAINE 70","isCustom":true},{"codigo":"KD22911","nombre":"ACUSTILAINE 70","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD22911","nombreGuardado":"ACUSTILAINE 70","isCustom":true},{"codigo":"KD24982","nombre":"ACUSTILAINE 70","esp":"40","largo":"1350","ancho":"400","id":"BASE_KD24982","nombreGuardado":"ACUSTILAINE 70","isCustom":true},{"codigo":"KD23146","nombre":"ACUSTILAINE 70","esp":"30","largo":"1350","ancho":"600","id":"BASE_KD23146","nombreGuardado":"ACUSTILAINE 70","isCustom":true},{"codigo":"KD23064","nombre":"ACUSTILAINE 70 - PALET","esp":"60","largo":"1350","ancho":"600","id":"BASE_KD23064","nombreGuardado":"ACUSTILAINE 70 - PALET","isCustom":true},{"codigo":"KD18245","nombre":"ACUSTILAINE 70 - PALET","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD18245","nombreGuardado":"ACUSTILAINE 70 - PALET","isCustom":true},{"codigo":"KD45394","nombre":"ACUSTILAINE 70 - PALET","esp":"60","largo":"1350","ancho":"400","id":"BASE_KD45394","nombreGuardado":"ACUSTILAINE 70 - PALET","isCustom":true},{"codigo":"KD18105","nombre":"ACUSTILAINE 70 - PALET","esp":"80","largo":"1350","ancho":"600","id":"BASE_KD18105","nombreGuardado":"ACUSTILAINE 70 - PALET","isCustom":true},{"codigo":"KD62797","nombre":"ACUSTILAINE 75 (EX)","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD62797","nombreGuardado":"ACUSTILAINE 75 (EX)","isCustom":true},{"codigo":"KD62801","nombre":"ACUSTILAINE 75 (EX)","esp":"100","largo":"1200","ancho":"600","id":"BASE_KD62801","nombreGuardado":"ACUSTILAINE 75 (EX)","isCustom":true},{"codigo":"KD62303","nombre":"ACUSTILAINE 75 (EX)","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD62303","nombreGuardado":"ACUSTILAINE 75 (EX)","isCustom":true},{"codigo":"KD62798","nombre":"ACUSTILAINE 75 (EX)","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD62798","nombreGuardado":"ACUSTILAINE 75 (EX)","isCustom":true},{"codigo":"KD62799","nombre":"ACUSTILAINE 75 (EX)","esp":"60","largo":"1200","ancho":"600","id":"BASE_KD62799","nombreGuardado":"ACUSTILAINE 75 (EX)","isCustom":true},{"codigo":"KD62800","nombre":"ACUSTILAINE 75 (EX)","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD62800","nombreGuardado":"ACUSTILAINE 75 (EX)","isCustom":true},{"codigo":"KD57177","nombre":"ACUSTILAINE E","esp":"40","largo":"1350","ancho":"400","id":"BASE_KD57177","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD57197","nombre":"ACUSTILAINE E","esp":"60","largo":"1350","ancho":"400","id":"BASE_KD57197","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD57176","nombre":"ACUSTILAINE E","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD57176","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD10300","nombre":"ACUSTILAINE E","esp":"70","largo":"1350","ancho":"400","id":"BASE_KD10300","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD57196","nombre":"ACUSTILAINE E","esp":"60","largo":"1350","ancho":"600","id":"BASE_KD57196","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD10199","nombre":"ACUSTILAINE E","esp":"70","largo":"1200","ancho":"600","id":"BASE_KD10199","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD57181","nombre":"ACUSTILAINE E","esp":"50","largo":"1350","ancho":"400","id":"BASE_KD57181","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD10019","nombre":"ACUSTILAINE E","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD10019","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD59236","nombre":"ACUSTILAINE E","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD59236","nombreGuardado":"ACUSTILAINE E","isCustom":true},{"codigo":"KD26183","nombre":"ACUSTILAINE MD - PALET","esp":"40","largo":"1350","ancho":"400","id":"BASE_KD26183","nombreGuardado":"ACUSTILAINE MD - PALET","isCustom":true},{"codigo":"KD13949","nombre":"ACUSTILAINE MD PALET","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD13949","nombreGuardado":"ACUSTILAINE MD PALET","isCustom":true},{"codigo":"KD18307","nombre":"ACUSTILAINE MD - PALET","esp":"60","largo":"1350","ancho":"600","id":"BASE_KD18307","nombreGuardado":"ACUSTILAINE MD - PALET","isCustom":true},{"codigo":"KD31608","nombre":"ACUSTILAINE MD - PALET","esp":"60","largo":"1350","ancho":"400","id":"BASE_KD31608","nombreGuardado":"ACUSTILAINE MD - PALET","isCustom":true},{"codigo":"KD13950","nombre":"ACUSTILAINE MD - PALET","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD13950","nombreGuardado":"ACUSTILAINE MD - PALET","isCustom":true},{"codigo":"KD23544","nombre":"ACUSTILAINE MD 50","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD23544","nombreGuardado":"ACUSTILAINE MD 50","isCustom":true},{"codigo":"KD10588","nombre":"ACUTEX","esp":"20","largo":"1200","ancho":"600","id":"BASE_KD10588","nombreGuardado":"ACUTEX","isCustom":true},{"codigo":"KD10587","nombre":"ACUTEX","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD10587","nombreGuardado":"ACUTEX","isCustom":true},{"codigo":"KD10139","nombre":"ALPHATOIT","esp":"100","largo":"1000","ancho":"1200","id":"BASE_KD10139","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"KD10138","nombre":"ALPHATOIT","esp":"50","largo":"1000","ancho":"1200","id":"BASE_KD10138","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"KD10137","nombre":"ALPHATOIT","esp":"40","largo":"1000","ancho":"1200","id":"BASE_KD10137","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"KD10795","nombre":"ALPHATOIT","esp":"140","largo":"1000","ancho":"1200","id":"BASE_KD10795","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"13205","nombre":"ALPHATOIT","esp":"80","largo":"1000","ancho":"1200","id":"BASE_13205","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"KD10140","nombre":"ALPHATOIT","esp":"120","largo":"1000","ancho":"1200","id":"BASE_KD10140","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"13203","nombre":"ALPHATOIT","esp":"60","largo":"1000","ancho":"1200","id":"BASE_13203","nombreGuardado":"ALPHATOIT","isCustom":true},{"codigo":"13207","nombre":"ALPHATOIT 37","esp":"100","largo":"1000","ancho":"1200","id":"BASE_13207","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13208","nombre":"ALPHATOIT 37","esp":"105","largo":"1000","ancho":"1200","id":"BASE_13208","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13210","nombre":"ALPHATOIT 37","esp":"115","largo":"1000","ancho":"1200","id":"BASE_13210","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13211","nombre":"ALPHATOIT 37","esp":"120","largo":"1000","ancho":"1200","id":"BASE_13211","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13213","nombre":"ALPHATOIT 37","esp":"130","largo":"1000","ancho":"1200","id":"BASE_13213","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13218","nombre":"ALPHATOIT 37","esp":"150","largo":"1000","ancho":"1200","id":"BASE_13218","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13220","nombre":"ALPHATOIT 37","esp":"160","largo":"1000","ancho":"1200","id":"BASE_13220","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"13216","nombre":"ALPHATOIT 37","esp":"140","largo":"1000","ancho":"1200","id":"BASE_13216","nombreGuardado":"ALPHATOIT 37","isCustom":true},{"codigo":"KD10450","nombre":"ALPHATOIT EXPORT","esp":"60","largo":"1000","ancho":"1200","id":"BASE_KD10450","nombreGuardado":"ALPHATOIT EXPORT","isCustom":true},{"codigo":"KD10783","nombre":"ALPHATOIT EXPORT","esp":"140","largo":"1000","ancho":"1200","id":"BASE_KD10783","nombreGuardado":"ALPHATOIT EXPORT","isCustom":true},{"codigo":"KD10377","nombre":"ALPHATOIT EXPORT","esp":"100","largo":"1000","ancho":"1200","id":"BASE_KD10377","nombreGuardado":"ALPHATOIT EXPORT","isCustom":true},{"codigo":"KD10449","nombre":"BX SP 613-40","esp":"40","largo":"980","ancho":"480","id":"BASE_KD10449","nombreGuardado":"BX SP 613-40","isCustom":true},{"codigo":"KD10231","nombre":"BX SP 613-50 SYS","esp":"50","largo":"1000","ancho":"600","id":"BASE_KD10231","nombreGuardado":"BX SP 613-50 SYS","isCustom":true},{"codigo":"KD10192","nombre":"BX SP 623-60","esp":"60","largo":"1000","ancho":"600","id":"BASE_KD10192","nombreGuardado":"BX SP 623-60","isCustom":true},{"codigo":"KD71537","nombre":"BX SP 623-70 VN","esp":"50","largo":"980","ancho":"480","id":"BASE_KD71537","nombreGuardado":"BX SP 623-70 VN","isCustom":true},{"codigo":"KD10455","nombre":"BX SP 623-70 VN","esp":"50","largo":"1200","ancho":"480","id":"BASE_KD10455","nombreGuardado":"BX SP 623-70 VN","isCustom":true},{"codigo":"68415","nombre":"BX-SP 683-200 DRA - NAVAL","esp":"20","largo":"2110","ancho":"1000","id":"BASE_68415","nombreGuardado":"BX-SP 683-200 DRA - NAVAL","isCustom":true},{"codigo":"64240","nombre":"BX-SP 683-200 DRA - NAVAL","esp":"20","largo":"2135","ancho":"1000","id":"BASE_64240","nombreGuardado":"BX-SP 683-200 DRA - NAVAL","isCustom":true},{"codigo":"KD10108","nombre":"BX-SP HP 353-150 DRA NAVAL","esp":"100","largo":"1200","ancho":"600","id":"BASE_KD10108","nombreGuardado":"BX-SP HP 353-150 DRA NAVAL","isCustom":true},{"codigo":"KD10382","nombre":"CHIMNEY RING SLAB","esp":"20","largo":"1200","ancho":"1000","id":"BASE_KD10382","nombreGuardado":"CHIMNEY RING SLAB","isCustom":true},{"codigo":"KD71421","nombre":"EUROBAC","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD71421","nombreGuardado":"EUROBAC","isCustom":true},{"codigo":"KD10560","nombre":"GEOWALL 34","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD10560","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10561","nombre":"GEOWALL 34","esp":"50","largo":"1350","ancho":"400","id":"BASE_KD10561","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10562","nombre":"GEOWALL 34","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD10562","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10799","nombre":"GEOWALL 34","esp":"140","largo":"1350","ancho":"600","id":"BASE_KD10799","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10815","nombre":"GEOWALL 34","esp":"45","largo":"1200","ancho":"600","id":"BASE_KD10815","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10820","nombre":"GEOWALL 34","esp":"80","largo":"1350","ancho":"500","id":"BASE_KD10820","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10757","nombre":"GEOWALL 34","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD10757","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10732","nombre":"GEOWALL 34","esp":"70","largo":"1200","ancho":"600","id":"BASE_KD10732","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10564","nombre":"GEOWALL 34","esp":"60","largo":"1350","ancho":"600","id":"BASE_KD10564","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10566","nombre":"GEOWALL 34","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD10566","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10559","nombre":"GEOWALL 34","esp":"40","largo":"1350","ancho":"400","id":"BASE_KD10559","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10565","nombre":"GEOWALL 34","esp":"80","largo":"1350","ancho":"600","id":"BASE_KD10565","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10558","nombre":"GEOWALL 34","esp":"30","largo":"1350","ancho":"600","id":"BASE_KD10558","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10563","nombre":"GEOWALL 34","esp":"60","largo":"1350","ancho":"400","id":"BASE_KD10563","nombreGuardado":"GEOWALL 34","isCustom":true},{"codigo":"KD10571","nombre":"GEOWALL 35","esp":"60","largo":"1350","ancho":"400","id":"BASE_KD10571","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10572","nombre":"GEOWALL 35","esp":"60","largo":"1350","ancho":"600","id":"BASE_KD10572","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10574","nombre":"GEOWALL 35","esp":"80","largo":"1350","ancho":"600","id":"BASE_KD10574","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10575","nombre":"GEOWALL 35","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD10575","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10577","nombre":"GEOWALL 35","esp":"140","largo":"1350","ancho":"600","id":"BASE_KD10577","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10568","nombre":"GEOWALL 35","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD10568","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10567","nombre":"GEOWALL 35","esp":"40","largo":"1350","ancho":"400","id":"BASE_KD10567","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10570","nombre":"GEOWALL 35","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD10570","nombreGuardado":"GEOWALL 35","isCustom":true},{"codigo":"KD10578","nombre":"GEOWALL 37","esp":"40","largo":"1350","ancho":"400","id":"BASE_KD10578","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10579","nombre":"GEOWALL 37","esp":"40","largo":"1350","ancho":"600","id":"BASE_KD10579","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10580","nombre":"GEOWALL 37","esp":"50","largo":"1350","ancho":"400","id":"BASE_KD10580","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10581","nombre":"GEOWALL 37","esp":"50","largo":"1350","ancho":"600","id":"BASE_KD10581","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10583","nombre":"GEOWALL 37","esp":"60","largo":"1350","ancho":"600","id":"BASE_KD10583","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10584","nombre":"GEOWALL 37","esp":"80","largo":"1350","ancho":"600","id":"BASE_KD10584","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10585","nombre":"GEOWALL 37","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD10585","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"KD10582","nombre":"GEOWALL 37","esp":"60","largo":"1350","ancho":"400","id":"BASE_KD10582","nombreGuardado":"GEOWALL 37","isCustom":true},{"codigo":"72746","nombre":"IXXO","esp":"40","largo":"1000","ancho":"1200","id":"BASE_72746","nombreGuardado":"IXXO","isCustom":true},{"codigo":"KD27120","nombre":"IXXO","esp":"50","largo":"1000","ancho":"1200","id":"BASE_KD27120","nombreGuardado":"IXXO","isCustom":true},{"codigo":"67464","nombre":"IXXO","esp":"80","largo":"1000","ancho":"1200","id":"BASE_67464","nombreGuardado":"IXXO","isCustom":true},{"codigo":"67463","nombre":"IXXO","esp":"60","largo":"1000","ancho":"1200","id":"BASE_67463","nombreGuardado":"IXXO","isCustom":true},{"codigo":"12389","nombre":"IXXO","esp":"130","largo":"1000","ancho":"1200","id":"BASE_12389","nombreGuardado":"IXXO","isCustom":true},{"codigo":"12401","nombre":"IXXO","esp":"100","largo":"1000","ancho":"1200","id":"BASE_12401","nombreGuardado":"IXXO","isCustom":true},{"codigo":"12400","nombre":"IXXO","esp":"120","largo":"1000","ancho":"1200","id":"BASE_12400","nombreGuardado":"IXXO","isCustom":true},{"codigo":"KD10488","nombre":"IXXO","esp":"40","largo":"1000","ancho":"1200","id":"BASE_KD10488","nombreGuardado":"IXXO","isCustom":true},{"codigo":"KD10847","nombre":"IXXO LC","esp":"60","largo":"1000","ancho":"1200","id":"BASE_KD10847","nombreGuardado":"IXXO LC","isCustom":true},{"codigo":"KD28561","nombre":"IXXO LC","esp":"50","largo":"1000","ancho":"1200","id":"BASE_KD28561","nombreGuardado":"IXXO LC","isCustom":true},{"codigo":"KD72457","nombre":"KIT ALPHA PLUS","esp":"30","largo":"1245","ancho":"595","id":"BASE_KD72457","nombreGuardado":"KIT ALPHA PLUS","isCustom":true},{"codigo":"KD10505","nombre":"KIT ALPHA PLUS","esp":"30","largo":"1345","ancho":"595","id":"BASE_KD10505","nombreGuardado":"KIT ALPHA PLUS","isCustom":true},{"codigo":"KD68056","nombre":"MANTA SP 322-G-70 DRA","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD68056","nombreGuardado":"MANTA SP 322-G-70 DRA","isCustom":true},{"codigo":"KD63276","nombre":"MANTA SP 342-G-125 DRA","esp":"40","largo":"5000","ancho":"1000","id":"BASE_KD63276","nombreGuardado":"MANTA SP 342-G-125 DRA","isCustom":true},{"codigo":"KD61697","nombre":"MANTA SP 342-G-125 DRA","esp":"50","largo":"4000","ancho":"1000","id":"BASE_KD61697","nombreGuardado":"MANTA SP 342-G-125 DRA","isCustom":true},{"codigo":"KD25475","nombre":"MANTA SP 342-G-100 DRA","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD25475","nombreGuardado":"MANTA SP 342-G-100 DRA","isCustom":true},{"codigo":"KD10157","nombre":"M-SP 342-130 VR","esp":"30","largo":"7000","ancho":"938","id":"BASE_KD10157","nombreGuardado":"M-SP 342-130 VR","isCustom":true},{"codigo":"KD10218","nombre":"MSP 342-V GM","esp":"30","largo":"6000","ancho":"1000","id":"BASE_KD10218","nombreGuardado":"MSP 342-V GM","isCustom":true},{"codigo":"KD18382","nombre":"M-SP 342-V GM","esp":"25","largo":"8000","ancho":"940","id":"BASE_KD18382","nombreGuardado":"M-SP 342-V GM","isCustom":true},{"codigo":"KD14513","nombre":"M-SP 342-V GM","esp":"25","largo":"8000","ancho":"1000","id":"BASE_KD14513","nombreGuardado":"M-SP 342-V GM","isCustom":true},{"codigo":"KD20278","nombre":"M-SP 342-V-PER-100 GM","esp":"25","largo":"8000","ancho":"960","id":"BASE_KD20278","nombreGuardado":"M-SP 342-V-PER-100 GM","isCustom":true},{"codigo":"KD66599","nombre":"M-SP CH 342-100 VR","esp":"30","largo":"8000","ancho":"925","id":"BASE_KD66599","nombreGuardado":"M-SP CH 342-100 VR","isCustom":true},{"codigo":"KD66598","nombre":"M-SP CH 342-100 VR","esp":"50","largo":"4000","ancho":"925","id":"BASE_KD66598","nombreGuardado":"M-SP CH 342-100 VR","isCustom":true},{"codigo":"KD72437","nombre":"MSP CH 342-100 VR","esp":"30","largo":"8000","ancho":"960","id":"BASE_KD72437","nombreGuardado":"MSP CH 342-100 VR","isCustom":true},{"codigo":"KD66896","nombre":"M-SP CH 342-100 VR","esp":"30","largo":"8000","ancho":"940","id":"BASE_KD66896","nombreGuardado":"M-SP CH 342-100 VR","isCustom":true},{"codigo":"KD71517","nombre":"MSP CH 342-130 VR","esp":"30","largo":"7000","ancho":"925","id":"BASE_KD71517","nombreGuardado":"MSP CH 342-130 VR","isCustom":true},{"codigo":"KD10703","nombre":"PANEL 110 LDR","esp":"180","largo":"2400","ancho":"939","id":"BASE_KD10703","nombreGuardado":"PANEL 110 LDR","isCustom":true},{"codigo":"KD71457","nombre":"PANEL CUBIERTA ISOVER 120","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD71457","nombreGuardado":"PANEL CUBIERTA ISOVER 120","isCustom":true},{"codigo":"KD71458","nombre":"PANEL CUBIERTA ISOVER 120","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD71458","nombreGuardado":"PANEL CUBIERTA ISOVER 120","isCustom":true},{"codigo":"KD71459","nombre":"PANEL CUBIERTA ISOVER 120","esp":"100","largo":"1200","ancho":"600","id":"BASE_KD71459","nombreGuardado":"PANEL CUBIERTA ISOVER 120","isCustom":true},{"codigo":"KD72237","nombre":"PANEL CUBIERTA ISOVER 120","esp":"60","largo":"1200","ancho":"600","id":"BASE_KD72237","nombreGuardado":"PANEL CUBIERTA ISOVER 120","isCustom":true},{"codigo":"KD3010","nombre":"PANEL CUBIERTA ISOVER 150","esp":"40","largo":"1000","ancho":"1200","id":"BASE_KD3010","nombreGuardado":"PANEL CUBIERTA ISOVER 150","isCustom":true},{"codigo":"KD71557","nombre":"PANEL CUBIERTA ISOVER 150","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD71557","nombreGuardado":"PANEL CUBIERTA ISOVER 150","isCustom":true},{"codigo":"KD23106","nombre":"PANEL CUBIERTA ISOVER 150","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD23106","nombreGuardado":"PANEL CUBIERTA ISOVER 150","isCustom":true},{"codigo":"KD10426","nombre":"PANEL CUBIERTA ISOVER 175","esp":"30","largo":"1200","ancho":"1000","id":"BASE_KD10426","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD71440","nombre":"PANEL CUBIERTA ISOVER 175","esp":"100","largo":"1200","ancho":"600","id":"BASE_KD71440","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD71439","nombre":"PANEL CUBIERTA ISOVER 175","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD71439","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD28439","nombre":"PANEL CUBIERTA ISOVER 175","esp":"100","largo":"1000","ancho":"1200","id":"BASE_KD28439","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD18506","nombre":"PANEL CUBIERTA ISOVER 175","esp":"80","largo":"1000","ancho":"1200","id":"BASE_KD18506","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD18505","nombre":"PANEL CUBIERTA ISOVER 175","esp":"60","largo":"1000","ancho":"1200","id":"BASE_KD18505","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD18504","nombre":"PANEL CUBIERTA ISOVER 175","esp":"50","largo":"1000","ancho":"1200","id":"BASE_KD18504","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD18503","nombre":"PANEL CUBIERTA ISOVER 175","esp":"40","largo":"1000","ancho":"1200","id":"BASE_KD18503","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD71438","nombre":"PANEL CUBIERTA ISOVER 175","esp":"60","largo":"1200","ancho":"600","id":"BASE_KD71438","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD71437","nombre":"PANEL CUBIERTA ISOVER 175","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD71437","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD10776","nombre":"PANEL CUBIERTA ISOVER 175","esp":"120","largo":"1000","ancho":"1200","id":"BASE_KD10776","nombreGuardado":"PANEL CUBIERTA ISOVER 175","isCustom":true},{"codigo":"KD10410","nombre":"PANEL NV-40","esp":"100","largo":"1350","ancho":"600","id":"BASE_KD10410","nombreGuardado":"PANEL NV-40","isCustom":true},{"codigo":"KD10428","nombre":"PANEL NV-40","esp":"80","largo":"1200","ancho":"600","id":"BASE_KD10428","nombreGuardado":"PANEL NV-40","isCustom":true},{"codigo":"KD10430","nombre":"PANEL NV-40","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD10430","nombreGuardado":"PANEL NV-40","isCustom":true},{"codigo":"KD10383","nombre":"PANEL NV-50 PALET","esp":"40","largo":"990","ancho":"480","id":"BASE_KD10383","nombreGuardado":"PANEL NV-50 PALET","isCustom":true},{"codigo":"KD10452","nombre":"PANEL NV-50 PALET","esp":"40","largo":"990","ancho":"500","id":"BASE_KD10452","nombreGuardado":"PANEL NV-50 PALET","isCustom":true},{"codigo":"KD10435","nombre":"PANEL NV-70 PALET","esp":"70","largo":"980","ancho":"390","id":"BASE_KD10435","nombreGuardado":"PANEL NV-70 PALET","isCustom":true},{"codigo":"KD10436","nombre":"PANEL NV-70 PALET","esp":"70","largo":"980","ancho":"490","id":"BASE_KD10436","nombreGuardado":"PANEL NV-70 PALET","isCustom":true},{"codigo":"KD10301","nombre":"PANEL NV-70 PALET","esp":"80","largo":"1000","ancho":"450","id":"BASE_KD10301","nombreGuardado":"PANEL NV-70 PALET","isCustom":true},{"codigo":"KD10283","nombre":"PANEL NV-70 PALET","esp":"70","largo":"987","ancho":"490","id":"BASE_KD10283","nombreGuardado":"PANEL NV-70 PALET","isCustom":true},{"codigo":"KD10381","nombre":"PANEL NV-90 PALET","esp":"40","largo":"990","ancho":"480","id":"BASE_KD10381","nombreGuardado":"PANEL NV-90 PALET","isCustom":true},{"codigo":"KD22897","nombre":"PANEL PST","esp":"22","largo":"1200","ancho":"1000","id":"BASE_KD22897","nombreGuardado":"PANEL PST","isCustom":true},{"codigo":"KD10756","nombre":"PANEL SANDWICH 100","esp":"102","largo":"2400","ancho":"1210","id":"BASE_KD10756","nombreGuardado":"PANEL SANDWICH 100","isCustom":true},{"codigo":"KD10409","nombre":"PANEL SANDWICH 100","esp":"101","largo":"2400","ancho":"1150","id":"BASE_KD10409","nombreGuardado":"PANEL SANDWICH 100","isCustom":true},{"codigo":"KD10721","nombre":"PANEL SANDWICH 100","esp":"101","largo":"2400","ancho":"1200","id":"BASE_KD10721","nombreGuardado":"PANEL SANDWICH 100","isCustom":true},{"codigo":"KD10867","nombre":"PANEL SANDWICH 100","esp":"102","largo":"2400","ancho":"1205","id":"BASE_KD10867","nombreGuardado":"PANEL SANDWICH 100","isCustom":true},{"codigo":"KD10489","nombre":"PANEL SANDWICH 100","esp":"126","largo":"2400","ancho":"600","id":"BASE_KD10489","nombreGuardado":"PANEL SANDWICH 100","isCustom":true},{"codigo":"KD10861","nombre":"PANEL SANDWICH 100","esp":"100","largo":"2400","ancho":"1210","id":"BASE_KD10861","nombreGuardado":"PANEL SANDWICH 100","isCustom":true},{"codigo":"KD10427","nombre":"PANEL SANDWICH 100 ACH 9PZ","esp":"130","largo":"2400","ancho":"1210","id":"BASE_KD10427","nombreGuardado":"PANEL SANDWICH 100 ACH 9PZ","isCustom":true},{"codigo":"KD10155","nombre":"PANEL SANDWICH 115 ACH 9PZ","esp":"130","largo":"2400","ancho":"1210","id":"BASE_KD10155","nombreGuardado":"PANEL SANDWICH 115 ACH 9PZ","isCustom":true},{"codigo":"KD10924","nombre":"PANEL SANDWICH 115 BC MEGA","esp":"103","largo":"2400","ancho":"1200","id":"BASE_KD10924","nombreGuardado":"PANEL SANDWICH 115 BC MEGA","isCustom":true},{"codigo":"KD10900","nombre":"PANEL SANDWICH 120","esp":"101","largo":"2400","ancho":"1150","id":"BASE_KD10900","nombreGuardado":"PANEL SANDWICH 120","isCustom":true},{"codigo":"KD10380","nombre":"PANEL SANDWICH 135 ACH 9PZ","esp":"130","largo":"2400","ancho":"1210","id":"BASE_KD10380","nombreGuardado":"PANEL SANDWICH 135 ACH 9PZ","isCustom":true},{"codigo":"KD10156","nombre":"PANEL SANDWICH 85 ACH 9PZ","esp":"130","largo":"2400","ancho":"1210","id":"BASE_KD10156","nombreGuardado":"PANEL SANDWICH 85 ACH 9PZ","isCustom":true},{"codigo":"KD10915","nombre":"PANEL SANDWICH BC 100","esp":"101","largo":"2400","ancho":"1200","id":"BASE_KD10915","nombreGuardado":"PANEL SANDWICH BC 100","isCustom":true},{"codigo":"KD12576","nombre":"PANEL SOLADO","esp":"30","largo":"1200","ancho":"1000","id":"BASE_KD12576","nombreGuardado":"PANEL SOLADO","isCustom":true},{"codigo":"KD22907","nombre":"PANEL SOLADO","esp":"20","largo":"1200","ancho":"1000","id":"BASE_KD22907","nombreGuardado":"PANEL SOLADO","isCustom":true},{"codigo":"KD55936","nombre":"PANEL SOLADO L","esp":"20","largo":"1200","ancho":"600","id":"BASE_KD55936","nombreGuardado":"PANEL SOLADO L","isCustom":true},{"codigo":"KD55937","nombre":"PANEL SOLADO L","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD55937","nombreGuardado":"PANEL SOLADO L","isCustom":true},{"codigo":"KD10468","nombre":"PANEL SOLADO LD","esp":"30","largo":"1200","ancho":"1000","id":"BASE_KD10468","nombreGuardado":"PANEL SOLADO LD","isCustom":true},{"codigo":"KD22567","nombre":"PANEL TRAPECIOS 90 ACH","esp":"39","largo":"1350","ancho":"520","id":"BASE_KD22567","nombreGuardado":"PANEL TRAPECIOS 90 ACH","isCustom":true},{"codigo":"KD40534","nombre":"PR.ROCFLAM","esp":"30","largo":"1000","ancho":"1202","id":"BASE_KD40534","nombreGuardado":"PR.ROCFLAM","isCustom":true},{"codigo":"KD71417","nombre":"PROTISOL 05","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD71417","nombreGuardado":"PROTISOL 05","isCustom":true},{"codigo":"KD71420","nombre":"PROTISOL 07 1V NOIR","esp":"50","largo":"1200","ancho":"1200","id":"BASE_KD71420","nombreGuardado":"PROTISOL 07 1V NOIR","isCustom":true},{"codigo":"KD71419","nombre":"PROTISOL 07 1V NOIR","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD71419","nombreGuardado":"PROTISOL 07 1V NOIR","isCustom":true},{"codigo":"KD71418","nombre":"PROTISOL 07 1V NOIR","esp":"30","largo":"1200","ancho":"1200","id":"BASE_KD71418","nombreGuardado":"PROTISOL 07 1V NOIR","isCustom":true},{"codigo":"KD48576","nombre":"PR-PANEL 110 LDR (COQ-SA)","esp":"180","largo":"2400","ancho":"940","id":"BASE_KD48576","nombreGuardado":"PR-PANEL 110 LDR (COQ-SA)","isCustom":true},{"codigo":"KD33018","nombre":"-HP 353-150-CF","esp":"60","largo":"2042","ancho":"962","id":"BASE_KD33018","nombreGuardado":"-HP 353-150-CF","isCustom":true},{"codigo":"KD33019","nombre":"-HP 353-150-CF","esp":"60","largo":"2042","ancho":"1062","id":"BASE_KD33019","nombreGuardado":"-HP 353-150-CF","isCustom":true},{"codigo":"KD33017","nombre":"SP-HP 353-150-CF","esp":"60","largo":"2042","ancho":"862","id":"BASE_KD33017","nombreGuardado":"SP-HP 353-150-CF","isCustom":true},{"codigo":"KD33016","nombre":"-HP 353-150-CF","esp":"60","largo":"2042","ancho":"812","id":"BASE_KD33016","nombreGuardado":"-HP 353-150-CF","isCustom":true},{"codigo":"KD33015","nombre":"SP-HP 353-150-CF","esp":"60","largo":"2042","ancho":"762","id":"BASE_KD33015","nombreGuardado":"SP-HP 353-150-CF","isCustom":true},{"codigo":"KD72821","nombre":"SP-HP-353-120-CF","esp":"55","largo":"2026","ancho":"846","id":"BASE_KD72821","nombreGuardado":"SP-HP-353-120-CF","isCustom":true},{"codigo":"KD10253","nombre":"SP-HP-353-120-CF","esp":"55","largo":"2035","ancho":"1200","id":"BASE_KD10253","nombreGuardado":"SP-HP-353-120-CF","isCustom":true},{"codigo":"KD66378","nombre":"SP-HP-353-120-CF","esp":"55","largo":"2026","ancho":"946","id":"BASE_KD66378","nombreGuardado":"SP-HP-353-120-CF","isCustom":true},{"codigo":"KD10724","nombre":"SP-HP-353-120 - CF","esp":"45","largo":"2035","ancho":"1200","id":"BASE_KD10724","nombreGuardado":"SP-HP-353-120 - CF","isCustom":true},{"codigo":"KD10707","nombre":"SP-HP-353-120-CF","esp":"45","largo":"2035","ancho":"1200","id":"BASE_KD10707","nombreGuardado":"SP-HP-353-120-CF","isCustom":true},{"codigo":"KD66516","nombre":"SP-HP-353-120-CF","esp":"60","largo":"2015","ancho":"1020","id":"BASE_KD66516","nombreGuardado":"SP-HP-353-120-CF","isCustom":true},{"codigo":"KD10109","nombre":"SP-HP-353-144 1V-1V NG FS","esp":"40","largo":"2300","ancho":"1150","id":"BASE_KD10109","nombreGuardado":"SP-HP-353-144 1V-1V NG FS","isCustom":true},{"codigo":"KD71961","nombre":"SP-HP-353-150-CF-ESC95","esp":"60","largo":"2042","ancho":"1062","id":"BASE_KD71961","nombreGuardado":"SP-HP-353-150-CF-ESC95","isCustom":true},{"codigo":"KD71877","nombre":"SP-HP-353-150-CF-ESC95","esp":"60","largo":"2042","ancho":"762","id":"BASE_KD71877","nombreGuardado":"SP-HP-353-150-CF-ESC95","isCustom":true},{"codigo":"KD71878","nombre":"SP-HP-353-150-CF-ESC95","esp":"60","largo":"2042","ancho":"812","id":"BASE_KD71878","nombreGuardado":"SP-HP-353-150-CF-ESC95","isCustom":true},{"codigo":"KD71880","nombre":"SP-HP-353-150-CF-ESC95","esp":"60","largo":"2042","ancho":"862","id":"BASE_KD71880","nombreGuardado":"SP-HP-353-150-CF-ESC95","isCustom":true},{"codigo":"KD71881","nombre":"SP-HP-353-150-CF-ESC95","esp":"60","largo":"2042","ancho":"962","id":"BASE_KD71881","nombreGuardado":"SP-HP-353-150-CF-ESC95","isCustom":true},{"codigo":"KD10151","nombre":"SP-HP-353-160 CF","esp":"55","largo":"2026","ancho":"746","id":"BASE_KD10151","nombreGuardado":"SP-HP-353-160 CF","isCustom":true},{"codigo":"KD67696","nombre":"SP-HP-353-160 P.R. - CF","esp":"55","largo":"2026","ancho":"946","id":"BASE_KD67696","nombreGuardado":"SP-HP-353-160 P.R. - CF","isCustom":true},{"codigo":"KD10036","nombre":"SP-HP-353-160CF-","esp":"55","largo":"2026","ancho":"846","id":"BASE_KD10036","nombreGuardado":"SP-HP-353-160CF-","isCustom":true},{"codigo":"KD10745","nombre":"SP-HP-353-160-CF MEGA","esp":"55","largo":"2026","ancho":"946","id":"BASE_KD10745","nombreGuardado":"SP-HP-353-160-CF MEGA","isCustom":true},{"codigo":"KD48817","nombre":"SP-HP-353-180-CF","esp":"25","largo":"2400","ancho":"1200","id":"BASE_KD48817","nombreGuardado":"SP-HP-353-180-CF","isCustom":true},{"codigo":"KD43495","nombre":"SP-HP-353-180-CF","esp":"25","largo":"2042","ancho":"1062","id":"BASE_KD43495","nombreGuardado":"SP-HP-353-180-CF","isCustom":true},{"codigo":"KD43494","nombre":"SP-HP-353-180-CF","esp":"25","largo":"2042","ancho":"862","id":"BASE_KD43494","nombreGuardado":"SP-HP-353-180-CF","isCustom":true},{"codigo":"KD66436","nombre":"SPINTEX HP 353-150 CF P.P. - PZ - ESC","esp":"50","largo":"2020","ancho":"747","id":"BASE_KD66436","nombreGuardado":"SPINTEX HP 353-150 CF P.P. - PZ - ESC","isCustom":true},{"codigo":"KD66517","nombre":"SPINTEX HP 353-150 CF P.P. - PZ - ESC","esp":"50","largo":"2020","ancho":"837","id":"BASE_KD66517","nombreGuardado":"SPINTEX HP 353-150 CF P.P. - PZ - ESC","isCustom":true},{"codigo":"KD66518","nombre":"SPINTEX HP 353-150 CF P.P. PZ ESC","esp":"50","largo":"2020","ancho":"937","id":"BASE_KD66518","nombreGuardado":"SPINTEX HP 353-150 CF P.P. PZ ESC","isCustom":true},{"codigo":"KD66617","nombre":"SPINTEX HP 353-150 CF P.P. PZ ESC","esp":"50","largo":"2020","ancho":"1047","id":"BASE_KD66617","nombreGuardado":"SPINTEX HP 353-150 CF P.P. PZ ESC","isCustom":true},{"codigo":"KD66620","nombre":"SPINTEX HP 353-150 CF P.P. PZ ESC","esp":"50","largo":"2110","ancho":"837","id":"BASE_KD66620","nombreGuardado":"SPINTEX HP 353-150 CF P.P. PZ ESC","isCustom":true},{"codigo":"KD66621","nombre":"SPINTEX HP 353-150 CF P.P. PZ ESC","esp":"50","largo":"2110","ancho":"937","id":"BASE_KD66621","nombreGuardado":"SPINTEX HP 353-150 CF P.P. PZ ESC","isCustom":true},{"codigo":"KD66619","nombre":"SPINTEX HP 353-150 CF P.P. PZ ESC","esp":"50","largo":"2110","ancho":"747","id":"BASE_KD66619","nombreGuardado":"SPINTEX HP 353-150 CF P.P. PZ ESC","isCustom":true},{"codigo":"KD66339","nombre":"SPINTEX HP 353-150 CF P.P. PZ-ESC","esp":"50","largo":"2020","ancho":"957","id":"BASE_KD66339","nombreGuardado":"SPINTEX HP 353-150 CF P.P. PZ-ESC","isCustom":true},{"codigo":"KD10110","nombre":"SPINTEX HP-353-144 1V-1VN","esp":"50","largo":"2300","ancho":"1150","id":"BASE_KD10110","nombreGuardado":"SPINTEX HP-353-144 1V-1VN","isCustom":true},{"codigo":"KD10554","nombre":"SW SEACOMFORT","esp":"28.5","largo":"1020","ancho":"1200","id":"BASE_KD10554","nombreGuardado":"SW SEACOMFORT","isCustom":true},{"codigo":"KD10556","nombre":"SW SEACOMFORT","esp":"28.5","largo":"803","ancho":"1020","id":"BASE_KD10556","nombreGuardado":"SW SEACOMFORT","isCustom":true},{"codigo":"KD10557","nombre":"SW SEACOMFORT","esp":"28.5","largo":"988","ancho":"1020","id":"BASE_KD10557","nombreGuardado":"SW SEACOMFORT","isCustom":true},{"codigo":"KD10555","nombre":"SW SEACOMFORT","esp":"28.5","largo":"787","ancho":"1020","id":"BASE_KD10555","nombreGuardado":"SW SEACOMFORT","isCustom":true},{"codigo":"KD10912","nombre":"SW SeaComfort Slab 200","esp":"20","largo":"2135","ancho":"1000","id":"BASE_KD10912","nombreGuardado":"SW SeaComfort Slab 200","isCustom":true},{"codigo":"KD10913","nombre":"SW SeaComfort Slab 200","esp":"20","largo":"2200","ancho":"1020","id":"BASE_KD10913","nombreGuardado":"SW SeaComfort Slab 200","isCustom":true},{"codigo":"KD10914","nombre":"SW SeaComfort Slab 200","esp":"20","largo":"2110","ancho":"1000","id":"BASE_KD10914","nombreGuardado":"SW SeaComfort Slab 200","isCustom":true},{"codigo":"KD10596","nombre":"SW SEACOMFORT WIRED MAT","esp":"40","largo":"6000","ancho":"1000","id":"BASE_KD10596","nombreGuardado":"SW SEACOMFORT WIRED MAT","isCustom":true},{"codigo":"KD10753","nombre":"SW SEACOMFORT WIRED MAT","esp":"80","largo":"3000","ancho":"1000","id":"BASE_KD10753","nombreGuardado":"SW SEACOMFORT WIRED MAT","isCustom":true},{"codigo":"KD10598","nombre":"SW SEACOMFORT WIRED MAT","esp":"60","largo":"4000","ancho":"1000","id":"BASE_KD10598","nombreGuardado":"SW SEACOMFORT WIRED MAT","isCustom":true},{"codigo":"KD10597","nombre":"SW SEACOMFORT WIRED MAT","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD10597","nombreGuardado":"SW SEACOMFORT WIRED MAT","isCustom":true},{"codigo":"KD10779","nombre":"TECH ROLL 5.1 VR","esp":"50","largo":"4000","ancho":"1200","id":"BASE_KD10779","nombreGuardado":"TECH ROLL 5.1 VR","isCustom":true},{"codigo":"KD10777","nombre":"TECH ROLL 5.1 VR","esp":"40","largo":"5000","ancho":"1200","id":"BASE_KD10777","nombreGuardado":"TECH ROLL 5.1 VR","isCustom":true},{"codigo":"KD10778","nombre":"TECH ROLL 5.1 VR","esp":"30","largo":"7000","ancho":"1200","id":"BASE_KD10778","nombreGuardado":"TECH ROLL 5.1 VR","isCustom":true},{"codigo":"KD68973","nombre":"TECH SLAB 2.1","esp":"50","largo":"1000","ancho":"600","id":"BASE_KD68973","nombreGuardado":"TECH SLAB 2.1","isCustom":true},{"codigo":"KD68975","nombre":"TECH SLAB 2.1","esp":"100","largo":"1000","ancho":"600","id":"BASE_KD68975","nombreGuardado":"TECH SLAB 2.1","isCustom":true},{"codigo":"KD68976","nombre":"TECH SLAB 2.1","esp":"80","largo":"1000","ancho":"600","id":"BASE_KD68976","nombreGuardado":"TECH SLAB 2.1","isCustom":true},{"codigo":"KD68977","nombre":"TECH SLAB 2.1","esp":"40","largo":"1000","ancho":"600","id":"BASE_KD68977","nombreGuardado":"TECH SLAB 2.1","isCustom":true},{"codigo":"KD10203","nombre":"TECH SLAB 2.1 V2","esp":"100","largo":"1000","ancho":"600","id":"BASE_KD10203","nombreGuardado":"TECH SLAB 2.1 V2","isCustom":true},{"codigo":"KD68996","nombre":"TECH SLAB 2.1 V2","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD68996","nombreGuardado":"TECH SLAB 2.1 V2","isCustom":true},{"codigo":"KD68995","nombre":"TECH SLAB 2.1 V2","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD68995","nombreGuardado":"TECH SLAB 2.1 V2","isCustom":true},{"codigo":"KD68991","nombre":"TECH SLAB HT 6.1","esp":"40","largo":"1000","ancho":"600","id":"BASE_KD68991","nombreGuardado":"TECH SLAB HT 6.1","isCustom":true},{"codigo":"KD68988","nombre":"TECH SLAB HT 6.1","esp":"50","largo":"1000","ancho":"600","id":"BASE_KD68988","nombreGuardado":"TECH SLAB HT 6.1","isCustom":true},{"codigo":"KD70479","nombre":"TECH SLAB HT 6.1","esp":"100","largo":"1000","ancho":"600","id":"BASE_KD70479","nombreGuardado":"TECH SLAB HT 6.1","isCustom":true},{"codigo":"KD68997","nombre":"TECH SLAB MT 2.2 V2","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD68997","nombreGuardado":"TECH SLAB MT 2.2 V2","isCustom":true},{"codigo":"KD68998","nombre":"TECH SLAB MT 2.2 V2","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD68998","nombreGuardado":"TECH SLAB MT 2.2 V2","isCustom":true},{"codigo":"KD68999","nombre":"TECH SLAB MT 2.2 V2","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD68999","nombreGuardado":"TECH SLAB MT 2.2 V2","isCustom":true},{"codigo":"KD68979","nombre":"TECH SLAB MT 3.1","esp":"50","largo":"1000","ancho":"600","id":"BASE_KD68979","nombreGuardado":"TECH SLAB MT 3.1","isCustom":true},{"codigo":"KD68980","nombre":"TECH SLAB MT 3.1","esp":"60","largo":"1000","ancho":"600","id":"BASE_KD68980","nombreGuardado":"TECH SLAB MT 3.1","isCustom":true},{"codigo":"KD10047","nombre":"TECH SLAB MT 3.1","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD10047","nombreGuardado":"TECH SLAB MT 3.1","isCustom":true},{"codigo":"KD68978","nombre":"TECH SLAB MT 3.1","esp":"40","largo":"1000","ancho":"600","id":"BASE_KD68978","nombreGuardado":"TECH SLAB MT 3.1","isCustom":true},{"codigo":"KD68981","nombre":"TECH SLAB MT 3.1","esp":"100","largo":"1000","ancho":"600","id":"BASE_KD68981","nombreGuardado":"TECH SLAB MT 3.1","isCustom":true},{"codigo":"KD71819","nombre":"TECH SLAB MT 5.1","esp":"40","largo":"1000","ancho":"600","id":"BASE_KD71819","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD71820","nombre":"TECH SLAB MT 5.1","esp":"50","largo":"1000","ancho":"600","id":"BASE_KD71820","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD71821","nombre":"TECH SLAB MT 5.1","esp":"60","largo":"1000","ancho":"600","id":"BASE_KD71821","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD72097","nombre":"TECH SLAB MT 5.1","esp":"50","largo":"1200","ancho":"600","id":"BASE_KD72097","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD72557","nombre":"TECH SLAB MT 5.1","esp":"80","largo":"1000","ancho":"600","id":"BASE_KD72557","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD72558","nombre":"TECH SLAB MT 5.1","esp":"100","largo":"1000","ancho":"600","id":"BASE_KD72558","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD10106","nombre":"TECH SLAB MT 5.1","esp":"40","largo":"1200","ancho":"600","id":"BASE_KD10106","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD10105","nombre":"TECH SLAB MT 5.1","esp":"30","largo":"1200","ancho":"600","id":"BASE_KD10105","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD10223","nombre":"TECH SLAB MT 5.1","esp":"60","largo":"1200","ancho":"600","id":"BASE_KD10223","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD71818","nombre":"TECH SLAB MT 5.1","esp":"30","largo":"1000","ancho":"600","id":"BASE_KD71818","nombreGuardado":"TECH SLAB MT 5.1","isCustom":true},{"codigo":"KD70264","nombre":"TECH WIRED MAT MT 3.1","esp":"120","largo":"2500","ancho":"1000","id":"BASE_KD70264","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD67825","nombre":"TECH WIRED MAT MT 3.1","esp":"40","largo":"6000","ancho":"1000","id":"BASE_KD67825","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD10431","nombre":"TECH WIRED MAT MT 3.1","esp":"80","largo":"3000","ancho":"1000","id":"BASE_KD10431","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD67826","nombre":"TECH WIRED MAT MT 3.1","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD67826","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD67827","nombre":"TECH WIRED MAT MT 3.1","esp":"60","largo":"5000","ancho":"1000","id":"BASE_KD67827","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD67828","nombre":"TECH WIRED MAT MT 3.1","esp":"70","largo":"4000","ancho":"1000","id":"BASE_KD67828","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD10787","nombre":"TECH WIRED MAT MT 3.1","esp":"40","largo":"6400","ancho":"1000","id":"BASE_KD10787","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD67829","nombre":"TECH WIRED MAT MT 3.1","esp":"80","largo":"3500","ancho":"1000","id":"BASE_KD67829","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD67830","nombre":"TECH WIRED MAT MT 3.1","esp":"100","largo":"3000","ancho":"1000","id":"BASE_KD67830","nombreGuardado":"TECH WIRED MAT MT 3.1","isCustom":true},{"codigo":"KD69359","nombre":"TECH WIRED MAT MT 4.2","esp":"120","largo":"2500","ancho":"1000","id":"BASE_KD69359","nombreGuardado":"TECH WIRED MAT MT 4.2","isCustom":true},{"codigo":"KD69162","nombre":"TECH WIRED MAT MT 4.2","esp":"100","largo":"3000","ancho":"1000","id":"BASE_KD69162","nombreGuardado":"TECH WIRED MAT MT 4.2","isCustom":true},{"codigo":"KD69161","nombre":"TECH WIRED MAT MT 4.2","esp":"80","largo":"3000","ancho":"1000","id":"BASE_KD69161","nombreGuardado":"TECH WIRED MAT MT 4.2","isCustom":true},{"codigo":"KD69158","nombre":"TECH WIRED MAT MT 4.2","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD69158","nombreGuardado":"TECH WIRED MAT MT 4.2","isCustom":true},{"codigo":"21120","nombre":"TECH WIRED MAT MT 5.1","esp":"100","largo":"3000","ancho":"600","id":"BASE_21120","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67796","nombre":"TECH WIRED MAT MT 5.1","esp":"40","largo":"6000","ancho":"1000","id":"BASE_KD67796","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67797","nombre":"TECH WIRED MAT MT 5.1","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD67797","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67798","nombre":"TECH WIRED MAT MT 5.1","esp":"60","largo":"4000","ancho":"1000","id":"BASE_KD67798","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD10796","nombre":"TECH WIRED MAT MT 5.1","esp":"80","largo":"3140","ancho":"1000","id":"BASE_KD10796","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67799","nombre":"TECH WIRED MAT MT 5.1","esp":"70","largo":"4000","ancho":"1000","id":"BASE_KD67799","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67801","nombre":"TECH WIRED MAT MT 5.1","esp":"100","largo":"3000","ancho":"1000","id":"BASE_KD67801","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD68657","nombre":"TECH WIRED MAT MT 5.1","esp":"90","largo":"3000","ancho":"1000","id":"BASE_KD68657","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"72470","nombre":"TECH WIRED MAT MT 5.1","esp":"60","largo":"4000","ancho":"600","id":"BASE_72470","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"72501","nombre":"TECH WIRED MAT MT 5.1","esp":"50","largo":"5000","ancho":"600","id":"BASE_72501","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"72502","nombre":"TECH WIRED MAT MT 5.1","esp":"70","largo":"4000","ancho":"600","id":"BASE_72502","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"72503","nombre":"TECH WIRED MAT MT 5.1","esp":"80","largo":"3000","ancho":"600","id":"BASE_72503","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67817","nombre":"TECH WIRED MAT MT 5.1","esp":"30","largo":"8000","ancho":"1000","id":"BASE_KD67817","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"87215","nombre":"TECH WIRED MAT MT 5.1","esp":"40","largo":"6000","ancho":"600","id":"BASE_87215","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD67800","nombre":"TECH WIRED MAT MT 5.1","esp":"80","largo":"3000","ancho":"1000","id":"BASE_KD67800","nombreGuardado":"TECH WIRED MAT MT 5.1","isCustom":true},{"codigo":"KD10102","nombre":"TECH WIRED MAT MT 5.1 ALU1","esp":"50","largo":"5000","ancho":"1000","id":"BASE_KD10102","nombreGuardado":"TECH WIRED MAT MT 5.1 ALU1","isCustom":true},{"codigo":"KD10103","nombre":"TECH WIRED MAT MT 5.1 ALU1","esp":"80","largo":"3000","ancho":"1000","id":"BASE_KD10103","nombreGuardado":"TECH WIRED MAT MT 5.1 ALU1","isCustom":true},{"codigo":"KD72822","nombre":"TECH WIRED MAT MT 5.1 X-X","esp":"100","largo":"3000","ancho":"1000","id":"BASE_KD72822","nombreGuardado":"TECH WIRED MAT MT 5.1 X-X","isCustom":true},{"codigo":"KD67416","nombre":"TECH WIRED MAT MT 6.1","esp":"50","largo":"4000","ancho":"1000","id":"BASE_KD67416","nombreGuardado":"TECH WIRED MAT MT 6.1","isCustom":true},{"codigo":"KD67805","nombre":"TECH WIRED MAT MT 6.1","esp":"70","largo":"3000","ancho":"1000","id":"BASE_KD67805","nombreGuardado":"TECH WIRED MAT MT 6.1","isCustom":true}];
+
+        let db = { records: [] };
+        let groupedDB = {};
+        let currentHomeTab = 'records';
+        let selectedFamily = 'TODAS';
+        let currentInput = null;
+        let isKbOpen = false;
+        let isNewFocus = false;
+        let isFormDirty = false;
+        let kbInactivityTimer = null;
+        let toastTimeout = null;
+        let confirmActionCallback = null;
+        let waitingWorker = null;
+
+        let kbTimeoutMs = parseInt(localStorage.getItem('roca_kb_timeout'), 10) || 4000;
+
+        const CONSTANTES = { BASCULA_FACTOR: 1.9, MIN_CAPAS: 6, MAX_CAPAS: 32, VEL_LIMITE: 120 };
+
+        const formFields = [
+            'f-kd', 'f-nombre', 'f-espesor', 'f-largo', 'f-ancho', 'f-densidad', 'f-tolPlus', 'f-tolMinus', 'f-uds', 'f-c1', 'f-c2', 'f-escL', 'f-escA',
+            'f-fecha', 'f-rc', 'f-capas', 'f-tirada', 'f-velocidad', 'f-bascula', 'f-anchoProd', 'f-anchoReal', 'f-gramaje', 'f-multiplicador',
+            'f-velocidadReal', 'f-basculaVacio', 'f-basculaReal', 'f-capasReal',
+            'f-anchoPri1', 'f-anchoPri2', 'f-pulidora',
+            'f-estufaGen', 'f-estufaModo', 'f-mesaEnfEstufa',
+            'f-cajon1T', 'f-cajon1R', 'f-cajon2T', 'f-cajon2R', 'f-cajon3T', 'f-cajon3R', 'f-cajon4T', 'f-cajon4R',
+            'f-h1', 'f-h2', 'f-h3', 'f-h4', 'f-h5', 'f-h6',
+            'f-estP15', 'f-estP16', 'f-estP17', 'f-estP32', 'f-estP19', 'f-estP20',
+            'f-estP21', 'f-estP22', 'f-estP23', 'f-estTrit', 'f-estP25', 'f-estP26',
+            'f-estP27', 'f-estP18', 'f-estP31', 'f-estP28',
+            'f-aglomerante', 'f-pulidoObligatorio', 'f-observaciones'
+        ];
+
+        function escapeHtml(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getProductFamily(nombre) {
+            const n = String(nombre || '').toUpperCase().trim();
+            if (n.includes('ACUSTILAINE')) return 'Acustilaine';
+            if (n.includes('GEOWALL')) return 'Geowall';
+            if (n.includes('ALPHATOIT')) return 'Alphatoit';
+            if (n.includes('TECH WIRED')) return 'Tech Wired Mat';
+            if (n.includes('TECH SLAB')) return 'Tech Slab';
+            if (n.includes('PANEL CUBIERTA')) return 'Panel Cubierta';
+            if (n.includes('PANEL SANDWICH')) return 'Panel Sandwich';
+            if (n.includes('SEACOMFORT')) return 'SeaComfort';
+            if (n.includes('IXXO')) return 'Ixxo';
+            if (n.includes('SPINTEX') || n.includes('SP-HP') || n.includes('-HP ') || n.includes('BX')) return 'Spintex / HP / BX';
+            if (n.includes('MANTA') || n.includes('MSP') || n.includes('M-SP')) return 'Mantas';
+            if (n.includes('PANEL')) return 'Otros Paneles';
+            return 'Otros';
+        }
+
+        const CATALOG_WITH_FAMILY = BASE_CATALOG.map(item => ({
+            ...item,
+            _family: getProductFamily(item.nombre)
+        }));
+
+        const FAMILY_ORDER = [
+            'TODAS', 'Acustilaine', 'Geowall', 'Alphatoit', 'Tech Slab', 'Tech Wired Mat',
+            'Panel Cubierta', 'Panel Sandwich', 'Spintex / HP / BX', 'SeaComfort', 'Ixxo',
+            'Mantas', 'Otros Paneles', 'Otros'
+        ];
+
+        window.onload = () => {
+            initTheme();
+            loadDB();
+            renderFamilyChips();
+            updateTabCounts();
+            renderHome();
+            setupInputs();
+
+            document.addEventListener('click', (e) => {
+                const kb = document.getElementById('customKeyboard');
+                if (isKbOpen && currentInput && !kb.contains(e.target) && e.target !== currentInput) {
+                    if (!e.target.hasAttribute('data-kb')) kbOk();
+                }
+                const fabR = document.getElementById('formFab');
+                if (fabR && fabR.classList.contains('active') && !fabR.contains(e.target)) closeFab();
+            });
+
+            registerServiceWorker();
+        };
+
+        function registerServiceWorker() {
+            if (!('serviceWorker' in navigator)) return;
+            navigator.serviceWorker.register('sw.js').then(reg => {
+                if (reg.waiting) {
+                    showUpdateToast(reg.waiting);
+                }
+                reg.addEventListener('updatefound', () => {
+                    const newWorker = reg.installing;
+                    if (!newWorker) return;
+                    newWorker.addEventListener('statechange', () => {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            showUpdateToast(newWorker);
+                        }
+                    });
+                });
+            }).catch(() => {});
+
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (refreshing) return;
+                refreshing = true;
+                window.location.reload();
+            });
+        }
+
+        function showUpdateToast(worker) {
+            waitingWorker = worker;
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            clearTimeout(toastTimeout);
+            document.getElementById('toastIcon').textContent = '🔄';
+            document.getElementById('toastMsg').innerHTML = 'Nueva versión disponible. <u>Pulsa para recargar</u> cuando guardes';
+            toast.className = 'toast show update';
+            toast.onclick = () => {
+                toast.onclick = null;
+                if (waitingWorker) {
+                    waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+                } else {
+                    window.location.reload();
+                }
+            };
+        }
+
+        function markDirty() { isFormDirty = true; }
+
+        function toggleSection(element) {
+            if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+            element.parentElement.classList.toggle('open');
+        }
+
+        function val(id) {
+            const e = document.getElementById(id);
+            if (!e || e.value === '') return 0;
+            const n = parseFloat(String(e.value).replace(',', '.'));
+            return isNaN(n) ? 0 : n;
+        }
+        function rawVal(id) {
+            const e = document.getElementById(id);
+            return e ? String(e.value || '').trim() : '';
+        }
+        function fmt(n, d) {
+            if (!isFinite(n)) n = 0;
+            return n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+        }
+
+        // BUG CORREGIDO: solo limpia los botones de multiplicador (#btn-mult-1/2/3)
+        function setMultiplicador(num, dirty = false) {
+            if (dirty) markDirty();
+            if (dirty && navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            const n = [1, 2, 3].includes(Number(num)) ? Number(num) : 1;
+            document.getElementById('f-multiplicador').value = n;
+            [1, 2, 3].forEach(i => {
+                const btn = document.getElementById('btn-mult-' + i);
+                if (btn) btn.classList.toggle('active', i === n);
+            });
+            calculateLiveStats();
+        }
+
+        function setPulido(valStr, dirty = false) {
+            if (dirty) markDirty();
+            if (dirty && navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            const v = (valStr === 'SI' || valStr === 'NO') ? valStr : '';
+            document.getElementById('f-pulidoObligatorio').value = v;
+            const btnSi = document.getElementById('btn-pulido-si');
+            const btnNo = document.getElementById('btn-pulido-no');
+            btnSi.classList.remove('active', 'si-btn');
+            btnNo.classList.remove('active', 'no-btn');
+            if (v === 'SI') btnSi.classList.add('active', 'si-btn');
+            else if (v === 'NO') btnNo.classList.add('active', 'no-btn');
+        }
+
+        function setEstufaModo(valStr, dirty = false) {
+            if (dirty) markDirty();
+            if (dirty && navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            const v = valStr === 'VEL' ? 'VEL' : 'PAR';
+            document.getElementById('f-estufaModo').value = v;
+            document.getElementById('btn-estufa-par').classList.toggle('active', v === 'PAR');
+            document.getElementById('btn-estufa-vel').classList.toggle('active', v === 'VEL');
+        }
+
+        function calculateLiveStats() {
+            const t = val('f-tirada'), d = val('f-densidad'), e_base = val('f-espesor'), rc = val('f-rc');
+            const ap = val('f-anchoProd'), ar = val('f-anchoReal'), g = val('f-gramaje');
+            const mult = val('f-multiplicador') || 1;
+            const e_linea = e_base * mult;
+
+            let ve = 0, pb = 0, nc = 0, nr = 0;
+            if (d > 0 && e_linea > 0 && ap > 0) ve = t / (60 * d * (e_linea / 1e3) * (ap / 1e3));
+            if (rc > 0) pb = ((ar / 1e3) * CONSTANTES.BASCULA_FACTOR * d * (e_linea / 1e3)) / rc;
+            if (g > 0 && rc > 0) {
+                nr = (d * (e_linea / 1e3)) / ((g / 1e3) * rc);
+                let r = Math.round(nr);
+                if (r % 2 !== 0) r = 2 * Math.round(nr / 2);
+                r = Math.max(CONSTANTES.MIN_CAPAS, Math.min(r, CONSTANTES.MAX_CAPAS));
+                if (ve > CONSTANTES.VEL_LIMITE) { r -= 2; if (r < CONSTANTES.MIN_CAPAS) r = CONSTANTES.MIN_CAPAS; }
+                nc = r;
+            }
+
+            document.getElementById('calc-vel').textContent = fmt(ve, 2);
+            document.getElementById('calc-bas').textContent = fmt(pb, 2);
+            document.getElementById('calc-cap').textContent = nc;
+            document.getElementById('calc-cap-real').textContent = '(Real: ' + fmt(nr || 0, 2) + ')';
+
+            document.getElementById('f-velocidad').value = ve ? ve.toFixed(2) : '';
+            document.getElementById('f-bascula').value = pb ? pb.toFixed(2) : '';
+            document.getElementById('f-capas').value = nc ? nc : '';
+
+            const vr = val('f-velocidadReal');
+            let tiradaReal = 0;
+            if (vr > 0 && d > 0 && e_linea > 0 && ap > 0) {
+                tiradaReal = vr * 60 * d * (e_linea / 1e3) * (ap / 1e3);
+            }
+            document.getElementById('calc-tirada-real').textContent =
+                tiradaReal > 0 ? `Tirada Real: ${fmt(tiradaReal, 0)} Kg/h` : 'Tirada Real: -';
+
+            const pd = val('f-densidad'), tp = val('f-tolPlus'), tm = val('f-tolMinus');
+            const L = val('f-largo') / 1e3, A = val('f-ancho') / 1e3, E = e_base / 1e3;
+            const el = val('f-escL') / 1e3, ea = val('f-escA') / 1e3;
+            const uds = val('f-uds') || 1, c1 = val('f-c1'), c2 = val('f-c2');
+
+            const vol = Math.max(0, (L * A * E) - (el * ea * E));
+            const area = Math.max(0, (L * A) - (el * ea));
+            const ckg = ((c1 + c2) / 1e3) * area;
+
+            const wdn = vol * pd;
+            const wn = wdn + ckg;
+            const wmin = (vol * (pd - tm)) + ckg;
+            const wmax = (vol * (pd + tp)) + ckg;
+
+            document.getElementById('calc-peso-nom').textContent = fmt(wn * 1e3, 0);
+            document.getElementById('calc-peso-min').textContent = fmt(wmin * 1e3, 0);
+            document.getElementById('calc-peso-max').textContent = fmt(wmax * 1e3, 0);
+            document.getElementById('calc-peso-rango').textContent = `Mín: ${fmt(wmin * 1e3, 0)} - Máx: ${fmt(wmax * 1e3, 0)}`;
+            document.getElementById('calc-peso-des').textContent = fmt(wdn * 1e3, 0);
+            document.getElementById('calc-peso-com').textContent = fmt(ckg * 1e3, 0);
+
+            const liveDashboard = document.getElementById('liveDashboard');
+            liveDashboard.classList.toggle('no-complejos', !(c1 > 0 || c2 > 0));
+
+            const boxPaq = document.getElementById('box-paquete');
+            if (uds > 1) {
+                boxPaq.classList.remove('hidden');
+                document.getElementById('calc-paq-nom').textContent = fmt(wn * uds, 3);
+                document.getElementById('calc-paq-min').textContent = fmt(wmin * uds, 3);
+                document.getElementById('calc-paq-max').textContent = fmt(wmax * uds, 3);
+                document.getElementById('calc-paq-des').textContent = fmt(wdn * uds, 3);
+                document.getElementById('calc-paq-com').textContent = fmt(ckg * uds, 3);
+            } else {
+                boxPaq.classList.add('hidden');
+            }
+
+            const basculaReal = val('f-basculaReal'), capasReal = val('f-capasReal');
+            const difBas = document.getElementById('dif-bascula'), difCap = document.getElementById('dif-capas');
+            if (basculaReal > 0 && pb > 0) {
+                const diff = basculaReal - pb;
+                difBas.textContent = `Dif: ${diff > 0 ? '+' : ''}${diff.toFixed(2)} kg`;
+                difBas.style.color = Math.abs(diff) > 0.5 ? 'var(--color-yellow)' : 'var(--color-green)';
+            } else {
+                difBas.textContent = 'Dif: -';
+                difBas.style.color = 'var(--text-label)';
+            }
+            if (capasReal > 0 && nc > 0) {
+                const diffC = capasReal - nc;
+                difCap.textContent = `Dif: ${diffC > 0 ? '+' : ''}${diffC}`;
+                difCap.style.color = diffC !== 0 ? 'var(--color-yellow)' : 'var(--color-green)';
+            } else {
+                difCap.textContent = 'Dif: -';
+                difCap.style.color = 'var(--text-label)';
+            }
+
+            const titleEl = document.getElementById('formTitle');
+            const nameVal = document.getElementById('f-nombre').value;
+            if (nameVal) {
+                const espVal = rawVal('f-espesor'), lVal = rawVal('f-largo'), aVal = rawVal('f-ancho');
+                const dimStr = [];
+                if (espVal) dimStr.push(espVal + 'mm');
+                if (lVal || aVal) dimStr.push(`${lVal || '-'}x${aVal || '-'}`);
+                let html = `<div style="font-size:1.1rem; font-weight:900; color:var(--text-main); line-height:1.2;">${escapeHtml(nameVal.toUpperCase())}</div>`;
+                if (dimStr.length > 0) {
+                    html += `<div style="font-size:0.8rem; color:var(--color-yellow); font-weight:700; margin-top:2px;">${escapeHtml(dimStr.join(' '))}</div>`;
+                }
+                titleEl.innerHTML = html;
+            } else {
+                const currentId = document.getElementById('f-id').value;
+                titleEl.innerHTML = currentId
+                    ? 'VER <span style="color:var(--color-yellow)">HISTÓRICO</span>'
+                    : 'NUEVO <span style="color:var(--color-yellow)">REGISTRO</span>';
+            }
+        }
+
+        function toggleDashboard(e) {
+            if (e) e.stopPropagation();
+            document.getElementById('liveDashboard').classList.toggle('dashboard-mode');
+            closeFab();
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('roca_theme') || 'dark';
+            document.body.setAttribute('data-theme', savedTheme);
+            updateThemeIcon();
+        }
+        function toggleTheme() {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('roca_theme', newTheme);
+            updateThemeIcon();
+        }
+        function updateThemeIcon() {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            const iconBtn = document.getElementById('themeIcon');
+            if (!iconBtn) return;
+            iconBtn.innerHTML = isDark
+                ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+                : '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        }
+
+        function getLocalDateString() {
+            const now = new Date(Date.now());
+            const tzOffset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - tzOffset).toISOString().split('T')[0];
+        }
+        function formatDateToES(dateStr) {
+            if (!dateStr) return '-';
+            const p = String(dateStr).split('-');
+            if (p.length >= 3) return `${p[2].substring(0, 2)}/${p[1]}/${p[0]}`;
+            return dateStr;
+        }
+
+        function loadDB() {
+            try {
+                const saved = localStorage.getItem(DB_KEY);
+                if (saved) db = JSON.parse(saved);
+                if (!db || !Array.isArray(db.records)) db = { records: [] };
+            } catch (e) {
+                db = { records: [] };
+            }
+        }
+        function saveDB() {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+            updateTabCounts();
+        }
+        function updateTabCounts() {
+            const cr = document.getElementById('count-records');
+            const cc = document.getElementById('count-catalog');
+            if (cr) cr.textContent = db.records.length;
+            if (cc) cc.textContent = BASE_CATALOG.length;
+        }
+
+        function appConfirm(title, desc, callback) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmDesc').textContent = desc;
+            confirmActionCallback = callback;
+            document.getElementById('confirmModal').classList.add('show');
+        }
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.remove('show');
+            confirmActionCallback = null;
+        }
+        function executeConfirm() {
+            const cb = confirmActionCallback;
+            closeConfirm();
+            if (cb) cb();
+        }
+
+        function requestGoHome() {
+            if (isFormDirty) {
+                appConfirm('Cambios sin guardar', 'Tienes cambios pendientes. ¿Salir igualmente sin guardar?', () => goHome());
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            hideKeyboard();
+            closeFab();
+            isFormDirty = false;
+            const toast = document.getElementById('toast');
+            if (toast && !toast.classList.contains('update')) toast.classList.remove('show');
+            document.getElementById('liveDashboard').classList.remove('dashboard-mode');
+            document.getElementById('view-form').classList.remove('active');
+            document.getElementById('view-home').classList.add('active');
+            renderHome();
+        }
+
+        function switchHomeTab(tab) {
+            currentHomeTab = tab;
+            document.getElementById('tab-records').classList.toggle('active', tab === 'records');
+            document.getElementById('tab-catalog').classList.toggle('active', tab === 'catalog');
+            document.getElementById('familyChips').classList.toggle('hidden', tab !== 'catalog');
+            renderHome();
+        }
+
+        function renderFamilyChips() {
+            const el = document.getElementById('familyChips');
+            if (!el) return;
+            const counts = { TODAS: CATALOG_WITH_FAMILY.length };
+            CATALOG_WITH_FAMILY.forEach(item => {
+                counts[item._family] = (counts[item._family] || 0) + 1;
+            });
+            el.innerHTML = FAMILY_ORDER
+                .filter(f => counts[f])
+                .map(f => `<button type="button" class="family-chip ${f === selectedFamily ? 'active' : ''}" data-family="${escapeHtml(f)}" onclick="selectFamily(this.dataset.family)">${escapeHtml(f)} (${counts[f]})</button>`)
+                .join('');
+        }
+
+        function selectFamily(fam) {
+            selectedFamily = fam;
+            document.querySelectorAll('.family-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.family === fam);
+            });
+            renderCatalog();
+        }
+
+        function renderHome() {
+            if (currentHomeTab === 'catalog') renderCatalog();
+            else renderList();
+        }
+
+        function safeGetTime(r) {
+            if (!r) return 0;
+            let t = 0;
+            if (r['f-fecha']) {
+                const d = new Date(r['f-fecha']).getTime();
+                if (!isNaN(d)) t = d;
+            }
+            if (t === 0 && r.timestamp) {
+                const ts = Number(r.timestamp);
+                if (!isNaN(ts)) t = ts;
+            }
+            return isNaN(t) ? 0 : t;
+        }
+
+        function renderList() {
+            const list = document.getElementById('recordList');
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!db.records) db.records = [];
+            groupedDB = {};
+            db.records.forEach(r => {
+                const kd = String(r['f-kd'] || 'SIN KD').toUpperCase();
+                if (!groupedDB[kd]) groupedDB[kd] = { kd: kd, nombre: r['f-nombre'] || 'Sin nombre', records: [] };
+                groupedDB[kd].records.push(r);
+            });
+
+            const groupedArray = Object.values(groupedDB).map(g => {
+                g.records.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+                g.lastRecord = g.records[0];
+                g.maxTime = Number(g.lastRecord.timestamp || 0);
+                return g;
+            }).sort((a, b) => b.maxTime - a.maxTime);
+
+            const filtered = groupedArray.filter(g =>
+                g.kd.toLowerCase().includes(search) || g.nombre.toLowerCase().includes(search)
+            );
+
+            if (filtered.length === 0) {
+                if (db.records.length === 0) {
+                    list.innerHTML = `<div class="no-data">Todavía no tienes fabricaciones guardadas.<br>Puedes crear una nueva con <b>+</b> o abrir el <b>Catálogo base (${BASE_CATALOG.length})</b>.<br><button type="button" onclick="switchHomeTab('catalog')">Explorar Catálogo base</button></div>`;
+                } else {
+                    list.innerHTML = `<div class="no-data">No hay fabricaciones que coincidan con "${escapeHtml(search)}".<br><button type="button" onclick="switchHomeTab('catalog')">Buscar en Catálogo base</button></div>`;
+                }
+                return;
+            }
+
+            list.innerHTML = filtered.map(g => {
+                const lastRec = g.lastRecord;
+                const dateStr = formatDateToES(lastRec['f-fecha']);
+                const countText = g.records.length === 1 ? '1 registro' : `${g.records.length} registros`;
+                const esp = lastRec['f-espesor'] ? `${lastRec['f-espesor']}mm` : '';
+                const largo = lastRec['f-largo'] || '';
+                const ancho = lastRec['f-ancho'] || '';
+                let dimStr = '';
+                if (esp || largo || ancho) {
+                    const dims = [];
+                    if (largo || ancho) dims.push(`${largo || '-'}x${ancho || '-'}`);
+                    dimStr = `${esp} ${dims.join(' ')}`.trim();
+                }
+                return `<div class="record-card" data-kd="${escapeHtml(g.kd)}" onclick="openProductHistory(this.dataset.kd)">
+                    <div style="flex:1; min-width:0;">
+                        <div class="record-kd">${escapeHtml(g.kd)}${dimStr ? `<span>${escapeHtml(dimStr)}</span>` : ''}</div>
+                        <div class="record-name">${escapeHtml(g.nombre)}</div>
+                    </div>
+                    <div style="text-align:right; flex-shrink:0;">
+                        <div style="color:var(--input-focus); font-weight:bold; font-size:0.8rem;">${escapeHtml(countText)}</div>
+                        <div style="font-size:0.72rem; color:var(--text-label); margin-top:4px;">Última: ${escapeHtml(dateStr)}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderCatalog() {
+            const list = document.getElementById('recordList');
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = CATALOG_WITH_FAMILY.filter(item => {
+                const famOk = selectedFamily === 'TODAS' || item._family === selectedFamily;
+                if (!famOk) return false;
+                if (!search) return true;
+                return String(item.codigo || '').toLowerCase().includes(search) ||
+                    String(item.nombre || '').toLowerCase().includes(search);
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="no-data">No hay productos en el catálogo base con ese filtro.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => {
+                const dimStr = `${item.esp ? item.esp + 'mm ' : ''}${item.largo || '-'}x${item.ancho || '-'}`.trim();
+                const histCount = db.records.filter(r => String(r['f-kd'] || '').toUpperCase() === String(item.codigo || '').toUpperCase()).length;
+                return `<div class="record-card" data-id="${escapeHtml(item.id)}" onclick="openFromCatalog(this.dataset.id)">
+                    <div style="flex:1; min-width:0;">
+                        <div class="record-kd">${escapeHtml(item.codigo)}<span>${escapeHtml(dimStr)}</span></div>
+                        <div class="record-name">${escapeHtml(item.nombre)}</div>
+                        <div class="catalog-family">${escapeHtml(item._family)}${histCount > 0 ? ` · ${histCount} fab. guardada${histCount === 1 ? '' : 's'}` : ''}</div>
+                    </div>
+                    <div style="text-align:right; flex-shrink:0;">
+                        <span class="catalog-tag">USAR</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openFromCatalog(catId) {
+            const item = CATALOG_WITH_FAMILY.find(x => x.id === catId);
+            if (!item) return;
+            openForm(null);
+            applyCatalogData(item, true);
+            showToast('Producto del catálogo cargado.', 'success');
+        }
+
+        function applyCatalogData(item, includeKd) {
+            if (includeKd) document.getElementById('f-kd').value = item.codigo || '';
+            document.getElementById('f-nombre').value = item.nombre || '';
+            document.getElementById('f-espesor').value = item.esp || '';
+            document.getElementById('f-largo').value = item.largo || '';
+            document.getElementById('f-ancho').value = item.ancho || '';
+            isFormDirty = true;
+            calculateLiveStats();
+        }
+
+        function openProductHistory(kd) {
+            try {
+                const group = groupedDB[kd];
+                if (!group) return;
+                document.getElementById('historyModalTitle').textContent = 'Historial: ' + kd;
+                document.getElementById('historyModalDesc').textContent = 'Selecciona una fecha anterior:';
+                const list = document.getElementById('historyList');
+                list.innerHTML = '';
+
+                const sortedRecords = [...group.records].sort((a, b) => {
+                    const dateA = safeGetTime(a), dateB = safeGetTime(b);
+                    if (dateA === dateB) return Number(b.timestamp || 0) - Number(a.timestamp || 0);
+                    return dateB - dateA;
+                });
+
+                sortedRecords.forEach(r => {
+                    const dateStr = formatDateToES(r['f-fecha']);
+                    const vel = r['f-velocidad'] ? parseFloat(r['f-velocidad']).toFixed(2) : '-';
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+
+                    const btn = document.createElement('div');
+                    btn.className = 'history-btn';
+                    btn.innerHTML = `<div><div style="font-weight:bold; font-size:1.05rem; color:var(--text-main);">${escapeHtml(dateStr)}</div><div style="font-size:0.75rem; color:var(--text-label); margin-top:2px;">Velocidad: ${escapeHtml(vel)} m/min</div></div><div style="color:var(--input-focus); font-weight:bold;">ABRIR</div>`;
+                    btn.onclick = () => loadRecordFromHistory(r.id);
+
+                    const trash = document.createElement('button');
+                    trash.type = 'button';
+                    trash.className = 'btn-trash';
+                    trash.textContent = '🗑️';
+                    trash.onclick = (ev) => deleteFromHistory(ev, r.id, kd);
+
+                    item.appendChild(btn);
+                    item.appendChild(trash);
+                    list.appendChild(item);
+                });
+
+                document.getElementById('historyModal').classList.add('show');
+            } catch (e) {
+                showToast('Error al abrir historial.', 'error');
+            }
+        }
+
+        function loadRecordFromHistory(id) {
+            document.getElementById('historyModal').classList.remove('show');
+            openForm(id);
+        }
+
+        function deleteFromHistory(e, id, kd) {
+            e.stopPropagation();
+            appConfirm('Borrar Registro', '¿Borrar esta fecha para siempre?', () => {
+                db.records = db.records.filter(r => r.id !== id);
+                saveDB();
+                renderHome();
+                if (groupedDB[kd] && groupedDB[kd].records.length > 0) openProductHistory(kd);
+                else document.getElementById('historyModal').classList.remove('show');
+            });
+        }
+
+        function toggleFab(e) {
+            if (e) e.stopPropagation();
+            const fab = document.getElementById('formFab');
+            if (fab.classList.contains('active')) fab.classList.remove('active');
+            else { hideKeyboard(); fab.classList.add('active'); }
+        }
+        function closeFab() {
+            const fab = document.getElementById('formFab');
+            if (fab) fab.classList.remove('active');
+        }
+
+        function configureFabOptions(mode) {
+            const btnSave = document.getElementById('fab-btn-save');
+            const btnUpdate = document.getElementById('fab-btn-update');
+            const btnClone = document.getElementById('fab-btn-clone');
+            const btnDelete = document.getElementById('fab-btn-delete');
+            const btnPdf = document.getElementById('fab-btn-pdf');
+            const btnCopy = document.getElementById('fab-btn-copy');
+
+            if (mode === 'new') {
+                btnSave.style.display = 'flex';
+                btnUpdate.style.display = 'none';
+                btnClone.style.display = 'none';
+                btnDelete.style.display = 'none';
+                if (btnPdf) btnPdf.style.display = 'flex';
+                if (btnCopy) btnCopy.style.display = 'flex';
+            } else {
+                btnSave.style.display = 'none';
+                btnUpdate.style.display = 'flex';
+                btnClone.style.display = 'flex';
+                btnDelete.style.display = 'flex';
+                if (btnPdf) btnPdf.style.display = 'flex';
+                if (btnCopy) btnCopy.style.display = 'flex';
+            }
+        }
+
+        function openForm(recordId) {
+            hideKeyboard();
+            closeFab();
+            const toast = document.getElementById('toast');
+            if (toast && !toast.classList.contains('update')) toast.classList.remove('show');
+            document.getElementById('liveDashboard').classList.remove('dashboard-mode');
+            document.getElementById('view-home').classList.remove('active');
+            const formView = document.getElementById('view-form');
+            formView.classList.add('active');
+
+            clearForm();
+            if (recordId) {
+                configureFabOptions('edit');
+                const record = db.records.find(r => r.id === recordId);
+                if (record) {
+                    document.getElementById('f-id').value = record.id;
+                    formFields.forEach(f => {
+                        const el = document.getElementById(f);
+                        if (el) el.value = record[f] !== undefined ? record[f] : '';
+                    });
+                    setMultiplicador(record['f-multiplicador'] || 1, false);
+                    setPulido(record['f-pulidoObligatorio'] || '', false);
+                    setEstufaModo(record['f-estufaModo'] || 'PAR', false);
+                }
+            } else {
+                configureFabOptions('new');
+                document.getElementById('f-fecha').value = getLocalDateString();
+                document.getElementById('f-gramaje').value = '400';
+                document.getElementById('f-uds').value = '1';
+                setMultiplicador(1, false);
+                setPulido('', false);
+                setEstufaModo('PAR', false);
+                document.querySelector('.section-card')?.classList.add('open');
+            }
+            isFormDirty = false;
+            calculateLiveStats();
+            formView.scrollTop = 0;
+        }
+
+        function clearForm() {
+            document.getElementById('f-id').value = '';
+            formFields.forEach(f => {
+                const el = document.getElementById(f);
+                if (el) el.value = '';
+            });
+            document.getElementById('f-gramaje').value = '400';
+            document.getElementById('f-uds').value = '1';
+            setMultiplicador(1, false);
+            setPulido('', false);
+            setEstufaModo('PAR', false);
+            document.querySelectorAll('.section-card').forEach(card => card.classList.remove('open'));
+        }
+
+        function cloneToNew() {
+            closeFab();
+            appConfirm('Usar para Hoy', 'Copiará los datos del producto para una fabricación nueva.', () => {
+                document.getElementById('f-id').value = '';
+                document.getElementById('f-fecha').value = getLocalDateString();
+                configureFabOptions('new');
+                isFormDirty = true;
+                calculateLiveStats();
+                document.getElementById('view-form').scrollTop = 0;
+                showToast('Listo para guardar como nuevo.', 'success');
+            });
+        }
+
+        function saveRecord() {
+            closeFab();
+            const kd = document.getElementById('f-kd').value.trim();
+            if (!kd) { showToast('Código KD obligatorio.', 'error'); return; }
+            calculateLiveStats();
+            const record = {};
+            formFields.forEach(f => { record[f] = document.getElementById(f).value; });
+            record.timestamp = Date.now();
+            const currentId = document.getElementById('f-id').value;
+            if (currentId) {
+                record.id = currentId;
+                const idx = db.records.findIndex(r => r.id === currentId);
+                if (idx > -1) db.records[idx] = record;
+                else db.records.push(record);
+            } else {
+                record.id = Date.now().toString();
+                db.records.push(record);
+            }
+            isFormDirty = false;
+            saveDB();
+            showToast('Registro guardado.', 'success');
+            goHome();
+        }
+
+        function deleteCurrentRecord() {
+            closeFab();
+            appConfirm('Borrar Histórico', '¿Borrar este registro?', () => {
+                const id = document.getElementById('f-id').value;
+                db.records = db.records.filter(r => r.id !== id);
+                isFormDirty = false;
+                saveDB();
+                goHome();
+            });
+        }
+
+        function checkAutoFill(kdInput) {
+            const kd = String(kdInput || '').trim().toUpperCase();
+            if (!kd || document.getElementById('f-id').value) return false;
+
+            const past = db.records.filter(r => String(r['f-kd'] || '').toUpperCase() === kd);
+            if (past.length > 0) {
+                past.sort((a, b) => {
+                    const dateA = safeGetTime(a), dateB = safeGetTime(b);
+                    if (dateA === dateB) return Number(b.timestamp || 0) - Number(a.timestamp || 0);
+                    return dateB - dateA;
+                });
+                document.getElementById('historyModalTitle').textContent = 'Producto en Histórico';
+                document.getElementById('historyModalDesc').textContent = 'Selecciona una fabricación anterior para rellenar:';
+                const list = document.getElementById('historyList');
+                list.innerHTML = '';
+                past.forEach(r => {
+                    const dateStr = formatDateToES(r['f-fecha']);
+                    const vel = r['f-velocidad'] ? parseFloat(r['f-velocidad']).toFixed(2) : '-';
+                    const dimArray = [];
+                    if (r['f-espesor']) dimArray.push(r['f-espesor'] + 'mm');
+                    if (r['f-densidad']) dimArray.push(r['f-densidad'] + 'k');
+                    const wrap = document.createElement('div');
+                    wrap.className = 'history-item';
+                    const btn = document.createElement('div');
+                    btn.className = 'history-btn';
+                    btn.innerHTML = `<div><div style="font-weight:bold; font-size:1.05rem; color:var(--input-focus);">${escapeHtml(dateStr)}</div><div style="font-size:0.75rem; color:var(--text-label); margin-top:2px;">Vel: ${escapeHtml(vel)} | ${escapeHtml(dimArray.join(' '))}</div></div><div style="color:var(--text-label); font-weight:bold;">CARGAR</div>`;
+                    btn.onclick = () => {
+                        document.getElementById('historyModal').classList.remove('show');
+                        applyHistoricalData(r);
+                    };
+                    wrap.appendChild(btn);
+                    list.appendChild(wrap);
+                });
+                hideKeyboard();
+                document.getElementById('historyModal').classList.add('show');
+                return true;
+            }
+
+            // Si no está en histórico, buscar en Catálogo Base
+            const catItem = CATALOG_WITH_FAMILY.find(x => String(x.codigo || '').toUpperCase() === kd);
+            if (catItem) {
+                hideKeyboard();
+                appConfirm(
+                    'Encontrado en Catálogo base',
+                    `${catItem.codigo} — ${catItem.nombre} (${catItem.esp || '-'}mm ${catItem.largo || '-'}x${catItem.ancho || '-'}). ¿Rellenar datos base?`,
+                    () => {
+                        applyCatalogData(catItem, false);
+                        showToast('Datos del catálogo cargados.', 'success');
+                    }
+                );
+                return true;
+            }
+            return false;
+        }
+
+        function applyHistoricalData(pastRecord) {
+            const skipFields = ['f-id', 'f-kd', 'f-fecha'];
+            formFields.forEach(f => {
+                if (!skipFields.includes(f)) {
+                    const el = document.getElementById(f);
+                    if (el) el.value = pastRecord[f] !== undefined ? pastRecord[f] : '';
+                }
+            });
+            setMultiplicador(pastRecord['f-multiplicador'] || 1, false);
+            setPulido(pastRecord['f-pulidoObligatorio'] || '', false);
+            setEstufaModo(pastRecord['f-estufaModo'] || 'PAR', false);
+            isFormDirty = true;
+            calculateLiveStats();
+            showToast('Datos cargados del histórico.', 'success');
+        }
+
+        function resetKbTimer() {
+            clearTimeout(kbInactivityTimer);
+            if (isKbOpen) {
+                kbInactivityTimer = setTimeout(() => { if (isKbOpen) kbOk(); }, kbTimeoutMs);
+            }
+        }
+        function openConfigModal() {
+            document.getElementById('kbTimeoutInput').value = kbTimeoutMs / 1000;
+            document.getElementById('configModal').classList.add('show');
+        }
+        function closeConfigModal() {
+            document.getElementById('configModal').classList.remove('show');
+        }
+        function saveConfig() {
+            let secs = parseFloat(document.getElementById('kbTimeoutInput').value);
+            if (isNaN(secs) || secs < 2) secs = 2;
+            kbTimeoutMs = secs * 1000;
+            localStorage.setItem('roca_kb_timeout', kbTimeoutMs.toString());
+            showToast('Tiempo actualizado.', 'success');
+            closeConfigModal();
+        }
+        function setupInputs() {
+            document.querySelectorAll('input.roca-input[readonly], input.search-input[readonly]').forEach(input => {
+                input.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openKeyboard(input);
+                });
+            });
+        }
+
+        function openKeyboard(input) {
+            currentInput = input;
+            isKbOpen = true;
+            isNewFocus = true;
+            closeFab();
+            const fabR = document.getElementById('formFab');
+            if (fabR) fabR.classList.add('hidden-by-kb');
+            const fabL = document.getElementById('fabBack');
+            if (fabL) fabL.classList.add('hidden-by-kb');
+            document.querySelectorAll('input.roca-input, input.search-input').forEach(i => i.classList.remove('active-input'));
+            currentInput.classList.add('active-input');
+
+            const mode = currentInput.getAttribute('data-kb') || 'num';
+            setKbMode(mode);
+
+            const dotBtn = document.getElementById('kb-btn-dot');
+            const kdBtn = document.getElementById('kb-btn-kd-special');
+            if (input.id === 'f-kd') {
+                if (dotBtn) dotBtn.style.display = 'none';
+                if (kdBtn) kdBtn.style.display = 'flex';
+            } else {
+                if (dotBtn) dotBtn.style.display = 'flex';
+                if (kdBtn) kdBtn.style.display = 'none';
+            }
+
+            document.getElementById('customKeyboard').classList.add('show');
+            resetKbTimer();
+
+            setTimeout(() => {
+                const kb = document.getElementById('customKeyboard');
+                const container = document.querySelector('.view-container.active');
+                if (kb && container) {
+                    const kbHeight = kb.offsetHeight || 300;
+                    container.style.paddingBottom = (kbHeight + 50) + 'px';
+                    const rect = currentInput.getBoundingClientRect();
+                    const hiddenAmount = rect.bottom - (window.innerHeight - kbHeight);
+                    if (hiddenAmount > 0) container.scrollBy({ top: hiddenAmount + 40, behavior: 'smooth' });
+                }
+            }, 150);
+        }
+
+        function hideKeyboard() {
+            clearTimeout(kbInactivityTimer);
+            document.getElementById('customKeyboard').classList.remove('show');
+            const fabR = document.getElementById('formFab');
+            if (fabR) fabR.classList.remove('hidden-by-kb');
+            const fabL = document.getElementById('fabBack');
+            if (fabL) fabL.classList.remove('hidden-by-kb');
+            if (currentInput) currentInput.classList.remove('active-input');
+            isKbOpen = false;
+            isNewFocus = false;
+            const container = document.querySelector('.view-container.active');
+            if (container) container.style.paddingBottom = '100px';
+        }
+        function setKbMode(mode) {
+            document.getElementById('kb-num').classList.toggle('active', mode === 'num');
+            document.getElementById('kb-text').classList.toggle('active', mode !== 'num');
+            resetKbTimer();
+        }
+
+        function kbInput(char) {
+            if (!currentInput) return;
+            if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            if (isNewFocus) { currentInput.value = ''; isNewFocus = false; }
+            currentInput.value += char;
+            if (currentInput.id === 'f-tirada') {
+                const tiradaVal = parseFloat(currentInput.value);
+                if (!isNaN(tiradaVal) && tiradaVal > 0) {
+                    document.getElementById('f-gramaje').value = (tiradaVal < 5200) ? '400' : '420';
+                }
+            }
+            if (currentInput.id === 'searchInput') {
+                renderHome();
+            } else {
+                isFormDirty = true;
+                calculateLiveStats();
+            }
+            resetKbTimer();
+        }
+
+        function kbBackspace() {
+            if (!currentInput) return;
+            if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            if (isNewFocus) isNewFocus = false;
+            currentInput.value = currentInput.value.slice(0, -1);
+            if (currentInput.id === 'f-tirada') {
+                const tiradaVal = parseFloat(currentInput.value);
+                if (!isNaN(tiradaVal) && tiradaVal > 0) {
+                    document.getElementById('f-gramaje').value = (tiradaVal < 5200) ? '400' : '420';
+                }
+            }
+            if (currentInput.id === 'searchInput') {
+                renderHome();
+            } else {
+                isFormDirty = true;
+                calculateLiveStats();
+            }
+            resetKbTimer();
+        }
+
+        function kbClear() {
+            if (!currentInput) return;
+            if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+            if (isNewFocus) isNewFocus = false;
+            currentInput.value = '';
+            if (currentInput.id === 'searchInput') {
+                renderHome();
+            } else {
+                isFormDirty = true;
+                calculateLiveStats();
+            }
+            resetKbTimer();
+        }
+
+        function kbOk() {
+            if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            const activeId = currentInput ? currentInput.id : '';
+            const activeValue = currentInput ? currentInput.value : '';
+            hideKeyboard();
+            currentInput = null;
+            if (activeId === 'f-kd') checkAutoFill(activeValue);
+        }
+
+        function kbTab() {
+            if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+            if (!currentInput) return;
+            resetKbTimer();
+            if (currentInput.id === 'f-kd' && checkAutoFill(currentInput.value)) return;
+            const activeView = document.querySelector('.view-container.active');
+            const inputs = Array.from(activeView.querySelectorAll('input[readonly][data-kb]')).filter(el => el.offsetParent !== null);
+            const currentIndex = inputs.indexOf(currentInput);
+            if (currentIndex >= 0 && currentIndex < inputs.length - 1) {
+                const nextInput = inputs[currentIndex + 1];
+                const card = nextInput.closest('.section-card');
+                if (card && !card.classList.contains('open')) card.classList.add('open');
+                openKeyboard(nextInput);
+            } else {
+                hideKeyboard();
+                currentInput = null;
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.onclick = null;
+            document.getElementById('toastMsg').innerHTML = escapeHtml(msg);
+            document.getElementById('toastIcon').textContent = type === 'success' ? '✅' : '❌';
+            toast.className = 'toast show ' + type;
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        function buildExportPayload() {
+            return {
+                records: db.records || [],
+                prefs: {
+                    roca_kb_timeout: localStorage.getItem('roca_kb_timeout') || String(kbTimeoutMs),
+                    roca_theme: localStorage.getItem('roca_theme') || 'dark'
+                }
+            };
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(buildExportPayload(), null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `RocaMaster_DB_${getLocalDateString()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Copia local guardada.', 'success');
+        }
+
+        async function shareToCloud() {
+            const dataStr = JSON.stringify(buildExportPayload(), null, 2);
+            const fileName = `RocaMaster_Copia_${getLocalDateString()}.json`;
+            const file = new File([dataStr], fileName, { type: 'application/json' });
+            try {
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: 'Copia RocaMaster' });
+                    showToast('Compartiendo copia...', 'success');
+                } else {
+                    exportData();
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') exportData();
+            }
+        }
+
+        function importData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    let nuevosAgregados = 0;
+                    if (!db.records) db.records = [];
+                    if (imported.records && Array.isArray(imported.records)) {
+                        imported.records.forEach(impRec => {
+                            const idx = db.records.findIndex(r => r.id === impRec.id);
+                            if (idx === -1) {
+                                if (!impRec.timestamp) impRec.timestamp = Date.now();
+                                db.records.push(impRec);
+                                nuevosAgregados++;
+                            } else {
+                                db.records[idx] = impRec;
+                                nuevosAgregados++;
+                            }
+                        });
+                    }
+                    if (imported.recipes && Array.isArray(imported.recipes)) {
+                        let contadorTiempo = 0;
+                        imported.recipes.forEach(r => {
+                            const idx = db.records.findIndex(ex => ex.id === r.id);
+                            if (idx === -1) {
+                                db.records.push({
+                                    id: r.id,
+                                    timestamp: Date.now() + contadorTiempo,
+                                    'f-kd': r.codigo || '',
+                                    'f-nombre': r.nombre || '',
+                                    'f-espesor': r.esp || '',
+                                    'f-largo': r.largo || '',
+                                    'f-ancho': r.ancho || '',
+                                    'f-fecha': getLocalDateString(),
+                                    'f-uds': '1',
+                                    'f-gramaje': '400',
+                                    'f-multiplicador': '1'
+                                });
+                                nuevosAgregados++;
+                                contadorTiempo++;
+                            }
+                        });
+                    }
+                    if (imported.prefs && typeof imported.prefs === 'object') {
+                        if (imported.prefs.roca_kb_timeout) {
+                            const t = parseInt(imported.prefs.roca_kb_timeout, 10);
+                            if (!isNaN(t) && t >= 2000) {
+                                kbTimeoutMs = t;
+                                localStorage.setItem('roca_kb_timeout', String(t));
+                            }
+                        }
+                        if (imported.prefs.roca_theme === 'light' || imported.prefs.roca_theme === 'dark') {
+                            localStorage.setItem('roca_theme', imported.prefs.roca_theme);
+                            initTheme();
+                        }
+                    }
+                    if (nuevosAgregados > 0) {
+                        saveDB();
+                        renderHome();
+                        showToast(`Éxito: ${nuevosAgregados} registros importados.`, 'success');
+                    } else {
+                        showToast('Sin registros nuevos.', 'success');
+                    }
+                } catch (err) {
+                    showToast('Archivo JSON no válido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function buildTextSummary() {
+            const kd = rawVal('f-kd') || 'SIN KD';
+            const nombre = rawVal('f-nombre') || 'Sin nombre';
+            const fecha = formatDateToES(rawVal('f-fecha'));
+            const dims = `${rawVal('f-espesor') || '-'} mm | ${rawVal('f-largo') || '-'}×${rawVal('f-ancho') || '-'} mm`;
+            const lines = [
+                `ROCA MASTER — ${kd} (${fecha})`,
+                `Producto: ${nombre}`,
+                `Medidas: ${dims} | Dens: ${rawVal('f-densidad') || '-'} (+${rawVal('f-tolPlus') || '-'}/-${rawVal('f-tolMinus') || '-'})`,
+                `Objetivo: Vel ${document.getElementById('calc-vel').textContent} m/min | Bás ${document.getElementById('calc-bas').textContent} kg | Capas ${document.getElementById('calc-cap').textContent}`,
+                `Real: Vel ${rawVal('f-velocidadReal') || '-'} m/min | Bás vacío ${rawVal('f-basculaVacio') || '-'} kg | Bás real ${rawVal('f-basculaReal') || '-'} kg (${document.getElementById('dif-bascula').textContent}) | Capas ${rawVal('f-capasReal') || '-'} (${document.getElementById('dif-capas').textContent})`,
+                `${document.getElementById('calc-tirada-real').textContent}`,
+                `Pulido oblig.: ${rawVal('f-pulidoObligatorio') || '-'} | Pulidora: ${rawVal('f-pulidora') || '-'} | Aglom.: ${rawVal('f-aglomerante') || '-'}%`,
+                `Estufa (${rawVal('f-estufaModo') || 'PAR'}, alt ${rawVal('f-estufaGen') || '-'}): C1 ${rawVal('f-cajon1T') || '-'}º/${rawVal('f-cajon1R') || '-'} | C2 ${rawVal('f-cajon2T') || '-'}º/${rawVal('f-cajon2R') || '-'} | C3 ${rawVal('f-cajon3T') || '-'}º/${rawVal('f-cajon3R') || '-'} | C4 ${rawVal('f-cajon4T') || '-'}º/${rawVal('f-cajon4R') || '-'}`,
+                `Crepadora: H1 ${rawVal('f-h1') || '-'} | H2 ${rawVal('f-h2') || '-'} | H3 ${rawVal('f-h3') || '-'} | H4 ${rawVal('f-h4') || '-'} | H5 ${rawVal('f-h5') || '-'} | H6 ${rawVal('f-h6') || '-'}`
+            ];
+            const obs = rawVal('f-observaciones');
+            if (obs) lines.push(`Notas: ${obs}`);
+            return lines.join('\n');
+        }
+
+        async function copySummary() {
+            closeFab();
+            calculateLiveStats();
+            const text = buildTextSummary();
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('Resumen copiado para WhatsApp.', 'success');
+            } catch (e) {
+                showToast('No se pudo copiar el resumen.', 'error');
+            }
+        }
+
+        function exportToPDF() {
+            closeFab();
+            calculateLiveStats();
+
+            const kd = rawVal('f-kd') || 'SIN KD';
+            const nombre = rawVal('f-nombre') || 'Producto sin nombre';
+            const fecha = formatDateToES(rawVal('f-fecha'));
+            const e = (id) => escapeHtml(rawVal(id) || '-');
+
+            const printEl = document.getElementById('printSheet');
+            printEl.innerHTML = `
+                <div class="ps-header">
+                    <div>
+                        <div class="ps-title">FICHA TÉCNICA — ${escapeHtml(kd)}</div>
+                        <div class="ps-sub">${escapeHtml(nombre)}</div>
+                        <div class="ps-meta">Fecha: ${escapeHtml(fecha)} · Espesor: ${e('f-espesor')} mm · Largo: ${e('f-largo')} mm · Ancho: ${e('f-ancho')} mm · Densidad: ${e('f-densidad')} (+${e('f-tolPlus')}/-${e('f-tolMinus')})</div>
+                    </div>
+                    <div>
+                        <svg width="130" height="32" viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="4" width="66" height="24" rx="4" fill="#FFDD00"/>
+                            <text x="33" y="21" font-family="Arial,sans-serif" font-size="14.5" font-weight="900" fill="#254A9A" text-anchor="middle">isover</text>
+                            <text x="74" y="20" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" fill="#254A9A">SAINT-GOBAIN</text>
+                            <text x="0" y="40" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#64748b">ROCA MASTER OS</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="ps-grid-2">
+                    <div class="ps-box" style="margin-bottom:0;">
+                        <h4>1. Objetivos de Línea y Pesos</h4>
+                        <table class="ps-table">
+                            <tr><td>Tirada objetivo</td><td class="ps-val">${e('f-tirada')} Kg/h</td></tr>
+                            <tr><td>R. Crepado (RC) / Gramaje</td><td class="ps-val">${e('f-rc')} / ${e('f-gramaje')}</td></tr>
+                            <tr><td>Ancho prod. / Ancho real</td><td class="ps-val">${e('f-anchoProd')} / ${e('f-anchoReal')} mm</td></tr>
+                            <tr><td>Velocidad objetivo</td><td class="ps-val">${escapeHtml(document.getElementById('calc-vel').textContent)} m/min</td></tr>
+                            <tr><td>Báscula objetivo</td><td class="ps-val">${escapeHtml(document.getElementById('calc-bas').textContent)} kg</td></tr>
+                            <tr><td>Capas objetivo (sierra ×${e('f-multiplicador')})</td><td class="ps-val">${escapeHtml(document.getElementById('calc-cap').textContent)} ${escapeHtml(document.getElementById('calc-cap-real').textContent)}</td></tr>
+                            <tr><td>Peso pieza nominal (mín–máx)</td><td class="ps-val">${escapeHtml(document.getElementById('calc-peso-nom').textContent)} g (${escapeHtml(document.getElementById('calc-peso-min').textContent)}–${escapeHtml(document.getElementById('calc-peso-max').textContent)})</td></tr>
+                            <tr><td>Uds/paq · % Aglomerante</td><td class="ps-val">${e('f-uds')} · ${e('f-aglomerante')}%</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="ps-box" style="margin-bottom:0;">
+                        <h4>2. Valores Reales y Máquina</h4>
+                        <table class="ps-table">
+                            <tr><td>Velocidad real</td><td class="ps-val">${e('f-velocidadReal')} m/min</td></tr>
+                            <tr><td>Tirada real calculada</td><td class="ps-val">${escapeHtml(document.getElementById('calc-tirada-real').textContent.replace('Tirada Real: ', ''))}</td></tr>
+                            <tr><td>Báscula vacío</td><td class="ps-val">${e('f-basculaVacio')} kg</td></tr>
+                            <tr><td>Báscula real</td><td class="ps-val">${e('f-basculaReal')} kg (${escapeHtml(document.getElementById('dif-bascula').textContent)})</td></tr>
+                            <tr><td>Capas reales</td><td class="ps-val">${e('f-capasReal')} (${escapeHtml(document.getElementById('dif-capas').textContent)})</td></tr>
+                            <tr><td>Ancho Pri. / Kn</td><td class="ps-val">${e('f-anchoPri1')} / ${e('f-anchoPri2')}</td></tr>
+                            <tr><td>Pulidora / Pulido oblig.</td><td class="ps-val">${e('f-pulidora')} / ${e('f-pulidoObligatorio')}</td></tr>
+                            <tr><td>Comp. 1 / Comp. 2 (g/m²)</td><td class="ps-val">${e('f-c1')} / ${e('f-c2')}</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="ps-grid-2">
+                    <div class="ps-box" style="margin-bottom:0;">
+                        <h4>3. Estufa — Cajones (Modo: ${e('f-estufaModo')}, Alt: ${e('f-estufaGen')})</h4>
+                        <table class="ps-table">
+                            <tr><th>Cajón</th><th>Temperatura (ºC)</th><th>Revoluciones</th></tr>
+                            <tr><td>Cajón 1</td><td class="ps-val">${e('f-cajon1T')}</td><td class="ps-val">${e('f-cajon1R')}</td></tr>
+                            <tr><td>Cajón 2</td><td class="ps-val">${e('f-cajon2T')}</td><td class="ps-val">${e('f-cajon2R')}</td></tr>
+                            <tr><td>Cajón 3</td><td class="ps-val">${e('f-cajon3T')}</td><td class="ps-val">${e('f-cajon3R')}</td></tr>
+                            <tr><td>Cajón 4</td><td class="ps-val">${e('f-cajon4T')}</td><td class="ps-val">${e('f-cajon4R')}</td></tr>
+                            <tr><td>Est. mesa enfriamiento</td><td colspan="2" class="ps-val">${e('f-mesaEnfEstufa')}</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="ps-box" style="margin-bottom:0;">
+                        <h4>4. Crepadora (H1–H6)</h4>
+                        <table class="ps-table">
+                            <tr><td>H1</td><td class="ps-val">${e('f-h1')}</td><td>H2</td><td class="ps-val">${e('f-h2')}</td></tr>
+                            <tr><td>H3</td><td class="ps-val">${e('f-h3')}</td><td>H4</td><td class="ps-val">${e('f-h4')}</td></tr>
+                            <tr><td>H5</td><td class="ps-val">${e('f-h5')}</td><td>H6</td><td class="ps-val">${e('f-h6')}</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="ps-box">
+                    <h4>5. Estiramientos (%)</h4>
+                    <table class="ps-table">
+                        <tr><td>S8 Estufa inf.</td><td class="ps-val">${e('f-estP15')}</td><td>S8 Estufa sup.</td><td class="ps-val">${e('f-estP16')}</td><td>S9 Ref. y sierras</td><td class="ps-val">${e('f-estP17')}</td><td>S10 T. pulidora</td><td class="ps-val">${e('f-estP32')}</td></tr>
+                        <tr><td>S11 Pulid. bandas</td><td class="ps-val">${e('f-estP19')}</td><td>S11 Rod. foso brea</td><td class="ps-val">${e('f-estP20')}</td><td>S12 Enfr. brea</td><td class="ps-val">${e('f-estP21')}</td><td>S13 Caterpillar</td><td class="ps-val">${e('f-estP22')}</td></tr>
+                        <tr><td>S14 Sierras transv.</td><td class="ps-val">${e('f-estP23')}</td><td>Estir. triturad.</td><td class="ps-val">${e('f-estTrit')}</td><td>S15 Evac. sierras</td><td class="ps-val">${e('f-estP25')}</td><td>S16 Elev. paneles</td><td class="ps-val">${e('f-estP26')}</td></tr>
+                        <tr><td>S17 1er transfer</td><td class="ps-val">${e('f-estP27')}</td><td>S2 Rod. antes "Z"</td><td class="ps-val">${e('f-estP18')}</td><td>S3 Máq. coser</td><td class="ps-val">${e('f-estP31')}</td><td>S4 Alim. enrollad.</td><td class="ps-val">${e('f-estP28')}</td></tr>
+                    </table>
+                </div>
+
+                <div class="ps-box">
+                    <h4>6. Observaciones / Notas</h4>
+                    <div class="ps-notes">${escapeHtml(rawVal('f-observaciones') || 'Sin notas adicionales para esta fabricación.')}</div>
+                </div>
+
+                <div class="ps-footer">Generado offline con Roca Master OS · ${escapeHtml(getLocalDateString())}</div>
+            `;
+
+            window.print();
+        }
+    </script>
+</body>
+</html>
