@@ -456,6 +456,156 @@
 
         #configModal .modal-content { max-width: 340px; }
 
+
+        /* ================= BARRA DE ACCIONES PC ================= */
+        .desktop-action-bar { display: none; }
+        .desk-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            min-height: 38px;
+        }
+        .desk-btn:hover { filter: brightness(1.1); }
+        .desk-btn:active { transform: scale(0.97); }
+        .desk-btn.blue { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+        .desk-btn.green { background: #059669; color: #fff; border-color: #059669; }
+        .desk-btn.orange { background: #ea580c; color: #fff; border-color: #ea580c; }
+        .desk-btn.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
+        .desk-btn.purple { background: #7e22ce; color: #fff; border-color: #7e22ce; }
+        .desk-btn.red { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+        /* ================= RESPONSIVE ESCRITORIO (>= 900px) ================= */
+        @media (min-width: 900px) {
+            #view-home header,
+            #view-form header {
+                padding: 12px 24px;
+            }
+            .home-controls {
+                padding: 14px 24px;
+            }
+            .home-controls-inner {
+                max-width: 1360px;
+                margin: 0 auto;
+                width: 100%;
+                display: grid;
+                grid-template-columns: 360px 1fr;
+                gap: 12px 16px;
+                align-items: center;
+            }
+            .home-tabs { margin-bottom: 0; }
+            .family-chips { grid-column: 1 / -1; padding-top: 2px; flex-wrap: wrap; }
+            .record-list {
+                max-width: 1360px;
+                margin: 0 auto;
+                width: 100%;
+                padding: 18px 24px 36px 24px;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 14px;
+                align-content: start;
+            }
+            .record-list .no-data { grid-column: 1 / -1; }
+            #view-home .fab-container.fab-right { right: 28px; bottom: 28px; }
+
+            #view-form {
+                padding-bottom: 40px;
+            }
+            .desktop-action-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                max-width: 1360px;
+                margin: 12px auto 0 auto;
+                width: calc(100% - 48px);
+                padding: 8px 12px;
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                flex-wrap: wrap;
+            }
+            .desktop-action-group {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            #view-form .fab-container {
+                display: none !important;
+            }
+
+            .live-dashboard:not(.dashboard-mode) {
+                max-width: 1360px;
+                width: calc(100% - 48px);
+                margin: 12px auto 16px auto;
+                border-radius: 14px;
+                padding: 14px 20px;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+                top: 62px;
+            }
+            .live-dashboard:not(.dashboard-mode) .machine-grid {
+                flex: 1.35;
+                border-bottom: none;
+                border-right: 1px solid rgba(255,255,255,0.18);
+                margin-bottom: 0;
+                padding-bottom: 0;
+                padding-right: 20px;
+            }
+            .live-dashboard:not(.dashboard-mode) .hero-section {
+                flex: 1;
+                justify-content: space-evenly;
+            }
+            .live-dashboard:not(.dashboard-mode) .val-num {
+                font-size: 2.05rem;
+            }
+            .live-dashboard:not(.dashboard-mode) #box-paquete {
+                display: none;
+            }
+            .live-dashboard:not(.dashboard-mode) #box-paquete:not(.hidden) {
+                display: flex !important;
+            }
+
+            .form-content {
+                max-width: 1360px;
+                width: 100%;
+                padding: 0 24px 36px 24px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+                align-items: start;
+            }
+            .form-content > input[type="hidden"] {
+                display: none;
+            }
+            .form-content .section-card {
+                margin-bottom: 0;
+                height: 100%;
+            }
+            .form-content .section-card.span-full {
+                grid-column: 1 / -1;
+            }
+            .form-content .estiramientos-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px 14px;
+            }
+            .custom-keyboard.desktop-suppressed {
+                display: none !important;
+            }
+        }
+
         /* ================= HOJA DE IMPRESIÓN A4 OFFLINE ================= */
         #printSheet { display: none; }
 
@@ -476,7 +626,8 @@
             .custom-keyboard,
             .modal-overlay,
             .toast,
-            .fab-container {
+            .fab-container,
+            .desktop-action-bar {
                 display: none !important;
             }
             #printSheet {
@@ -576,18 +727,20 @@
         </header>
 
         <div class="home-controls">
-            <div class="home-tabs">
-                <button type="button" class="home-tab-btn active" id="tab-records" onclick="switchHomeTab('records')">
-                    Fabricaciones <span class="tab-count" id="count-records">0</span>
-                </button>
-                <button type="button" class="home-tab-btn" id="tab-catalog" onclick="switchHomeTab('catalog')">
-                    Catálogo base <span class="tab-count" id="count-catalog">292</span>
-                </button>
+            <div class="home-controls-inner">
+                <div class="home-tabs">
+                    <button type="button" class="home-tab-btn active" id="tab-records" onclick="switchHomeTab('records')">
+                        Fabricaciones <span class="tab-count" id="count-records">0</span>
+                    </button>
+                    <button type="button" class="home-tab-btn" id="tab-catalog" onclick="switchHomeTab('catalog')">
+                        Catálogo base <span class="tab-count" id="count-catalog">292</span>
+                    </button>
+                </div>
+
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar por KD, Nombre..." readonly data-kb="text" />
+
+                <div class="family-chips hidden" id="familyChips"></div>
             </div>
-
-            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar por KD, Nombre..." readonly data-kb="text" />
-
-            <div class="family-chips hidden" id="familyChips"></div>
         </div>
 
         <div class="record-list" id="recordList"></div>
@@ -603,6 +756,21 @@
         <header id="formHeader">
             <div id="formTitle">NUEVO <span style="color:var(--color-yellow)">REGISTRO</span></div>
         </header>
+
+        <div class="desktop-action-bar" id="desktopActionBar">
+            <div class="desktop-action-group">
+                <button type="button" class="desk-btn" onclick="requestGoHome()">← Volver</button>
+                <button type="button" class="desk-btn purple" onclick="toggleDashboard(event)">⤢ Ampliar Calculadora</button>
+            </div>
+            <div class="desktop-action-group">
+                <button type="button" class="desk-btn teal" onclick="copySummary()">📋 Copiar resumen</button>
+                <button type="button" class="desk-btn orange" onclick="exportToPDF()">🖨️ Imprimir / PDF A4</button>
+                <button type="button" class="desk-btn green" id="desk-btn-clone" onclick="cloneToNew()">📄 Usar para HOY</button>
+                <button type="button" class="desk-btn red" id="desk-btn-delete" onclick="deleteCurrentRecord()">🗑️ Borrar</button>
+                <button type="button" class="desk-btn blue" id="desk-btn-save" onclick="saveRecord()">💾 Guardar Nuevo</button>
+                <button type="button" class="desk-btn blue" id="desk-btn-update" onclick="saveRecord()">💾 Actualizar Cambios</button>
+            </div>
+        </div>
 
         <div class="live-dashboard" id="liveDashboard">
             <button class="dash-close-btn" onclick="toggleDashboard(event)">✕</button>
@@ -772,6 +940,24 @@
             </div>
 
             <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>CREPADORA</span></div>
+                <div class="section-content">
+                    <div class="row">
+                        <div class="col"><label>H1</label><input type="text" id="f-h1" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>H2</label><input type="text" id="f-h2" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>H3</label><input type="text" id="f-h3" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>H4</label><input type="text" id="f-h4" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>H5</label><input type="text" id="f-h5" class="roca-input" readonly data-kb="num" /></div>
+                        <div class="col"><label>H6</label><input type="text" id="f-h6" class="roca-input" readonly data-kb="num" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
                 <div class="section-title" onclick="toggleSection(this)"><span>ESTUFA - CAJONES</span></div>
                 <div class="section-content">
                     <div class="row" style="margin-bottom: 15px; align-items: flex-end;">
@@ -799,25 +985,7 @@
                 </div>
             </div>
 
-            <div class="section-card">
-                <div class="section-title" onclick="toggleSection(this)"><span>CREPADORA</span></div>
-                <div class="section-content">
-                    <div class="row">
-                        <div class="col"><label>H1</label><input type="text" id="f-h1" class="roca-input" readonly data-kb="num" /></div>
-                        <div class="col"><label>H2</label><input type="text" id="f-h2" class="roca-input" readonly data-kb="num" /></div>
-                    </div>
-                    <div class="row">
-                        <div class="col"><label>H3</label><input type="text" id="f-h3" class="roca-input" readonly data-kb="num" /></div>
-                        <div class="col"><label>H4</label><input type="text" id="f-h4" class="roca-input" readonly data-kb="num" /></div>
-                    </div>
-                    <div class="row">
-                        <div class="col"><label>H5</label><input type="text" id="f-h5" class="roca-input" readonly data-kb="num" /></div>
-                        <div class="col"><label>H6</label><input type="text" id="f-h6" class="roca-input" readonly data-kb="num" /></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section-card">
+            <div class="section-card span-full">
                 <div class="section-title" onclick="toggleSection(this)"><span>ESTIRAMIENTOS</span></div>
                 <div class="section-content">
                     <div class="estiramientos-grid">
@@ -841,7 +1009,7 @@
                 </div>
             </div>
 
-            <div class="section-card" style="margin-bottom: 40px; border-color: var(--color-purple);">
+            <div class="section-card span-full" style="margin-bottom: 40px; border-color: var(--color-purple);">
                 <div class="section-title" onclick="toggleSection(this)"><span style="color:var(--color-purple)">OBSERVACIONES / NOTAS</span></div>
                 <div class="section-content">
                     <div class="row" style="margin-bottom: 0;">
@@ -1642,6 +1810,14 @@
                 if (btnPdf) btnPdf.style.display = 'flex';
                 if (btnCopy) btnCopy.style.display = 'flex';
             }
+            const dSave = document.getElementById('desk-btn-save');
+            const dUpdate = document.getElementById('desk-btn-update');
+            const dClone = document.getElementById('desk-btn-clone');
+            const dDelete = document.getElementById('desk-btn-delete');
+            if (dSave) dSave.style.display = mode === 'new' ? 'inline-flex' : 'none';
+            if (dUpdate) dUpdate.style.display = mode === 'new' ? 'none' : 'inline-flex';
+            if (dClone) dClone.style.display = mode === 'new' ? 'none' : 'inline-flex';
+            if (dDelete) dDelete.style.display = mode === 'new' ? 'none' : 'inline-flex';
         }
 
         function openForm(recordId) {
@@ -1678,6 +1854,10 @@
                 setEstufaModo('PAR', false);
                 document.querySelector('.section-card')?.classList.add('open');
             }
+            if (isDesktopPhysicalKb() || window.innerWidth >= 900) {
+                document.querySelectorAll('#view-form .section-card').forEach(card => card.classList.add('open'));
+            }
+            syncInputModes();
             isFormDirty = false;
             calculateLiveStats();
             formView.scrollTop = 0;
@@ -1837,14 +2017,70 @@
             showToast('Tiempo actualizado.', 'success');
             closeConfigModal();
         }
+        function isDesktopPhysicalKb() {
+            return !!(window.matchMedia && window.matchMedia('(min-width: 900px) and (pointer: fine)').matches);
+        }
+
+        function syncInputModes() {
+            const desktop = isDesktopPhysicalKb();
+            const kb = document.getElementById('customKeyboard');
+            if (kb) kb.classList.toggle('desktop-suppressed', desktop);
+            if (desktop && isKbOpen) hideKeyboard();
+            document.querySelectorAll('input.roca-input[data-kb], input.search-input[data-kb]').forEach(input => {
+                if (desktop) {
+                    input.removeAttribute('readonly');
+                    if (input.getAttribute('data-kb') === 'num' && input.id !== 'f-kd') {
+                        input.setAttribute('inputmode', 'decimal');
+                    }
+                } else {
+                    input.setAttribute('readonly', 'readonly');
+                }
+            });
+        }
+
         function setupInputs() {
-            document.querySelectorAll('input.roca-input[readonly], input.search-input[readonly]').forEach(input => {
+            document.querySelectorAll('input.roca-input[data-kb], input.search-input[data-kb]').forEach(input => {
                 input.addEventListener('click', (e) => {
+                    if (isDesktopPhysicalKb()) return;
                     e.preventDefault();
                     e.stopPropagation();
                     openKeyboard(input);
                 });
+                input.addEventListener('input', () => {
+                    if (!isDesktopPhysicalKb()) return;
+                    if (input.id === 'f-tirada') {
+                        const tiradaVal = parseFloat(String(input.value).replace(',', '.'));
+                        if (!isNaN(tiradaVal) && tiradaVal > 0) {
+                            document.getElementById('f-gramaje').value = (tiradaVal < 5200) ? '400' : '420';
+                        }
+                    }
+                    if (input.id === 'searchInput') {
+                        renderHome();
+                    } else {
+                        isFormDirty = true;
+                        calculateLiveStats();
+                    }
+                });
+                if (input.id === 'f-kd') {
+                    input.addEventListener('keydown', (e) => {
+                        if (isDesktopPhysicalKb() && e.key === 'Enter') {
+                            e.preventDefault();
+                            checkAutoFill(input.value);
+                        }
+                    });
+                    input.addEventListener('blur', () => {
+                        if (isDesktopPhysicalKb() && input.value.trim()) {
+                            checkAutoFill(input.value);
+                        }
+                    });
+                }
             });
+            syncInputModes();
+            if (window.matchMedia) {
+                const mq = window.matchMedia('(min-width: 900px) and (pointer: fine)');
+                if (mq.addEventListener) mq.addEventListener('change', syncInputModes);
+                else if (mq.addListener) mq.addListener(syncInputModes);
+            }
         }
 
         function openKeyboard(input) {
@@ -2124,8 +2360,8 @@
                 `Real: Vel ${rawVal('f-velocidadReal') || '-'} m/min | Bás vacío ${rawVal('f-basculaVacio') || '-'} kg | Bás real ${rawVal('f-basculaReal') || '-'} kg (${document.getElementById('dif-bascula').textContent}) | Capas ${rawVal('f-capasReal') || '-'} (${document.getElementById('dif-capas').textContent})`,
                 `${document.getElementById('calc-tirada-real').textContent}`,
                 `Pulido oblig.: ${rawVal('f-pulidoObligatorio') || '-'} | Pulidora: ${rawVal('f-pulidora') || '-'} | Aglom.: ${rawVal('f-aglomerante') || '-'}%`,
-                `Estufa (${rawVal('f-estufaModo') || 'PAR'}, alt ${rawVal('f-estufaGen') || '-'}): C1 ${rawVal('f-cajon1T') || '-'}º/${rawVal('f-cajon1R') || '-'} | C2 ${rawVal('f-cajon2T') || '-'}º/${rawVal('f-cajon2R') || '-'} | C3 ${rawVal('f-cajon3T') || '-'}º/${rawVal('f-cajon3R') || '-'} | C4 ${rawVal('f-cajon4T') || '-'}º/${rawVal('f-cajon4R') || '-'}`,
-                `Crepadora: H1 ${rawVal('f-h1') || '-'} | H2 ${rawVal('f-h2') || '-'} | H3 ${rawVal('f-h3') || '-'} | H4 ${rawVal('f-h4') || '-'} | H5 ${rawVal('f-h5') || '-'} | H6 ${rawVal('f-h6') || '-'}`
+                `Crepadora: H1 ${rawVal('f-h1') || '-'} | H2 ${rawVal('f-h2') || '-'} | H3 ${rawVal('f-h3') || '-'} | H4 ${rawVal('f-h4') || '-'} | H5 ${rawVal('f-h5') || '-'} | H6 ${rawVal('f-h6') || '-'}`,
+                `Estufa (${rawVal('f-estufaModo') || 'PAR'}, alt ${rawVal('f-estufaGen') || '-'}): C1 ${rawVal('f-cajon1T') || '-'}º/${rawVal('f-cajon1R') || '-'} | C2 ${rawVal('f-cajon2T') || '-'}º/${rawVal('f-cajon2R') || '-'} | C3 ${rawVal('f-cajon3T') || '-'}º/${rawVal('f-cajon3R') || '-'} | C4 ${rawVal('f-cajon4T') || '-'}º/${rawVal('f-cajon4R') || '-'}`
             ];
             const obs = rawVal('f-observaciones');
             if (obs) lines.push(`Notas: ${obs}`);
@@ -2214,7 +2450,16 @@
 
                 <div class="ps-grid-2">
                     <div class="ps-box" style="margin-bottom:0;">
-                        <h4>3. Estufa — Cajones (Modo: ${e('f-estufaModo')}, Alt: ${e('f-estufaGen')})</h4>
+                        <h4>3. Crepadora (H1–H6)</h4>
+                        <table class="ps-table">
+                            <tr><td>H1</td><td class="ps-val">${e('f-h1')}</td><td>H2</td><td class="ps-val">${e('f-h2')}</td></tr>
+                            <tr><td>H3</td><td class="ps-val">${e('f-h3')}</td><td>H4</td><td class="ps-val">${e('f-h4')}</td></tr>
+                            <tr><td>H5</td><td class="ps-val">${e('f-h5')}</td><td>H6</td><td class="ps-val">${e('f-h6')}</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="ps-box" style="margin-bottom:0;">
+                        <h4>4. Estufa — Cajones (Modo: ${e('f-estufaModo')}, Alt: ${e('f-estufaGen')})</h4>
                         <table class="ps-table">
                             <tr><th>Cajón</th><th>Temperatura (ºC)</th><th>Revoluciones</th></tr>
                             <tr><td>Cajón 1</td><td class="ps-val">${e('f-cajon1T')}</td><td class="ps-val">${e('f-cajon1R')}</td></tr>
@@ -2222,15 +2467,6 @@
                             <tr><td>Cajón 3</td><td class="ps-val">${e('f-cajon3T')}</td><td class="ps-val">${e('f-cajon3R')}</td></tr>
                             <tr><td>Cajón 4</td><td class="ps-val">${e('f-cajon4T')}</td><td class="ps-val">${e('f-cajon4R')}</td></tr>
                             <tr><td>Est. mesa enfriamiento</td><td colspan="2" class="ps-val">${e('f-mesaEnfEstufa')}</td></tr>
-                        </table>
-                    </div>
-
-                    <div class="ps-box" style="margin-bottom:0;">
-                        <h4>4. Crepadora (H1–H6)</h4>
-                        <table class="ps-table">
-                            <tr><td>H1</td><td class="ps-val">${e('f-h1')}</td><td>H2</td><td class="ps-val">${e('f-h2')}</td></tr>
-                            <tr><td>H3</td><td class="ps-val">${e('f-h3')}</td><td>H4</td><td class="ps-val">${e('f-h4')}</td></tr>
-                            <tr><td>H5</td><td class="ps-val">${e('f-h5')}</td><td>H6</td><td class="ps-val">${e('f-h6')}</td></tr>
                         </table>
                     </div>
                 </div>
