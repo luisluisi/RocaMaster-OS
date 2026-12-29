@@ -606,6 +606,346 @@
             }
         }
 
+
+        /* ================= BARRA DE SELECCIÓN & ACCIONES HOME ================= */
+        .sel-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .sel-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .sel-chip {
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-label);
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .sel-chip:active { transform: scale(0.96); }
+        .sel-chip.primary {
+            background: var(--brand-blue);
+            color: #fff;
+            border-color: var(--brand-blue);
+        }
+        .sel-chip.accent {
+            background: var(--brand-yellow);
+            color: #0b0e14;
+            border-color: var(--brand-yellow);
+        }
+        .sel-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--color-yellow);
+            padding: 0 4px;
+        }
+        .card-check-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 2px 4px 0;
+            flex-shrink: 0;
+        }
+        .card-check {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--brand-blue);
+            cursor: pointer;
+        }
+        .record-card.selected {
+            border-color: var(--brand-yellow);
+            box-shadow: 0 0 0 1px rgba(255, 221, 0, 0.35);
+        }
+
+        /* ================= MODAL COPIA / PASAR DATOS ================= */
+        .sync-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--bg-input);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+        .sync-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-label);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 9px 6px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .sync-tab-btn.active {
+            background: var(--brand-blue);
+            color: #fff;
+        }
+        .sync-panel { display: none; flex-direction: column; gap: 10px; overflow-y: auto; }
+        .sync-panel.active { display: flex; }
+        .sync-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .sync-box-title {
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--color-yellow);
+            margin: 0;
+        }
+        .sync-textarea {
+            width: 100%;
+            min-height: 76px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            padding: 8px;
+            resize: vertical;
+        }
+        .merge-summary {
+            background: rgba(37, 74, 154, 0.16);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 10px;
+            padding: 11px;
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+        .merge-stats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 6px 0 8px 0;
+        }
+        .merge-pill {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            color: #fff;
+        }
+        .merge-pill.new { background: #15803d; }
+        .merge-pill.mod { background: #b45309; }
+        .merge-pill.same { background: #475569; }
+        .qr-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            text-align: center;
+        }
+
+        /* ================= MODAL VISTA PREVIA INFORME A4 ================= */
+        .preview-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 6500;
+            background: #1e293b;
+            display: none;
+            flex-direction: column;
+        }
+        .preview-overlay.show { display: flex; }
+        .preview-topbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        .preview-topbar-title {
+            font-weight: 900;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .preview-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preview-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 10px 30px 10px;
+            background: #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .a4-page {
+            width: 100%;
+            max-width: 210mm;
+            min-height: 290mm;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 9mm 10mm;
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .a4-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2.5px solid #254A9A;
+            padding-bottom: 5px;
+            margin-bottom: 7px;
+        }
+        .a4-hdr-title {
+            font-size: 11.5pt;
+            font-weight: 900;
+            color: #254A9A;
+        }
+        .a4-hdr-meta {
+            font-size: 7.5pt;
+            color: #475569;
+            margin-top: 1px;
+        }
+        .a4-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            align-content: start;
+        }
+        .a4-card {
+            border: 1.2px solid #cbd5e1;
+            border-radius: 5px;
+            overflow: hidden;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+        .a4-card-head {
+            background: #254A9A;
+            color: #ffffff;
+            padding: 4px 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6px;
+            border-bottom: 2px solid #FFDD00;
+        }
+        .a4-card-kd {
+            font-size: 8.6pt;
+            font-weight: 900;
+            color: #FFDD00;
+            white-space: nowrap;
+        }
+        .a4-card-name {
+            font-size: 8.2pt;
+            font-weight: 800;
+            color: #ffffff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .a4-card-sub {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 6.8pt;
+            font-weight: 700;
+            padding: 2.5px 7px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .a4-card-body {
+            padding: 4px 6px;
+            font-size: 6.9pt;
+            line-height: 1.3;
+        }
+        .a4-mini-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 6.8pt;
+        }
+        .a4-mini-tbl td {
+            padding: 1.5px 3px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .a4-mini-tbl td.k {
+            color: #475569;
+            font-weight: 700;
+        }
+        .a4-mini-tbl td.v {
+            color: #0f172a;
+            font-weight: 800;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .a4-real-strip {
+            margin-top: 3px;
+            padding: 2.5px 4px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 3px;
+            font-size: 6.6pt;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+        .a4-note {
+            margin-top: 3px;
+            padding: 2.5px 4px;
+            background: #fefce8;
+            border-left: 2.5px solid #FFDD00;
+            font-size: 6.4pt;
+            color: #334155;
+            font-style: italic;
+            max-height: 24px;
+            overflow: hidden;
+        }
+        .a4-ftr {
+            margin-top: auto;
+            padding-top: 5px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 6.6pt;
+            color: #64748b;
+        }
+        @media (max-width: 720px) {
+            .a4-cards-grid { grid-template-columns: 1fr; }
+            .a4-page { min-height: auto; padding: 10px; }
+        }
+        @media (min-width: 900px) {
+            .sel-toolbar { grid-column: 1 / -1; margin-top: 0; }
+        }
+
         /* ================= HOJA DE IMPRESIÓN A4 OFFLINE ================= */
         #printSheet { display: none; }
 
@@ -627,8 +967,40 @@
             .modal-overlay,
             .toast,
             .fab-container,
-            .desktop-action-bar {
+            .desktop-action-bar,
+            .preview-topbar {
                 display: none !important;
+            }
+            body.printing-report #printSheet { display: none !important; }
+            body.printing-report #reportPreviewModal {
+                display: block !important;
+                position: static !important;
+                background: #fff !important;
+                inset: auto !important;
+            }
+            body.printing-report .preview-scroll {
+                display: block !important;
+                padding: 0 !important;
+                background: #fff !important;
+                overflow: visible !important;
+            }
+            body.printing-report .a4-page {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            body.printing-report .a4-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            body.printing-report .a4-cards-grid {
+                grid-template-columns: 1fr 1fr !important;
             }
             #printSheet {
                 display: block !important;
@@ -713,15 +1085,9 @@
                 <button class="icon-btn" onclick="toggleTheme()" title="Cambiar Tema">
                     <svg id="themeIcon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"></svg>
                 </button>
-                <label class="icon-btn" title="Importar Copia">
-                    <input type="file" id="importFile" accept=".json,.txt" style="display:none;" onchange="importData(event)" />
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                </label>
-                <button class="icon-btn" onclick="exportData()" title="Guardar Local">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                </button>
-                <button class="icon-btn cloud-btn" onclick="shareToCloud()" title="Compartir Copia">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+                <button class="icon-btn cloud-btn" onclick="openSyncModal()" title="Copia / Pasar datos" style="width:auto; padding:0 11px; gap:6px; font-weight:800; font-size:0.8rem;">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                    <span>Copia / Pasar datos</span>
                 </button>
             </div>
         </header>
@@ -739,7 +1105,19 @@
 
                 <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar por KD, Nombre..." readonly data-kb="text" />
 
+                
                 <div class="family-chips hidden" id="familyChips"></div>
+                <div class="sel-toolbar" id="selToolbar">
+                    <div class="sel-group">
+                        <button type="button" class="sel-chip" onclick="selectOnlyFabricated()">Solo fabricados</button>
+                        <button type="button" class="sel-chip" onclick="selectAllVisible()">Todos</button>
+                        <button type="button" class="sel-chip" onclick="selectNone()">Ninguno</button>
+                        <span class="sel-badge" id="selCountBadge">0 sel.</span>
+                    </div>
+                    <div class="sel-group">
+                        <button type="button" class="sel-chip accent" onclick="openReportPreview()">Informe / Imprimir</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -888,37 +1266,7 @@
                         </div>
                     </div>
 
-                    <input type="hidden" id="f-velocidad" />
-                    <input type="hidden" id="f-bascula" />
-                    <input type="hidden" id="f-capas" />
-                </div>
-            </div>
-
-            <div class="section-card">
-                <div class="section-title" onclick="toggleSection(this)"><span>AJUSTES DE MÁQUINA</span></div>
-                <div class="section-content">
-                    <label style="color:var(--input-focus); margin-bottom: 8px;">VALORES REALES DE TRABAJO</label>
-
-                    <div class="row" style="margin-bottom: 4px;">
-                        <div class="col"><label>VELOCIDAD REAL</label><input type="text" id="f-velocidadReal" class="roca-input" readonly data-kb="num" placeholder="m/min" /></div>
-                        <div class="col"><label>BÁSCULA VACÍO</label><input type="text" id="f-basculaVacio" class="roca-input" readonly data-kb="num" placeholder="Kg" /></div>
-                    </div>
-
-                    <div class="row" style="margin-bottom: 14px; background: rgba(0,0,0,0.12); border-radius: 8px; padding: 8px; justify-content: center;">
-                        <div id="calc-tirada-real" style="font-size: 1.1rem; color: var(--color-yellow); font-weight: 900; text-align: center;">Tirada Real: -</div>
-                    </div>
-
-                    <div class="row" style="margin-bottom: 4px;">
-                        <div class="col"><label>BÁSCULA REAL</label><input type="text" id="f-basculaReal" class="roca-input" readonly data-kb="num" placeholder="Kg" /></div>
-                        <div class="col"><label>CAPAS REALES</label><input type="text" id="f-capasReal" class="roca-input" readonly data-kb="num" placeholder="Nº" /></div>
-                    </div>
-
-                    <div class="row" style="margin-bottom: 18px; background: rgba(0,0,0,0.12); border-radius: 8px; padding: 8px;">
-                        <div class="col"><div id="dif-bascula" style="font-size: 1.05rem; color: var(--text-label); font-weight: 900; text-align: center;">Dif: -</div></div>
-                        <div class="col"><div id="dif-capas" style="font-size: 1.05rem; color: var(--text-label); font-weight: 900; text-align: center;">Dif: -</div></div>
-                    </div>
-
-                    <label>ANCHO PRI./Kn</label>
+                    <label>ANCHO PRI./KN</label>
                     <div class="row">
                         <div class="col"><input type="text" id="f-anchoPri1" class="roca-input" readonly data-kb="num" /></div>
                         <div class="col" style="flex:0; display:flex; align-items:center; color:gray; font-weight:bold; font-size:1.4rem;">/</div>
@@ -935,6 +1283,34 @@
                             </div>
                             <input type="hidden" id="f-pulidoObligatorio" value="" />
                         </div>
+                    </div>
+
+                    <input type="hidden" id="f-velocidad" />
+                    <input type="hidden" id="f-bascula" />
+                    <input type="hidden" id="f-capas" />
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title" onclick="toggleSection(this)"><span>VALORES REALES EN LÍNEA</span></div>
+                <div class="section-content">
+                    <div class="row" style="margin-bottom: 4px;">
+                        <div class="col"><label>VELOCIDAD REAL</label><input type="text" id="f-velocidadReal" class="roca-input" readonly data-kb="num" placeholder="m/min" /></div>
+                        <div class="col"><label>BÁSCULA VACÍO</label><input type="text" id="f-basculaVacio" class="roca-input" readonly data-kb="num" placeholder="Kg" /></div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 14px; background: rgba(0,0,0,0.12); border-radius: 8px; padding: 8px; justify-content: center;">
+                        <div id="calc-tirada-real" style="font-size: 1.1rem; color: var(--color-yellow); font-weight: 900; text-align: center;">Tirada Real: -</div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 4px;">
+                        <div class="col"><label>BÁSCULA REAL</label><input type="text" id="f-basculaReal" class="roca-input" readonly data-kb="num" placeholder="Kg" /></div>
+                        <div class="col"><label>CAPAS REALES</label><input type="text" id="f-capasReal" class="roca-input" readonly data-kb="num" placeholder="Nº" /></div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 4px; background: rgba(0,0,0,0.12); border-radius: 8px; padding: 8px;">
+                        <div class="col"><div id="dif-bascula" style="font-size: 1.05rem; color: var(--text-label); font-weight: 900; text-align: center;">Dif: -</div></div>
+                        <div class="col"><div id="dif-capas" style="font-size: 1.05rem; color: var(--text-label); font-weight: 900; text-align: center;">Dif: -</div></div>
                     </div>
                 </div>
             </div>
@@ -1162,6 +1538,81 @@
         </div>
     </div>
 
+    
+    <div id="syncModal" class="modal-overlay" style="z-index: 6200;">
+        <div class="modal-content" style="max-width: 460px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="margin:0; color:var(--color-yellow);">Copia / Pasar datos</h3>
+                <button type="button" class="icon-btn" style="width:34px; height:34px;" onclick="closeSyncModal()">✕</button>
+            </div>
+            <div class="sync-tabs">
+                <button type="button" class="sync-tab-btn active" id="sync-tab-json" onclick="switchSyncTab('json')">Archivo JSON</button>
+                <button type="button" class="sync-tab-btn" id="sync-tab-code" onclick="switchSyncTab('code')">Código rápido</button>
+            </div>
+
+            <div class="sync-panel active" id="sync-panel-json">
+                <div class="sync-box">
+                    <div class="sync-box-title">Exportar copia (.json)</div>
+                    <p style="margin:0; font-size:0.84rem;" id="syncExportInfo">Exporta todo tu historial o solo los seleccionados.</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn-modal btn-primary" onclick="exportData(false)">Todo el historial</button>
+                        <button type="button" class="btn-modal" style="background:#0f766e;" id="btnExportSelJson" onclick="exportData(true)">Solo sel.</button>
+                    </div>
+                </div>
+
+                <div class="sync-box">
+                    <div class="sync-box-title">Importar con fusión inteligente</div>
+                    <p style="margin:0; font-size:0.84rem;">Elige un archivo <code>.json</code>. Antes de guardar verás cuántos son nuevos, modificados o iguales.</p>
+                    <label class="btn-modal" style="background:#334155; text-align:center; display:block; cursor:pointer;">
+                        <input type="file" id="importFile" accept=".json,.txt" style="display:none;" onchange="importData(event)" />
+                        Seleccionar archivo JSON
+                    </label>
+                </div>
+            </div>
+
+            <div class="sync-panel" id="sync-panel-code">
+                <div class="sync-box">
+                    <div class="sync-box-title">Generar código offline (1 o pocos)</div>
+                    <p style="margin:0; font-size:0.82rem;">Ideal para pasar una ficha o selección pequeña entre móvil y PC sin archivos.</p>
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn-modal btn-primary" onclick="generateTransferCode()">Generar código</button>
+                        <button type="button" class="btn-modal" style="background:#0f766e;" onclick="copyTransferCode()">Copiar</button>
+                    </div>
+                    <textarea id="syncCodeOut" class="sync-textarea" readonly placeholder="Aquí aparecerá tu código RM2:..."></textarea>
+                    <div id="syncQrInfo" class="qr-wrap hidden"></div>
+                </div>
+
+                <div class="sync-box">
+                    <div class="sync-box-title">Pegar código recibido</div>
+                    <textarea id="syncCodeIn" class="sync-textarea" placeholder="Pega aquí el código RM2:..."></textarea>
+                    <button type="button" class="btn-modal" style="background:#059669;" onclick="readTransferCode()">Leer y analizar código</button>
+                </div>
+            </div>
+
+            <div id="mergePreviewBox" class="merge-summary hidden" style="margin-top:10px;">
+                <div style="font-weight:900; color:var(--text-main);">Resumen de importación</div>
+                <div class="merge-stats" id="mergeStats"></div>
+                <div style="font-size:0.8rem; color:var(--text-label); margin-bottom:8px;" id="mergeHint"></div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-modal" style="background:#15803d;" onclick="applyMerge('merge')">Fusionar</button>
+                    <button type="button" class="btn-modal btn-danger" onclick="applyMerge('replace')">Reemplazar todo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reportPreviewModal" class="preview-overlay">
+        <div class="preview-topbar">
+            <div class="preview-topbar-title" id="reportPreviewTitle">Vista previa A4 (6 fichas / pág.)</div>
+            <div class="preview-topbar-actions">
+                <button type="button" class="desk-btn orange" onclick="printCompactReport()">Imprimir / PDF</button>
+                <button type="button" class="desk-btn blue" onclick="downloadWordDoc()">Descargar Word (.doc)</button>
+                <button type="button" class="desk-btn" onclick="closeReportPreview()">Cerrar</button>
+            </div>
+        </div>
+        <div class="preview-scroll" id="reportPreviewPages"></div>
+    </div>
+
     <div id="toast" class="toast"><span id="toastIcon"></span><span id="toastMsg"></span></div>
     <div id="printSheet"></div>
 
@@ -1173,6 +1624,9 @@
         let groupedDB = {};
         let currentHomeTab = 'records';
         let selectedFamily = 'TODAS';
+        let selectedKeys = new Set(); // 'rec:<id>' o 'cat:<id>'
+        let pendingMergePlan = null;
+        let currentReportItems = [];
         let currentInput = null;
         let isKbOpen = false;
         let isNewFocus = false;
@@ -1654,7 +2108,12 @@
                     if (largo || ancho) dims.push(`${largo || '-'}x${ancho || '-'}`);
                     dimStr = `${esp} ${dims.join(' ')}`.trim();
                 }
-                return `<div class="record-card" data-kd="${escapeHtml(g.kd)}" onclick="openProductHistory(this.dataset.kd)">
+                const selKey = 'rec:' + lastRec.id;
+                const checked = selectedKeys.has(selKey);
+                return `<div class="record-card ${checked ? 'selected' : ''}" data-kd="${escapeHtml(g.kd)}" onclick="openProductHistory(this.dataset.kd)">
+                    <div class="card-check-wrap" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="card-check" ${checked ? 'checked' : ''} data-key="${escapeHtml(selKey)}" onchange="toggleSelectKey(this.dataset.key, this.checked)" aria-label="Seleccionar ${escapeHtml(g.kd)}" />
+                    </div>
                     <div style="flex:1; min-width:0;">
                         <div class="record-kd">${escapeHtml(g.kd)}${dimStr ? `<span>${escapeHtml(dimStr)}</span>` : ''}</div>
                         <div class="record-name">${escapeHtml(g.nombre)}</div>
@@ -1686,7 +2145,12 @@
             list.innerHTML = filtered.map(item => {
                 const dimStr = `${item.esp ? item.esp + 'mm ' : ''}${item.largo || '-'}x${item.ancho || '-'}`.trim();
                 const histCount = db.records.filter(r => String(r['f-kd'] || '').toUpperCase() === String(item.codigo || '').toUpperCase()).length;
-                return `<div class="record-card" data-id="${escapeHtml(item.id)}" onclick="openFromCatalog(this.dataset.id)">
+                const selKey = 'cat:' + item.id;
+                const checked = selectedKeys.has(selKey);
+                return `<div class="record-card ${checked ? 'selected' : ''}" data-id="${escapeHtml(item.id)}" onclick="openFromCatalog(this.dataset.id)">
+                    <div class="card-check-wrap" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="card-check" ${checked ? 'checked' : ''} data-key="${escapeHtml(selKey)}" onchange="toggleSelectKey(this.dataset.key, this.checked)" aria-label="Seleccionar ${escapeHtml(item.codigo)}" />
+                    </div>
                     <div style="flex:1; min-width:0;">
                         <div class="record-kd">${escapeHtml(item.codigo)}<span>${escapeHtml(dimStr)}</span></div>
                         <div class="record-name">${escapeHtml(item.nombre)}</div>
@@ -2236,9 +2700,115 @@
             toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 3000);
         }
 
-        function buildExportPayload() {
+        /* ================= SELECCIÓN DE PRODUCTOS ================= */
+        function toggleSelectKey(key, isChecked) {
+            if (isChecked) selectedKeys.add(key);
+            else selectedKeys.delete(key);
+            updateSelectionBadge();
+            renderHome();
+        }
+        function updateSelectionBadge() {
+            const b = document.getElementById('selCountBadge');
+            if (b) b.textContent = `${selectedKeys.size} sel.`;
+            const bs = document.getElementById('btnExportSelJson');
+            if (bs) bs.textContent = `Solo sel. (${selectedKeys.size})`;
+        }
+        function selectOnlyFabricated() {
+            selectedKeys.clear();
+            const seenKd = new Set();
+            const sorted = [...(db.records || [])].sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+            sorted.forEach(r => {
+                const kd = String(r['f-kd'] || '').toUpperCase();
+                if (!seenKd.has(kd)) {
+                    seenKd.add(kd);
+                    selectedKeys.add('rec:' + r.id);
+                }
+            });
+            updateSelectionBadge();
+            if (currentHomeTab !== 'records') switchHomeTab('records');
+            else renderHome();
+            showToast(`${selectedKeys.size} fabricados seleccionados.`, 'success');
+        }
+        function selectAllVisible() {
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (currentHomeTab === 'records') {
+                Object.values(groupedDB).forEach(g => {
+                    if (g.kd.toLowerCase().includes(search) || g.nombre.toLowerCase().includes(search)) {
+                        selectedKeys.add('rec:' + g.lastRecord.id);
+                    }
+                });
+            } else {
+                CATALOG_WITH_FAMILY.forEach(item => {
+                    const famOk = selectedFamily === 'TODAS' || item._family === selectedFamily;
+                    const txtOk = !search || String(item.codigo || '').toLowerCase().includes(search) || String(item.nombre || '').toLowerCase().includes(search);
+                    if (famOk && txtOk) selectedKeys.add('cat:' + item.id);
+                });
+            }
+            updateSelectionBadge();
+            renderHome();
+        }
+        function selectNone() {
+            selectedKeys.clear();
+            updateSelectionBadge();
+            renderHome();
+        }
+        function getSelectedRecordsForExport() {
+            const out = [];
+            selectedKeys.forEach(k => {
+                if (k.startsWith('rec:')) {
+                    const id = k.slice(4);
+                    const rec = (db.records || []).find(r => String(r.id) === id);
+                    if (rec) out.push(rec);
+                } else if (k.startsWith('cat:')) {
+                    const cid = k.slice(4);
+                    const item = CATALOG_WITH_FAMILY.find(x => String(x.id) === cid);
+                    if (item) {
+                        out.push({
+                            id: item.id,
+                            timestamp: 0,
+                            'f-kd': item.codigo || '',
+                            'f-nombre': item.nombre || '',
+                            'f-espesor': item.esp || '',
+                            'f-largo': item.largo || '',
+                            'f-ancho': item.ancho || '',
+                            'f-fecha': '',
+                            'f-uds': '1',
+                            'f-gramaje': '400',
+                            'f-multiplicador': '1'
+                        });
+                    }
+                }
+            });
+            return out;
+        }
+
+        /* ================= MODAL COPIA / PASAR DATOS ================= */
+        function openSyncModal() {
+            pendingMergePlan = null;
+            document.getElementById('mergePreviewBox').classList.add('hidden');
+            document.getElementById('syncQrInfo').classList.add('hidden');
+            updateSelectionBadge();
+            document.getElementById('syncExportInfo').textContent =
+                `Tienes ${(db.records || []).length} registros guardados y ${selectedKeys.size} seleccionados.`;
+            document.getElementById('syncModal').classList.add('show');
+        }
+        function closeSyncModal() {
+            document.getElementById('syncModal').classList.remove('show');
+        }
+        function switchSyncTab(tab) {
+            document.getElementById('sync-tab-json').classList.toggle('active', tab === 'json');
+            document.getElementById('sync-tab-code').classList.toggle('active', tab === 'code');
+            document.getElementById('sync-panel-json').classList.toggle('active', tab === 'json');
+            document.getElementById('sync-panel-code').classList.toggle('active', tab === 'code');
+        }
+
+        function buildExportPayload(onlySelected = false) {
+            const records = onlySelected ? getSelectedRecordsForExport() : (db.records || []);
             return {
-                records: db.records || [],
+                app: 'RocaMasterOS',
+                version: '2.2',
+                exportedAt: new Date().toISOString(),
+                records,
                 prefs: {
                     roca_kb_timeout: localStorage.getItem('roca_kb_timeout') || String(kbTimeoutMs),
                     roca_theme: localStorage.getItem('roca_theme') || 'dark'
@@ -2246,32 +2816,137 @@
             };
         }
 
-        function exportData() {
-            const dataStr = JSON.stringify(buildExportPayload(), null, 2);
+        function exportData(onlySelected = false) {
+            if (onlySelected && selectedKeys.size === 0) {
+                showToast('No hay productos seleccionados.', 'error');
+                return;
+            }
+            const payload = buildExportPayload(onlySelected);
+            const dataStr = JSON.stringify(payload, null, 2);
             const blob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `RocaMaster_DB_${getLocalDateString()}.json`;
+            a.download = `rocamaster_copia_${getLocalDateString()}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('Copia local guardada.', 'success');
+            showToast(`Copia exportada (${payload.records.length} reg.).`, 'success');
         }
 
-        async function shareToCloud() {
-            const dataStr = JSON.stringify(buildExportPayload(), null, 2);
-            const fileName = `RocaMaster_Copia_${getLocalDateString()}.json`;
-            const file = new File([dataStr], fileName, { type: 'application/json' });
-            try {
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ files: [file], title: 'Copia RocaMaster' });
-                    showToast('Compartiendo copia...', 'success');
-                } else {
-                    exportData();
-                }
-            } catch (e) {
-                if (e.name !== 'AbortError') exportData();
+        function normalizeIncomingPayload(imported) {
+            const incoming = [];
+            if (imported && Array.isArray(imported.records)) {
+                imported.records.forEach(r => {
+                    if (r && typeof r === 'object') {
+                        const copy = { ...r };
+                        if (!copy.id) copy.id = String(copy.timestamp || Date.now() + Math.random());
+                        if (!copy.timestamp) copy.timestamp = Date.now();
+                        incoming.push(copy);
+                    }
+                });
             }
+            if (imported && Array.isArray(imported.recipes)) {
+                let c = 0;
+                imported.recipes.forEach(r => {
+                    incoming.push({
+                        id: r.id || ('IMP_' + (r.codigo || c)),
+                        timestamp: Date.now() + c++,
+                        'f-kd': r.codigo || '',
+                        'f-nombre': r.nombre || '',
+                        'f-espesor': r.esp || '',
+                        'f-largo': r.largo || '',
+                        'f-ancho': r.ancho || '',
+                        'f-fecha': getLocalDateString(),
+                        'f-uds': '1',
+                        'f-gramaje': '400',
+                        'f-multiplicador': '1'
+                    });
+                });
+            }
+            return {
+                records: incoming,
+                prefs: (imported && imported.prefs && typeof imported.prefs === 'object') ? imported.prefs : null
+            };
+        }
+
+        function recordsAreEqual(a, b) {
+            for (let i = 0; i < formFields.length; i++) {
+                const k = formFields[i];
+                const va = a[k] === undefined || a[k] === null ? '' : String(a[k]);
+                const vb = b[k] === undefined || b[k] === null ? '' : String(b[k]);
+                if (va !== vb) return false;
+            }
+            return true;
+        }
+
+        function computeMergePlan(existingRecords, incomingRecords) {
+            const existingMap = new Map();
+            (existingRecords || []).forEach(r => existingMap.set(String(r.id), r));
+            const added = [];
+            const modified = [];
+            const unchanged = [];
+            incomingRecords.forEach(inc => {
+                const id = String(inc.id);
+                if (!existingMap.has(id)) {
+                    added.push(inc);
+                } else {
+                    const cur = existingMap.get(id);
+                    if (recordsAreEqual(cur, inc)) unchanged.push(inc);
+                    else modified.push({ current: cur, incoming: inc });
+                }
+            });
+            return { added, modified, unchanged, totalIncoming: incomingRecords.length };
+        }
+
+        function showMergePreview(plan, prefs) {
+            pendingMergePlan = { plan, prefs };
+            document.getElementById('mergeStats').innerHTML =
+                `<span class="merge-pill new">${plan.added.length} nuevos</span>` +
+                `<span class="merge-pill mod">${plan.modified.length} modificados</span>` +
+                `<span class="merge-pill same">${plan.unchanged.length} sin cambios</span>`;
+            document.getElementById('mergeHint').textContent =
+                'Fusionar añade los nuevos y actualiza los modificados sin borrar tus demás fichas.';
+            document.getElementById('mergePreviewBox').classList.remove('hidden');
+        }
+
+        function applyMerge(mode) {
+            if (!pendingMergePlan) return;
+            const { plan, prefs } = pendingMergePlan;
+            if (mode === 'replace') {
+                const allInc = plan.added.concat(plan.modified.map(m => m.incoming), plan.unchanged);
+                db.records = allInc;
+            } else {
+                const map = new Map();
+                (db.records || []).forEach(r => map.set(String(r.id), r));
+                plan.added.forEach(r => map.set(String(r.id), r));
+                plan.modified.forEach(m => {
+                    const tInc = Number(m.incoming.timestamp || 0);
+                    const tCur = Number(m.current.timestamp || 0);
+                    map.set(String(m.incoming.id), tInc >= tCur ? m.incoming : m.incoming);
+                });
+                db.records = Array.from(map.values());
+            }
+            if (prefs) {
+                if (prefs.roca_kb_timeout) {
+                    const t = parseInt(prefs.roca_kb_timeout, 10);
+                    if (!isNaN(t) && t >= 2000) {
+                        kbTimeoutMs = t;
+                        localStorage.setItem('roca_kb_timeout', String(t));
+                    }
+                }
+                if (prefs.roca_theme === 'light' || prefs.roca_theme === 'dark') {
+                    localStorage.setItem('roca_theme', prefs.roca_theme);
+                    initTheme();
+                }
+            }
+            pendingMergePlan = null;
+            document.getElementById('mergePreviewBox').classList.add('hidden');
+            saveDB();
+            renderHome();
+            closeSyncModal();
+            showToast(mode === 'replace'
+                ? `Base reemplazada (${db.records.length} reg.).`
+                : `Fusión completada: +${plan.added.length} nuevos, ${plan.modified.length} act.`, 'success');
         }
 
         function importData(e) {
@@ -2281,70 +2956,298 @@
             reader.onload = (ev) => {
                 try {
                     const imported = JSON.parse(ev.target.result);
-                    let nuevosAgregados = 0;
-                    if (!db.records) db.records = [];
-                    if (imported.records && Array.isArray(imported.records)) {
-                        imported.records.forEach(impRec => {
-                            const idx = db.records.findIndex(r => r.id === impRec.id);
-                            if (idx === -1) {
-                                if (!impRec.timestamp) impRec.timestamp = Date.now();
-                                db.records.push(impRec);
-                                nuevosAgregados++;
-                            } else {
-                                db.records[idx] = impRec;
-                                nuevosAgregados++;
-                            }
-                        });
-                    }
-                    if (imported.recipes && Array.isArray(imported.recipes)) {
-                        let contadorTiempo = 0;
-                        imported.recipes.forEach(r => {
-                            const idx = db.records.findIndex(ex => ex.id === r.id);
-                            if (idx === -1) {
-                                db.records.push({
-                                    id: r.id,
-                                    timestamp: Date.now() + contadorTiempo,
-                                    'f-kd': r.codigo || '',
-                                    'f-nombre': r.nombre || '',
-                                    'f-espesor': r.esp || '',
-                                    'f-largo': r.largo || '',
-                                    'f-ancho': r.ancho || '',
-                                    'f-fecha': getLocalDateString(),
-                                    'f-uds': '1',
-                                    'f-gramaje': '400',
-                                    'f-multiplicador': '1'
-                                });
-                                nuevosAgregados++;
-                                contadorTiempo++;
-                            }
-                        });
-                    }
-                    if (imported.prefs && typeof imported.prefs === 'object') {
-                        if (imported.prefs.roca_kb_timeout) {
-                            const t = parseInt(imported.prefs.roca_kb_timeout, 10);
-                            if (!isNaN(t) && t >= 2000) {
-                                kbTimeoutMs = t;
-                                localStorage.setItem('roca_kb_timeout', String(t));
-                            }
-                        }
-                        if (imported.prefs.roca_theme === 'light' || imported.prefs.roca_theme === 'dark') {
-                            localStorage.setItem('roca_theme', imported.prefs.roca_theme);
-                            initTheme();
-                        }
-                    }
-                    if (nuevosAgregados > 0) {
-                        saveDB();
-                        renderHome();
-                        showToast(`Éxito: ${nuevosAgregados} registros importados.`, 'success');
-                    } else {
-                        showToast('Sin registros nuevos.', 'success');
-                    }
+                    const norm = normalizeIncomingPayload(imported);
+                    const plan = computeMergePlan(db.records || [], norm.records);
+                    showMergePreview(plan, norm.prefs);
                 } catch (err) {
                     showToast('Archivo JSON no válido.', 'error');
                 }
             };
             reader.readAsText(file);
             e.target.value = '';
+        }
+
+        /* ================= CÓDIGO CORTO OFFLINE (RM2:) ================= */
+        function utf8ToBase64Url(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        function base64UrlToUtf8(b64u) {
+            let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+        function generateTransferCode() {
+            const recs = selectedKeys.size > 0
+                ? getSelectedRecordsForExport()
+                : (db.records || []).slice(0, 1);
+            if (!recs.length) {
+                showToast('Selecciona al menos un producto o guarda una ficha.', 'error');
+                return;
+            }
+            const payload = { app: 'RocaMasterOS', version: '2.2', records: recs };
+            const code = 'RM2:' + utf8ToBase64Url(JSON.stringify(payload));
+            document.getElementById('syncCodeOut').value = code;
+            const qrInfo = document.getElementById('syncQrInfo');
+            qrInfo.classList.remove('hidden');
+            if (code.length > 2900) {
+                qrInfo.innerHTML = `<b>${code.length} caracteres:</b> supera la capacidad máxima de un código QR. Usa el botón <b>Copiar</b> o descarga el <b>Archivo JSON</b> en la otra pestaña.`;
+            } else {
+                qrInfo.innerHTML = `<b>Código listo (${recs.length} reg., ${code.length} caracteres).</b> Cabe en un QR estándar y está optimizado para copiar y pegar entre móvil y PC.`;
+            }
+        }
+        async function copyTransferCode() {
+            const code = document.getElementById('syncCodeOut').value.trim();
+            if (!code) { showToast('Primero pulsa Generar código.', 'error'); return; }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(code);
+                } else {
+                    const ta = document.getElementById('syncCodeOut');
+                    ta.select();
+                    document.execCommand('copy');
+                }
+                showToast('Código copiado.', 'success');
+            } catch (e) {
+                showToast('No se pudo copiar.', 'error');
+            }
+        }
+        function readTransferCode() {
+            let raw = document.getElementById('syncCodeIn').value.trim();
+            if (!raw) { showToast('Pega un código RM2: primero.', 'error'); return; }
+            if (raw.startsWith('RM2:')) raw = raw.slice(4);
+            try {
+                const jsonStr = base64UrlToUtf8(raw);
+                const imported = JSON.parse(jsonStr);
+                const norm = normalizeIncomingPayload(imported);
+                const plan = computeMergePlan(db.records || [], norm.records);
+                showMergePreview(plan, norm.prefs);
+            } catch (e) {
+                showToast('Código no válido o incompleto.', 'error');
+            }
+        }
+
+        /* ================= INFORME COMPACTO A4 (6 FICHAS/PÁG.) + WORD (.DOC) ================= */
+        function calcRecordMetrics(r) {
+            const num = (v) => {
+                if (v === undefined || v === null || v === '') return 0;
+                const n = parseFloat(String(v).replace(',', '.'));
+                return isNaN(n) ? 0 : n;
+            };
+            const t = num(r['f-tirada']), d = num(r['f-densidad']), e_base = num(r['f-espesor']), rc = num(r['f-rc']);
+            const ap = num(r['f-anchoProd']), ar = num(r['f-anchoReal']), g = num(r['f-gramaje']);
+            const mult = num(r['f-multiplicador']) || 1;
+            const e_linea = e_base * mult;
+            let ve = num(r['f-velocidad']), pb = num(r['f-bascula']), nc = num(r['f-capas']);
+            if (ve <= 0 && d > 0 && e_linea > 0 && ap > 0) ve = t / (60 * d * (e_linea / 1e3) * (ap / 1e3));
+            if (pb <= 0 && rc > 0) pb = ((ar / 1e3) * CONSTANTES.BASCULA_FACTOR * d * (e_linea / 1e3)) / rc;
+            if (nc <= 0 && g > 0 && rc > 0) {
+                const nr = (d * (e_linea / 1e3)) / ((g / 1e3) * rc);
+                let rr = Math.round(nr);
+                if (rr % 2 !== 0) rr = 2 * Math.round(nr / 2);
+                rr = Math.max(CONSTANTES.MIN_CAPAS, Math.min(rr, CONSTANTES.MAX_CAPAS));
+                if (ve > CONSTANTES.VEL_LIMITE) { rr -= 2; if (rr < CONSTANTES.MIN_CAPAS) rr = CONSTANTES.MIN_CAPAS; }
+                nc = rr;
+            }
+            const vr = num(r['f-velocidadReal']);
+            const tiradaReal = (vr > 0 && d > 0 && e_linea > 0 && ap > 0)
+                ? vr * 60 * d * (e_linea / 1e3) * (ap / 1e3) : 0;
+            const br = num(r['f-basculaReal']);
+            const cr = num(r['f-capasReal']);
+            return {
+                ve: ve > 0 ? ve.toFixed(2) : '-',
+                pb: pb > 0 ? pb.toFixed(2) : '-',
+                nc: nc > 0 ? String(nc) : '-',
+                tiradaReal: tiradaReal > 0 ? Math.round(tiradaReal).toString() : '-',
+                difBas: (br > 0 && pb > 0) ? ((br - pb > 0 ? '+' : '') + (br - pb).toFixed(2)) : '',
+                difCap: (cr > 0 && nc > 0) ? ((cr - nc > 0 ? '+' : '') + (cr - nc)) : ''
+            };
+        }
+
+        function chunkArray(arr, size) {
+            const pages = [];
+            for (let i = 0; i < arr.length; i += size) pages.push(arr.slice(i, i + size));
+            return pages;
+        }
+
+        function getReportItems() {
+            if (selectedKeys.size > 0) return getSelectedRecordsForExport();
+            return (db.records || []).slice();
+        }
+
+        function openReportPreview() {
+            const items = getReportItems();
+            if (!items.length) {
+                showToast('No hay productos seleccionados ni fabricaciones guardadas.', 'error');
+                return;
+            }
+            currentReportItems = items;
+            const pages = chunkArray(items, 6);
+            const today = formatDateToES(getLocalDateString());
+            document.getElementById('reportPreviewTitle').textContent =
+                `Vista previa A4 · ${items.length} fichas (${pages.length} pág.)`;
+
+            const container = document.getElementById('reportPreviewPages');
+            container.innerHTML = pages.map((pageItems, pIdx) => {
+                const cardsHtml = pageItems.map(r => {
+                    const m = calcRecordMetrics(r);
+                    const kd = escapeHtml(r['f-kd'] || 'SIN KD');
+                    const nom = escapeHtml(r['f-nombre'] || 'Sin nombre');
+                    const esp = escapeHtml(r['f-espesor'] || '-');
+                    const dims = `${escapeHtml(r['f-largo'] || '-')}×${escapeHtml(r['f-ancho'] || '-')}`;
+                    const fecha = escapeHtml(formatDateToES(r['f-fecha']));
+                    const hasReal = r['f-velocidadReal'] || r['f-basculaVacio'] || r['f-basculaReal'] || r['f-capasReal'];
+                    const realHtml = hasReal ? `<div class="a4-real-strip">REAL: Ve ${escapeHtml(r['f-velocidadReal'] || '-')} · Tir ${escapeHtml(m.tiradaReal)} · Vac ${escapeHtml(r['f-basculaVacio'] || '-')} · Bás ${escapeHtml(r['f-basculaReal'] || '-')}${m.difBas ? ' (' + escapeHtml(m.difBas) + ')' : ''} · Cap ${escapeHtml(r['f-capasReal'] || '-')}${m.difCap ? ' (' + escapeHtml(m.difCap) + ')' : ''}</div>` : '';
+                    const noteHtml = r['f-observaciones'] ? `<div class="a4-note">${escapeHtml(r['f-observaciones'])}</div>` : '';
+                    return `<div class="a4-card">
+                        <div class="a4-card-head">
+                            <span class="a4-card-name">${nom}</span>
+                            <span class="a4-card-kd">${kd}</span>
+                        </div>
+                        <div class="a4-card-sub">
+                            <span>${esp} mm · ${dims} mm</span>
+                            <span>${fecha}</span>
+                        </div>
+                        <div class="a4-card-body">
+                            <table class="a4-mini-tbl">
+                                <tr><td class="k">Ve / pb / nc</td><td class="v">${escapeHtml(m.ve)} · ${escapeHtml(m.pb)} kg · ${escapeHtml(m.nc)}</td></tr>
+                                <tr><td class="k">T / Rc / gr</td><td class="v">${escapeHtml(r['f-tirada'] || '-')} · ${escapeHtml(r['f-rc'] || '-')} · ${escapeHtml(r['f-gramaje'] || '-')}</td></tr>
+                                <tr><td class="k">a / ar (mm)</td><td class="v">${escapeHtml(r['f-anchoProd'] || '-')} / ${escapeHtml(r['f-anchoReal'] || '-')}</td></tr>
+                                <tr><td class="k">Ancho pri/KN</td><td class="v">${escapeHtml(r['f-anchoPri1'] || '-')} / ${escapeHtml(r['f-anchoPri2'] || '-')}</td></tr>
+                                <tr><td class="k">Pulidora / Oblig.</td><td class="v">${escapeHtml(r['f-pulidora'] || '-')} / ${escapeHtml(r['f-pulidoObligatorio'] || '-')}</td></tr>
+                            </table>
+                            ${realHtml}
+                            ${noteHtml}
+                        </div>
+                    </div>`;
+                }).join('');
+
+                return `<div class="a4-page">
+                    <div class="a4-hdr">
+                        <div>
+                            <div class="a4-hdr-title">ROCA MASTER OS — INFORME COMPACTO</div>
+                            <div class="a4-hdr-meta">Fecha: ${escapeHtml(today)} · ${items.length} ficha${items.length === 1 ? '' : 's'} seleccionadas</div>
+                        </div>
+                        <svg width="110" height="22" viewBox="0 0 180 34" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="3" width="60" height="24" rx="4" fill="#FFDD00"/>
+                            <text x="30" y="20" font-family="Arial,sans-serif" font-size="13.5" font-weight="900" fill="#254A9A" text-anchor="middle">isover</text>
+                            <text x="68" y="20" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="#254A9A">SAINT-GOBAIN</text>
+                        </svg>
+                    </div>
+                    <div class="a4-cards-grid">${cardsHtml}</div>
+                    <div class="a4-ftr">
+                        <span>Saint-Gobain Isover · Línea Roca</span>
+                        <span>Página ${pIdx + 1} de ${pages.length}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            document.getElementById('reportPreviewModal').classList.add('show');
+        }
+
+        function closeReportPreview() {
+            document.getElementById('reportPreviewModal').classList.remove('show');
+        }
+
+        function printCompactReport() {
+            document.body.classList.add('printing-report');
+            const cleanup = () => {
+                document.body.classList.remove('printing-report');
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            window.print();
+            setTimeout(cleanup, 1500);
+        }
+
+        function buildWordHtml(items) {
+            const pages = chunkArray(items, 6);
+            const today = formatDateToES(getLocalDateString());
+            const pageBlocks = pages.map((pageItems, pIdx) => {
+                let rowsHtml = '';
+                for (let i = 0; i < pageItems.length; i += 2) {
+                    const pair = [pageItems[i], pageItems[i + 1] || null];
+                    rowsHtml += '<tr>' + pair.map(r => {
+                        if (!r) return '<td style="width:50%; padding:4px; vertical-align:top;"></td>';
+                        const m = calcRecordMetrics(r);
+                        const kd = escapeHtml(r['f-kd'] || 'SIN KD');
+                        const nom = escapeHtml(r['f-nombre'] || 'Sin nombre');
+                        const esp = escapeHtml(r['f-espesor'] || '-');
+                        const dims = `${escapeHtml(r['f-largo'] || '-')}x${escapeHtml(r['f-ancho'] || '-')}`;
+                        const fecha = escapeHtml(formatDateToES(r['f-fecha']));
+                        const hasReal = r['f-velocidadReal'] || r['f-basculaVacio'] || r['f-basculaReal'] || r['f-capasReal'];
+                        const realRow = hasReal
+                            ? `<tr><td colspan="2" style="background:#eff6ff; color:#1e3a8a; font-size:7pt; font-weight:bold; padding:3px 5px; border-top:1px solid #bfdbfe;">REAL: Ve ${escapeHtml(r['f-velocidadReal'] || '-')} | Tir ${escapeHtml(m.tiradaReal)} | Vac ${escapeHtml(r['f-basculaVacio'] || '-')} | Bás ${escapeHtml(r['f-basculaReal'] || '-')}${m.difBas ? ' (' + escapeHtml(m.difBas) + ')' : ''} | Cap ${escapeHtml(r['f-capasReal'] || '-')}${m.difCap ? ' (' + escapeHtml(m.difCap) + ')' : ''}</td></tr>`
+                            : '';
+                        const noteRow = r['f-observaciones']
+                            ? `<tr><td colspan="2" style="background:#fefce8; color:#334155; font-size:6.8pt; font-style:italic; padding:3px 5px; border-top:1px solid #FFDD00;">${escapeHtml(r['f-observaciones'])}</td></tr>`
+                            : '';
+                        return `<td style="width:50%; padding:4px; vertical-align:top;">
+                            <table style="width:100%; border-collapse:collapse; border:1px solid #cbd5e1; font-family:Arial,sans-serif;">
+                                <tr>
+                                    <td style="background:#254A9A; color:#ffffff; font-size:8pt; font-weight:bold; padding:4px 6px; border-bottom:2px solid #FFDD00;">${nom}</td>
+                                    <td style="background:#254A9A; color:#FFDD00; font-size:8pt; font-weight:bold; padding:4px 6px; text-align:right; border-bottom:2px solid #FFDD00; white-space:nowrap;">${kd}</td>
+                                </tr>
+                                <tr>
+                                    <td style="background:#f1f5f9; color:#334155; font-size:6.8pt; font-weight:bold; padding:2px 6px; border-bottom:1px solid #e2e8f0;">${esp} mm · ${dims} mm</td>
+                                    <td style="background:#f1f5f9; color:#475569; font-size:6.8pt; font-weight:bold; padding:2px 6px; text-align:right; border-bottom:1px solid #e2e8f0;">${fecha}</td>
+                                </tr>
+                                <tr><td style="font-size:7pt; color:#475569; padding:2px 6px; border-bottom:1px solid #f1f5f9;">Ve / pb / nc</td><td style="font-size:7pt; font-weight:bold; text-align:right; padding:2px 6px; border-bottom:1px solid #f1f5f9;">${escapeHtml(m.ve)} · ${escapeHtml(m.pb)} kg · ${escapeHtml(m.nc)}</td></tr>
+                                <tr><td style="font-size:7pt; color:#475569; padding:2px 6px; border-bottom:1px solid #f1f5f9;">T / Rc / gr</td><td style="font-size:7pt; font-weight:bold; text-align:right; padding:2px 6px; border-bottom:1px solid #f1f5f9;">${escapeHtml(r['f-tirada'] || '-')} · ${escapeHtml(r['f-rc'] || '-')} · ${escapeHtml(r['f-gramaje'] || '-')}</td></tr>
+                                <tr><td style="font-size:7pt; color:#475569; padding:2px 6px; border-bottom:1px solid #f1f5f9;">a / ar (mm)</td><td style="font-size:7pt; font-weight:bold; text-align:right; padding:2px 6px; border-bottom:1px solid #f1f5f9;">${escapeHtml(r['f-anchoProd'] || '-')} / ${escapeHtml(r['f-anchoReal'] || '-')}</td></tr>
+                                <tr><td style="font-size:7pt; color:#475569; padding:2px 6px; border-bottom:1px solid #f1f5f9;">Ancho pri/KN</td><td style="font-size:7pt; font-weight:bold; text-align:right; padding:2px 6px; border-bottom:1px solid #f1f5f9;">${escapeHtml(r['f-anchoPri1'] || '-')} / ${escapeHtml(r['f-anchoPri2'] || '-')}</td></tr>
+                                <tr><td style="font-size:7pt; color:#475569; padding:2px 6px;">Pulidora / Oblig.</td><td style="font-size:7pt; font-weight:bold; text-align:right; padding:2px 6px;">${escapeHtml(r['f-pulidora'] || '-')} / ${escapeHtml(r['f-pulidoObligatorio'] || '-')}</td></tr>
+                                ${realRow}
+                                ${noteRow}
+                            </table>
+                        </td>`;
+                    }).join('') + '</tr>';
+                }
+                const pageBreak = pIdx > 0 ? 'page-break-before:always;' : '';
+                return `<div style="${pageBreak} font-family:Arial,sans-serif;">
+                    <table style="width:100%; border-collapse:collapse; border-bottom:2px solid #254A9A; margin-bottom:6px;">
+                        <tr>
+                            <td style="padding:2px 0;">
+                                <div style="font-size:12pt; font-weight:bold; color:#254A9A;">ROCA MASTER OS — INFORME COMPACTO</div>
+                                <div style="font-size:7.5pt; color:#475569;">Fecha: ${escapeHtml(today)} · ${items.length} fichas</div>
+                            </td>
+                            <td style="text-align:right; vertical-align:middle;">
+                                <span style="background:#FFDD00; color:#254A9A; font-weight:bold; font-size:9pt; padding:3px 7px;">isover</span>
+                                <span style="color:#254A9A; font-weight:bold; font-size:8pt; margin-left:4px;">SAINT-GOBAIN</span>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:100%; border-collapse:collapse;">${rowsHtml}</table>
+                    <div style="font-size:6.8pt; color:#64748b; text-align:right; margin-top:4px; border-top:1px solid #e2e8f0; padding-top:3px;">Página ${pIdx + 1} de ${pages.length}</div>
+                </div>`;
+            }).join('');
+
+            return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Roca Master OS - Informe</title>
+<style>
+@page { size: A4 portrait; margin: 9mm 10mm; }
+body { font-family: Arial, sans-serif; color: #0f172a; margin: 0; padding: 0; }
+</style>
+</head><body>${pageBlocks}</body></html>`;
+        }
+
+        function downloadWordDoc() {
+            const items = currentReportItems && currentReportItems.length ? currentReportItems : getReportItems();
+            if (!items.length) { showToast('No hay datos para exportar.', 'error'); return; }
+            const docHtml = '\ufeff' + buildWordHtml(items);
+            const blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `RocaMaster_Informe_${getLocalDateString()}.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Word (.doc) descargado.', 'success');
         }
 
         function buildTextSummary() {
@@ -2356,10 +3259,8 @@
                 `ROCA MASTER — ${kd} (${fecha})`,
                 `Producto: ${nombre}`,
                 `Medidas: ${dims} | Dens: ${rawVal('f-densidad') || '-'} (+${rawVal('f-tolPlus') || '-'}/-${rawVal('f-tolMinus') || '-'})`,
-                `Objetivo: Vel ${document.getElementById('calc-vel').textContent} m/min | Bás ${document.getElementById('calc-bas').textContent} kg | Capas ${document.getElementById('calc-cap').textContent}`,
-                `Real: Vel ${rawVal('f-velocidadReal') || '-'} m/min | Bás vacío ${rawVal('f-basculaVacio') || '-'} kg | Bás real ${rawVal('f-basculaReal') || '-'} kg (${document.getElementById('dif-bascula').textContent}) | Capas ${rawVal('f-capasReal') || '-'} (${document.getElementById('dif-capas').textContent})`,
-                `${document.getElementById('calc-tirada-real').textContent}`,
-                `Pulido oblig.: ${rawVal('f-pulidoObligatorio') || '-'} | Pulidora: ${rawVal('f-pulidora') || '-'} | Aglom.: ${rawVal('f-aglomerante') || '-'}%`,
+                `Parámetros de línea: Vel ${document.getElementById('calc-vel').textContent} m/min | Bás ${document.getElementById('calc-bas').textContent} kg | Capas ${document.getElementById('calc-cap').textContent} | Ancho Pri/KN ${rawVal('f-anchoPri1') || '-'}/${rawVal('f-anchoPri2') || '-'} | Pulidora ${rawVal('f-pulidora') || '-'} (Oblig: ${rawVal('f-pulidoObligatorio') || '-'}) | Aglom.: ${rawVal('f-aglomerante') || '-'}%`,
+                `Valores reales en línea: Vel ${rawVal('f-velocidadReal') || '-'} m/min | ${document.getElementById('calc-tirada-real').textContent} | Bás vacío ${rawVal('f-basculaVacio') || '-'} kg | Bás real ${rawVal('f-basculaReal') || '-'} kg (${document.getElementById('dif-bascula').textContent}) | Capas ${rawVal('f-capasReal') || '-'} (${document.getElementById('dif-capas').textContent})`,
                 `Crepadora: H1 ${rawVal('f-h1') || '-'} | H2 ${rawVal('f-h2') || '-'} | H3 ${rawVal('f-h3') || '-'} | H4 ${rawVal('f-h4') || '-'} | H5 ${rawVal('f-h5') || '-'} | H6 ${rawVal('f-h6') || '-'}`,
                 `Estufa (${rawVal('f-estufaModo') || 'PAR'}, alt ${rawVal('f-estufaGen') || '-'}): C1 ${rawVal('f-cajon1T') || '-'}º/${rawVal('f-cajon1R') || '-'} | C2 ${rawVal('f-cajon2T') || '-'}º/${rawVal('f-cajon2R') || '-'} | C3 ${rawVal('f-cajon3T') || '-'}º/${rawVal('f-cajon3R') || '-'} | C4 ${rawVal('f-cajon4T') || '-'}º/${rawVal('f-cajon4R') || '-'}`
             ];
@@ -2420,29 +3321,28 @@
 
                 <div class="ps-grid-2">
                     <div class="ps-box" style="margin-bottom:0;">
-                        <h4>1. Objetivos de Línea y Pesos</h4>
+                        <h4>1. Parámetros de Línea y Pesos</h4>
                         <table class="ps-table">
                             <tr><td>Tirada objetivo</td><td class="ps-val">${e('f-tirada')} Kg/h</td></tr>
                             <tr><td>R. Crepado (RC) / Gramaje</td><td class="ps-val">${e('f-rc')} / ${e('f-gramaje')}</td></tr>
                             <tr><td>Ancho prod. / Ancho real</td><td class="ps-val">${e('f-anchoProd')} / ${e('f-anchoReal')} mm</td></tr>
+                            <tr><td>Ancho Pri. / KN</td><td class="ps-val">${e('f-anchoPri1')} / ${e('f-anchoPri2')}</td></tr>
+                            <tr><td>Pulidora / Pulido oblig.</td><td class="ps-val">${e('f-pulidora')} / ${e('f-pulidoObligatorio')}</td></tr>
                             <tr><td>Velocidad objetivo</td><td class="ps-val">${escapeHtml(document.getElementById('calc-vel').textContent)} m/min</td></tr>
-                            <tr><td>Báscula objetivo</td><td class="ps-val">${escapeHtml(document.getElementById('calc-bas').textContent)} kg</td></tr>
-                            <tr><td>Capas objetivo (sierra ×${e('f-multiplicador')})</td><td class="ps-val">${escapeHtml(document.getElementById('calc-cap').textContent)} ${escapeHtml(document.getElementById('calc-cap-real').textContent)}</td></tr>
+                            <tr><td>Báscula / Capas objetivo (×${e('f-multiplicador')})</td><td class="ps-val">${escapeHtml(document.getElementById('calc-bas').textContent)} kg / ${escapeHtml(document.getElementById('calc-cap').textContent)}</td></tr>
                             <tr><td>Peso pieza nominal (mín–máx)</td><td class="ps-val">${escapeHtml(document.getElementById('calc-peso-nom').textContent)} g (${escapeHtml(document.getElementById('calc-peso-min').textContent)}–${escapeHtml(document.getElementById('calc-peso-max').textContent)})</td></tr>
-                            <tr><td>Uds/paq · % Aglomerante</td><td class="ps-val">${e('f-uds')} · ${e('f-aglomerante')}%</td></tr>
                         </table>
                     </div>
 
                     <div class="ps-box" style="margin-bottom:0;">
-                        <h4>2. Valores Reales y Máquina</h4>
+                        <h4>2. Valores Reales en Línea</h4>
                         <table class="ps-table">
                             <tr><td>Velocidad real</td><td class="ps-val">${e('f-velocidadReal')} m/min</td></tr>
                             <tr><td>Tirada real calculada</td><td class="ps-val">${escapeHtml(document.getElementById('calc-tirada-real').textContent.replace('Tirada Real: ', ''))}</td></tr>
                             <tr><td>Báscula vacío</td><td class="ps-val">${e('f-basculaVacio')} kg</td></tr>
                             <tr><td>Báscula real</td><td class="ps-val">${e('f-basculaReal')} kg (${escapeHtml(document.getElementById('dif-bascula').textContent)})</td></tr>
                             <tr><td>Capas reales</td><td class="ps-val">${e('f-capasReal')} (${escapeHtml(document.getElementById('dif-capas').textContent)})</td></tr>
-                            <tr><td>Ancho Pri. / Kn</td><td class="ps-val">${e('f-anchoPri1')} / ${e('f-anchoPri2')}</td></tr>
-                            <tr><td>Pulidora / Pulido oblig.</td><td class="ps-val">${e('f-pulidora')} / ${e('f-pulidoObligatorio')}</td></tr>
+                            <tr><td>Uds/paq · % Aglomerante</td><td class="ps-val">${e('f-uds')} · ${e('f-aglomerante')}%</td></tr>
                             <tr><td>Comp. 1 / Comp. 2 (g/m²)</td><td class="ps-val">${e('f-c1')} / ${e('f-c2')}</td></tr>
                         </table>
                     </div>
